@@ -70,7 +70,9 @@ _Q7_STEP2_WHERE_YEAR = ('WHERE (cn.min IS NULL OR nam.thu_tu > cn.min OR (cn.min
 _Q7_STEP2_AND_GPA = '  AND c2.max IS NOT NULL AND ($tbc < c2.max OR (c2.max_incl AND $tbc = c2.max))'
 # nodes(path)[..-1] = the groups on the path except r2 (empty when h = r2)
 _Q7_CONSEQUENCE_MATCH = 'MATCH inh = (h:NhomDieuKien)-[:GOM*0..]->(r2), (h)-[:DAN_DEN]->(hq:HeQua)'
-_Q7_OR_ONLY = 'WHERE all(x IN nodes(inh)[..-1] WHERE x.ket_hop = "OR")'
+# The inheritance condition, shared with the graph retrieval below: every group on {path} except its last node
+OR_ONLY_ANCESTORS = 'all(x IN nodes({path})[..-1] WHERE x.ket_hop = "OR")'
+_Q7_OR_ONLY = "WHERE " + OR_ONLY_ANCESTORS.format(path="inh")
 _Q7_TAIL = ('OPTIONAL MATCH dq = (p:NhomDieuKien)-[:GOM*0..]->(r2), (p)-[g:GIAO_QUY_DINH]->(ai:DoiTuong)\n'
             '  WHERE all(x IN nodes(dq)[..-1] WHERE x.ket_hop = "OR")\n'
             'MATCH (r1)-[:NGUON]->(s1), (r2)-[:NGUON]->(s2)')
@@ -118,3 +120,35 @@ QUERY7_STEPS = (
     ("B3 + giao quyền (OPTIONAL, qua tổ tiên OR) và NGUON",
      _q7_count(*_Q7_STEPS_1_2, _Q7_CONSEQUENCE_MATCH, _Q7_OR_ONLY, _Q7_TAIL, sample="s2.id")),
 )
+
+# --- Graph retrieval (T5, src/retrieval/graph.py) ---------------------------------------------------------------
+# Edge types are passed as parameters: $plain (walked both ways), $consequence (DAN_DEN, GIAO_QUY_DINH) and $semantic
+# (all semantic edge types, for the degree). Semantic nodes are matched by id plus a label whitelist ($labels).
+# Semantic nodes with a NGUON to one of the entry units or to a point/clause under it ($unit_ids). Python keeps the
+# nodes whose normalised sources include an entry unit (a prefix also catches the clauses of an article-level unit).
+GRAPH_ANCHORS = ("MATCH (n)-[:NGUON]->(s)\n"
+                 "WHERE any(l IN labels(n) WHERE l IN $labels)\n"
+                 "  AND any(uid IN $unit_ids WHERE s.id = uid OR s.id STARTS WITH uid + '.')\n"
+                 "WITH DISTINCT n\n"
+                 "MATCH (n)-[:NGUON]->(t)\n"
+                 "RETURN n.id AS id, labels(n)[0] AS label, n.ten AS ten, collect(t.id) AS sources")
+# One hop from the frontier ($ids). Plain types go both ways. DAN_DEN / GIAO_QUY_DINH go backwards (consequence ->
+# the nodes that lead to it); forwards only from a node that is not a group, because a group's own and inherited
+# consequences come from GRAPH_INHERITED. dst_degree = number of semantic edges of the reached node (hub check).
+GRAPH_NEIGHBOURS = ("UNWIND $ids AS nid\n"
+                    "MATCH (a)-[r]-(b)\n"
+                    "WHERE a.id = nid AND any(l IN labels(a) WHERE l IN $labels)\n"
+                    "  AND (type(r) IN $plain OR (type(r) IN $consequence\n"
+                    "       AND (endNode(r) = a OR NOT a:NhomDieuKien)))\n"
+                    "RETURN a.id AS src, b.id AS dst, labels(b)[0] AS dst_label, b.ten AS dst_ten,\n"
+                    "       startNode(r).id AS from_id, type(r) AS type, endNode(r).id AS to_id, r.nguon AS nguon,\n"
+                    "       COUNT { (b)-[x]-() WHERE type(x) IN $semantic } AS dst_degree")
+# Inheritance rule (schema 2.3 pattern B, 2.4; same condition as QUERY7): group r gets the DAN_DEN / GIAO_QUY_DINH
+# of itself or of an ancestor h reached through GOM when every group on the path except r is an OR group.
+GRAPH_INHERITED = ("UNWIND $ids AS rid\n"
+                   "MATCH inh = (h:NhomDieuKien)-[:GOM*0..]->(r:NhomDieuKien {id: rid}),\n"
+                   "      (h)-[c]->(t)\n"
+                   "WHERE type(c) IN $consequence AND " + OR_ONLY_ANCESTORS.format(path="inh") + "\n"
+                   "RETURN rid AS nhom, h.id AS from_id, type(c) AS type, t.id AS to_id, labels(t)[0] AS to_label,\n"
+                   "       t.ten AS to_ten, c.nguon AS nguon, length(inh) AS levels,\n"
+                   "       COUNT { (t)-[x]-() WHERE type(x) IN $semantic } AS to_degree")

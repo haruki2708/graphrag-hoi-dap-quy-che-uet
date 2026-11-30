@@ -7,3 +7,15 @@ with_heading = false     # embed the unit text only; the heading is not prepende
 max_seq_length = 8192    # from the model card; longest unit is 656 tokens, none truncated
 query_prefix = ""        # card: bge-m3 "no longer requires adding instructions to the queries"
 top_k = 5                # units passed to the answer prompt by rag_baseline
+
+# Graph expansion for graphrag (T5, src/retrieval/graph.py). Approved by the owner 1/12/2026 after an offline probe
+# on combined_v1.json (docs/weekly/w5.md). Entry units are DenseIndex top-k_entry, the same list rag_baseline uses.
+[graph]
+k_entry = 5              # entry units from the dense index; they keep the first places of the final list
+depth = 2                # hops along semantic edges from the entry units' local nodes
+local_cap = 5            # a node anchored in an entry unit is a start node only if it has <= local_cap source units
+hub_cap = 20             # a reached node with more semantic edges than this is collected but not walked through
+max_units = 12           # final context: at most this many units ...
+max_chars = 6000         # ... and at most this many characters of unit text (entry units always kept)
+touch_weight = 0.05      # expansion units ranked by cosine + touch_weight * ln(1 + edges that touched the unit)
+triples_in_context = false  # true: also give the LLM the traversed triples read as Vietnamese sentences (PR 2)
