@@ -1,0 +1,226 @@
+{
+ "run_at": "2026-12-01T01:36:09+07:00",
+ "git_commit": "4faecca28398921974ae0b71a967e166eaded6a7",
+ "graph": {
+  "config": {
+   "k_entry": 5,
+   "depth": 2,
+   "local_cap": 5,
+   "hub_cap": 20,
+   "max_units": 12,
+   "max_chars": 6000,
+   "touch_weight": 0.02,
+   "triples_in_context": false
+  },
+  "cypher": {
+   "anchors": "MATCH (n)-[:NGUON]->(s)\nWHERE any(l IN labels(n) WHERE l IN $labels)\n  AND any(uid IN $unit_ids WHERE s.id = uid OR s.id STARTS WITH uid + '.')\nWITH DISTINCT n\nMATCH (n)-[:NGUON]->(t)\nRETURN n.id AS id, labels(n)[0] AS label, n.ten AS ten, collect(t.id) AS sources",
+   "neighbours": "UNWIND $ids AS nid\nMATCH (a)-[r]-(b)\nWHERE a.id = nid AND any(l IN labels(a) WHERE l IN $labels)\n  AND (type(r) IN $plain OR (type(r) IN $consequence\n       AND (endNode(r) = a OR NOT a:NhomDieuKien)))\nRETURN a.id AS src, b.id AS dst, labels(b)[0] AS dst_label, b.ten AS dst_ten,\n       startNode(r).id AS from_id, type(r) AS type, endNode(r).id AS to_id, r.nguon AS nguon,\n       COUNT { (b)-[x]-() WHERE type(x) IN $semantic } AS dst_degree",
+   "inherited": "UNWIND $ids AS rid\nMATCH inh = (h:NhomDieuKien)-[:GOM*0..]->(r:NhomDieuKien {id: rid}),\n      (h)-[c]->(t)\nWHERE type(c) IN $consequence AND all(x IN nodes(inh)[..-1] WHERE x.ket_hop = \"OR\")\nRETURN rid AS nhom, h.id AS from_id, type(c) AS type, t.id AS to_id, labels(t)[0] AS to_label,\n       t.ten AS to_ten, c.nguon AS nguon, length(inh) AS levels,\n       COUNT { (t)-[x]-() WHERE type(x) IN $semantic } AS to_degree"
+  },
+  "fixed_params": {
+   "labels": [
+    "KhaiNiem",
+    "DoiTuong",
+    "HoatDong",
+    "NhomDieuKien",
+    "DieuKien",
+    "HeQua"
+   ],
+   "plain": [
+    "GOM",
+    "XET",
+    "YEU_CAU",
+    "AP_DUNG_CHO",
+    "LA_MOT",
+    "TINH_VAO",
+    "DUNG_DE"
+   ],
+   "consequence": [
+    "DAN_DEN",
+    "GIAO_QUY_DINH"
+   ],
+   "semantic": [
+    "GOM",
+    "DAN_DEN",
+    "YEU_CAU",
+    "XET",
+    "AP_DUNG_CHO",
+    "LA_MOT",
+    "TINH_VAO",
+    "DUNG_DE",
+    "GIAO_QUY_DINH"
+   ]
+  },
+  "plain_types": [
+   "GOM",
+   "XET",
+   "YEU_CAU",
+   "AP_DUNG_CHO",
+   "LA_MOT",
+   "TINH_VAO",
+   "DUNG_DE"
+  ],
+  "consequence_types": [
+   "DAN_DEN",
+   "GIAO_QUY_DINH"
+  ]
+ },
+ "results": [
+  {
+   "id": "probe-q7-tc50",
+   "question": "SV CLC tích lũy 50 tín chỉ, TBC tích lũy 1,35 thì có bị cảnh báo học vụ không?",
+   "run": 0,
+   "units": [
+    "qc3626.d44.k1",
+    "qc3626.d47.k7",
+    "qc3626.d40.k2",
+    "qc3626.d21.k1",
+    "qc3626.d17.k2",
+    "qc3626.d43.k2",
+    "qc3626.d46.k1",
+    "qc3626.d26.k6",
+    "qc3626.d47.k10"
+   ],
+   "answer": "**Có khả năng bị cảnh báo học vụ, nhưng cần đơn vị đào tạo xác nhận điều kiện áp dụng.**\n\n1. **Xác định năm đào tạo:** Với chương trình chất lượng cao, sinh viên có 40–80 tín chỉ tích lũy là năm thứ hai (Điều 17 khoản 2). Sinh viên có 50 tín chỉ thuộc năm thứ hai.\n\n2. **Đối chiếu ngưỡng điểm:** Theo Điều 44 khoản 1 điểm a, sinh viên năm thứ hai bị xét cảnh báo nếu điểm trung bình chung tích lũy dưới 1,40. Điểm 1,35 thấp hơn 1,40, nên đáp ứng điều kiện này.\n\n3. **Điều kiện áp dụng:** Thủ trưởng đơn vị đào tạo quy định áp dụng một hoặc hai trong ba điều kiện của Điều 44 khoản 1 (điểm a, b, c) để cảnh báo (Điều 44 khoản 1). Nếu đơn vị không áp dụng điều kiện a, hoặc chỉ áp dụng các điều kiện khác, thì trường hợp này không tự động bị cảnh báo. Quy chế không quy định đơn vị nào áp dụng điều kiện nào, nên cần kiểm tra quy định của đơn vị đào tạo.\n\n4. **Lưu ý:** Cảnh báo được xét theo từng học kỳ (Điều 44 khoản 1). Câu hỏi chưa cho biết điểm trung bình học kỳ hay số tín chỉ học phần F tồn đọng, nên không thể kết luận đầy đủ về điều kiện b và c.",
+   "from_cache": true,
+   "input_tokens": 4441,
+   "output_tokens": 1228,
+   "checks": {
+    "threshold": true,
+    "delegation": true,
+    "context_has_units": true
+   },
+   "ok": true
+  },
+  {
+   "id": "probe-q7-tc50",
+   "question": "SV CLC tích lũy 50 tín chỉ, TBC tích lũy 1,35 thì có bị cảnh báo học vụ không?",
+   "run": 1,
+   "units": [
+    "qc3626.d44.k1",
+    "qc3626.d47.k7",
+    "qc3626.d40.k2",
+    "qc3626.d21.k1",
+    "qc3626.d17.k2",
+    "qc3626.d43.k2",
+    "qc3626.d46.k1",
+    "qc3626.d26.k6",
+    "qc3626.d47.k10"
+   ],
+   "answer": "**Có thể bị cảnh báo học vụ, nhưng còn phụ thuộc quy định của đơn vị đào tạo.**\n\n- **Xếp năm đào tạo:** Với chương trình chất lượng cao, 50 tín chỉ tích lũy thuộc khoảng 40–80 tín chỉ, nên bạn là **sinh viên năm thứ hai** (Điều 17 khoản 2).\n- **Ngưỡng điểm trung bình chung tích lũy:** Sinh viên năm thứ hai bị xét theo ngưỡng dưới 1,40 (Điều 44 khoản 1 điểm a). TBC tích lũy 1,35 thấp hơn 1,40, nên **đáp ứng điều kiện tại Điều 44 khoản 1 điểm a**.\n- **Điều kiện áp dụng:** Thủ trưởng đơn vị đào tạo quyết định áp dụng một hoặc hai trong ba điều kiện (điểm a, b, c) để cảnh báo (Điều 44 khoản 1). Vì vậy, bạn chỉ bị cảnh báo nếu đơn vị áp dụng điều kiện a. Bạn nên xem quy định cụ thể của đơn vị mình.\n- **Các điều kiện khác:** Câu hỏi chưa cho biết điểm trung bình học kỳ (điểm b) và số tín chỉ học phần F còn tồn đọng hoặc không đạt trong học kỳ (điểm c), nên không thể kết luận về hai điều kiện này.",
+   "from_cache": true,
+   "input_tokens": 4441,
+   "output_tokens": 992,
+   "checks": {
+    "threshold": true,
+    "delegation": true,
+    "context_has_units": true
+   },
+   "ok": true
+  },
+  {
+   "id": "probe-q7-tc50",
+   "question": "SV CLC tích lũy 50 tín chỉ, TBC tích lũy 1,35 thì có bị cảnh báo học vụ không?",
+   "run": 2,
+   "units": [
+    "qc3626.d44.k1",
+    "qc3626.d47.k7",
+    "qc3626.d40.k2",
+    "qc3626.d21.k1",
+    "qc3626.d17.k2",
+    "qc3626.d43.k2",
+    "qc3626.d46.k1",
+    "qc3626.d26.k6",
+    "qc3626.d47.k10"
+   ],
+   "answer": "**Có thể bị cảnh báo học vụ**, nếu đơn vị đào tạo áp dụng tiêu chí điểm trung bình chung tích lũy đối với sinh viên của mình.\n\n1. **Xác định năm đào tạo:** Chương trình chất lượng cao, sinh viên có 50 tín chỉ tích lũy thuộc **năm thứ hai** (từ 40–80 tín chỉ) (Điều 17 khoản 2).\n\n2. **So với ngưỡng cảnh báo:** Sinh viên năm thứ hai bị cảnh báo khi điểm trung bình chung tích lũy **dưới 1,40** (Điều 44 khoản 1 điểm a). Với TBC tích lũy 1,35 thì sinh viên thuộc diện này.\n\n3. **Điều kiện áp dụng:** Điều 44 khoản 1 quy định thủ trưởng đơn vị đào tạo chọn áp dụng một hoặc hai trong ba điều kiện (điểm a: TBC tích lũy; điểm b: TBC học kỳ; điểm c: số tín chỉ F tồn đọng hoặc số tín chỉ không đạt trong học kỳ). Vì vậy, việc có bị cảnh báo hay không còn phụ thuộc vào việc đơn vị của bạn có áp dụng điều kiện điểm a hay không. Quy chế không quy định cụ thể điều này, bạn cần xem quy định của đơn vị mình.\n\n4. **Lưu ý:** Cảnh báo được thực hiện theo từng học kỳ (Điều 44 khoản 1). Nếu đơn vị có áp dụng điều kiện điểm a, mức 1,35 dưới ngưỡng 1,40 nên sinh viên sẽ thuộc diện cảnh báo.",
+   "from_cache": true,
+   "input_tokens": 4441,
+   "output_tokens": 1077,
+   "checks": {
+    "threshold": true,
+    "delegation": true,
+    "context_has_units": true
+   },
+   "ok": true
+  },
+  {
+   "id": "probe-q7-tc130",
+   "question": "SV CLC tích lũy 130 tín chỉ, TBC tích lũy 1,75 thì có bị cảnh báo học vụ không?",
+   "run": 0,
+   "units": [
+    "qc3626.d44.k1",
+    "qc3626.d47.k7",
+    "qc3626.d17.k2",
+    "qc3626.d21.k1",
+    "qc3626.d40.k2",
+    "qc3626.d43.k2",
+    "qc3626.d47.k10",
+    "qc3626.d46.k1",
+    "qc3626.d26.k6"
+   ],
+   "answer": "**Có thể bị cảnh báo học vụ**, nếu đơn vị đào tạo áp dụng điều kiện về điểm trung bình chung tích lũy.\n\n- **Năm đào tạo:** Với chương trình chất lượng cao, 130 tín chỉ thuộc khoảng 116–155 tín chỉ, tức sinh viên đang ở **năm thứ tư** (Điều 17 khoản 2).\n- **Ngưỡng cảnh báo:** Sinh viên các năm tiếp theo và cuối khóa bị cảnh báo khi điểm trung bình chung tích lũy dưới **1,80** (Điều 44 khoản 1 điểm a). Với 1,75, sinh viên thấp hơn ngưỡng này.\n- **Điều kiện phải được áp dụng:** Thủ trưởng đơn vị đào tạo quyết định áp dụng một hoặc hai trong ba điều kiện của Điều 44 khoản 1 (điểm a, b, c) để cảnh báo. Vì vậy cần xác nhận đơn vị có áp dụng điều kiện điểm a hay không.\n- **Các điều kiện khác:** Điều kiện về điểm trung bình học kỳ (điểm b) và về học phần F còn tồn đọng hoặc tín chỉ không đạt (điểm c) chưa đủ thông tin để xét.",
+   "from_cache": false,
+   "input_tokens": 4441,
+   "output_tokens": 971,
+   "checks": {
+    "threshold": true,
+    "delegation": true,
+    "context_has_units": true
+   },
+   "ok": true
+  },
+  {
+   "id": "probe-q7-tc130",
+   "question": "SV CLC tích lũy 130 tín chỉ, TBC tích lũy 1,75 thì có bị cảnh báo học vụ không?",
+   "run": 1,
+   "units": [
+    "qc3626.d44.k1",
+    "qc3626.d47.k7",
+    "qc3626.d17.k2",
+    "qc3626.d21.k1",
+    "qc3626.d40.k2",
+    "qc3626.d43.k2",
+    "qc3626.d47.k10",
+    "qc3626.d46.k1",
+    "qc3626.d26.k6"
+   ],
+   "answer": "**Có khả năng bị cảnh báo học vụ, nhưng còn phụ thuộc quy định của đơn vị đào tạo.**\n\n- **Năm đào tạo:** Với chương trình chất lượng cao, 130 tín chỉ thuộc năm thứ tư (từ 116 đến 155 tín chỉ). Căn cứ: Điều 17 khoản 2.\n- **Ngưỡng cảnh báo:** Sinh viên năm thứ tư và các năm tiếp theo bị xét cảnh báo nếu điểm trung bình chung tích lũy dưới 1,80. Với 1,75, sinh viên đáp ứng điều kiện này. Căn cứ: Điều 44 khoản 1 điểm a.\n- **Điều kiện còn lại:** Thủ trưởng đơn vị đào tạo quyết định áp dụng một hoặc hai trong ba điều kiện của Điều 44 khoản 1 (điểm a, b, c) để cảnh báo. Nếu đơn vị không áp dụng điều kiện điểm a, việc cảnh báo sẽ không dựa trên điểm trung bình chung tích lũy. Căn cứ: Điều 44 khoản 1, đoạn cuối.\n- **Cơ sở tính điểm:** Điểm trung bình chung tích lũy dùng để cảnh báo học vụ. Căn cứ: Điều 43 khoản 2.\n\nBạn nên kiểm tra quy định cụ thể của đơn vị quản lý chương trình để biết đơn vị có áp dụng điều kiện điểm a hay không.",
+   "from_cache": false,
+   "input_tokens": 4441,
+   "output_tokens": 1454,
+   "checks": {
+    "threshold": true,
+    "delegation": true,
+    "context_has_units": true
+   },
+   "ok": true
+  },
+  {
+   "id": "probe-q7-tc130",
+   "question": "SV CLC tích lũy 130 tín chỉ, TBC tích lũy 1,75 thì có bị cảnh báo học vụ không?",
+   "run": 2,
+   "units": [
+    "qc3626.d44.k1",
+    "qc3626.d47.k7",
+    "qc3626.d17.k2",
+    "qc3626.d21.k1",
+    "qc3626.d40.k2",
+    "qc3626.d43.k2",
+    "qc3626.d47.k10",
+    "qc3626.d46.k1",
+    "qc3626.d26.k6"
+   ],
+   "answer": "**Có thể bị cảnh báo học vụ, tùy theo đơn vị đào tạo áp dụng điều kiện nào.**\n\n- **Xếp năm đào tạo:** Với chương trình chất lượng cao, 130 tín chỉ thuộc khoảng 116–155 tín chỉ, tức là **năm thứ tư** (Điều 17 khoản 2).\n- **Ngưỡng điểm:** Sinh viên từ năm thứ tư trở đi bị cảnh báo khi điểm trung bình chung tích lũy dưới **1,80** (Điều 44 khoản 1 điểm a). Với TBC tích lũy 1,75, sinh viên đáp ứng điều kiện này.\n- **Áp dụng thực tế:** Thủ trưởng đơn vị đào tạo quy định áp dụng một hoặc hai trong ba điều kiện cảnh báo (điểm a, b, c của Điều 44 khoản 1), và quy định số lần cảnh báo, nhưng không quá 2 lần liên tiếp. Quy chế không cho biết đơn vị nào áp dụng điều kiện nào, nên cần kiểm tra quy định của đơn vị quản lý chương trình của bạn để biết chắc chắn.\n- **Căn cứ tính điểm:** Điểm trung bình chung tích lũy dùng để cảnh báo học vụ (Điều 43 khoản 2).",
+   "from_cache": false,
+   "input_tokens": 4441,
+   "output_tokens": 1230,
+   "checks": {
+    "threshold": true,
+    "delegation": true,
+    "context_has_units": true
+   },
+   "ok": true
+  }
+ ]
+}
