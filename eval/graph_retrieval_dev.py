@@ -8,8 +8,8 @@ units). Recall@5, Recall@10, MRR (eval/retrieval_metrics.py) are computed on tha
 top-10 from the same DenseIndex, overall and per origin / type. The rag_baseline list is also checked against the
 2026-10-27 result file. Two probes for test question 7 (schema 2.4: tc 50 / TBC 1,35 and tc 130 / TBC 1,75) check
 that the final list holds d17.k2 and d44.k1 and that d44.k1.g1's consequence and delegation were inherited.
-Writes eval/results/<date>_graph_retrieval_dev.json (metadata, metrics, per-question trace with the triples and
-the Cypher calls) and .csv (one row per question).
+Writes eval/results/<date>_graph_retrieval_dev.json (metadata, metrics, per question: final list, ranking and the
+Cypher calls), _trace.json (per question: triples walked and node names) and .csv (one row per question).
 """
 
 import sys
@@ -48,11 +48,12 @@ CSV_FIELDS = ["id", "origin", "type", "delegated", "source_ids", "graph_ids", "g
               "n_start_nodes", "n_triples", "n_candidate_units", "n_cypher_calls"]
 
 
-def git_commit() -> str:
-    out = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True)
-    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=REPO_ROOT,
-                           capture_output=True, text=True).stdout.strip()
-    return out.stdout.strip() + ("-dirty" if dirty else "")
+def git_state() -> tuple[str, list[str]]:
+    """(HEAD hash, "-dirty" appended when tracked files differ; the list of those files)."""
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "diff", "--name-only", "--ignore-cr-at-eol", "HEAD"], cwd=REPO_ROOT,
+                           capture_output=True, text=True).stdout.split()
+    return head + ("-dirty" if dirty else ""), dirty
 
 
 def baseline_file_lists() -> dict[str, list[str]]:
@@ -160,8 +161,14 @@ def main(argv=None) -> int:
         print(f"LỖI {e['id']}: {e['error']}")
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    commit, dirty_files = git_state()
+    # The triples and node names (about 80 % of the size) go to a separate, compact trace file
+    trace = {qid: {"triples": rec.pop("triples"), "names": rec.pop("names")} for qid, rec in records.items()}
+    for qid, rec in records.items():
+        rec["n_triples"] = len(trace[qid]["triples"])
     meta = {
-        "run_at": now.isoformat(timespec="seconds"), "git_commit": git_commit(), "split": "dev",
+        "run_at": now.isoformat(timespec="seconds"), "git_commit": commit, "git_dirty_files": dirty_files,
+        "split": "dev", "trace_file": stem.with_name(stem.name + "_trace.json").name,
         "questions": str(rm.DEV_PATH.relative_to(REPO_ROOT)), "n_questions": len(questions),
         "retriever": retriever.metadata(), "dense": index.metadata(),
         "baseline_reference": str(BASELINE_CSV.relative_to(REPO_ROOT)), "baseline_same_as_file": same_as_file,
@@ -173,11 +180,15 @@ def main(argv=None) -> int:
                                          "rank_comparison": rm.compare_ranks(graph_scores, base_scores)},
            "probes": probes, "errors": errors, "questions": records}
     stem.with_suffix(".json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    stem.with_name(stem.name + "_trace.json").write_text(
+        json.dumps({"git_commit": commit, "questions": trace}, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8")
     with stem.with_suffix(".csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         writer.writeheader()
         writer.writerows(rows)
-    print(f"Đã ghi {stem.with_suffix('.json').relative_to(REPO_ROOT)} và .csv")
+    print(f"Đã ghi {stem.with_suffix('.json').relative_to(REPO_ROOT)}, .csv và _trace.json "
+          f"(commit {commit}{'; file bẩn: ' + ', '.join(dirty_files) if dirty_files else ''})")
     return 0 if not errors and all(p["ok"] for p in probes) else 1
 
 
