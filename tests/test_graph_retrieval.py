@@ -298,7 +298,7 @@ class RetrieverTests(unittest.TestCase):
     def test_config_file_has_the_approved_values(self):
         cfg = gr.GraphConfig.from_config()
         self.assertEqual((cfg.k_entry, cfg.depth, cfg.local_cap, cfg.hub_cap, cfg.max_units, cfg.max_chars,
-                          cfg.triples_in_context), (5, 2, 5, 20, 12, 6000, False))
+                          cfg.touch_weight, cfg.triples_in_context), (5, 2, 5, 20, 12, 6000, 0.02, False))
 
 
 # --- Real Neo4j: same fixture, inside a rolled-back transaction ---------------------------------------------------

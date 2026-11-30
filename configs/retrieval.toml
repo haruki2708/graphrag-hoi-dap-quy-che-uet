@@ -17,5 +17,5 @@ local_cap = 5            # a node anchored in an entry unit is a start node only
 hub_cap = 20             # a reached node with more semantic edges than this is collected but not walked through
 max_units = 12           # final context: at most this many units ...
 max_chars = 6000         # ... and at most this many characters of unit text (entry units always kept)
-touch_weight = 0.05      # expansion units ranked by cosine + touch_weight * ln(1 + edges that touched the unit)
+touch_weight = 0.02      # expansion units ranked by cosine + touch_weight * ln(1 + edges that touched the unit); 0.05 -> 0.02 on 1/12/2026 (w5.md)
 triples_in_context = false  # true: also give the LLM the traversed triples read as Vietnamese sentences (PR 2)

@@ -56,7 +56,7 @@ class GraphConfig:
     hub_cap: int = 20
     max_units: int = 12
     max_chars: int = 6000
-    touch_weight: float = 0.05
+    touch_weight: float = 0.02
     triples_in_context: bool = False
 
     @classmethod
