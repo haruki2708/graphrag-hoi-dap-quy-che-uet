@@ -38,6 +38,8 @@ Cài thư viện (giống nhau ở cả hai shell):
 pip install -r requirements.txt
 ```
 
+`requirements.txt` đã khai báo sẵn index PyTorch cho bản CUDA 12.6 (`--extra-index-url`), nên một lệnh trên là đủ. Cần GPU NVIDIA với driver hỗ trợ CUDA ≥ 12.6. Gói `neo4j-graphrag` cài bản gốc, không kèm extra `[anthropic]` (xung đột với `anthropic==2.2.0`).
+
 ## 2. Tạo file .env
 
 ```powershell

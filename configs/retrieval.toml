@@ -19,3 +19,17 @@ max_units = 12           # final context: at most this many units ...
 max_chars = 6000         # ... and at most this many characters of unit text (entry units always kept)
 touch_weight = 0.02      # expansion units ranked by cosine + touch_weight * ln(1 + edges that touched the unit); 0.05 -> 0.02 on 1/12/2026 (w5.md)
 triples_in_context = false  # true: also give the LLM the traversed triples read as Vietnamese sentences (PR 2)
+
+# Text2Cypher for counting/listing questions (T5 PR 3, owner decisions 1/12/2026; src/retrieval/text2cypher.py).
+# The routing rules are frozen before dev v2 is run: once dev v2 results have been seen they are not changed.
+[text2cypher]
+max_units = 5            # units taken from the Cypher result (after mapping to :DonViNoiDung, minus the entry units)
+max_sample_rows = 10     # Cypher rows kept in the result file per question (all rows are counted)
+# A question is routed when any pattern matches (Python re, case-insensitive). name = signal shown in the logs.
+routes = [
+  { name = "bao nhiêu + danh từ đếm", pattern = 'bao nhiêu\s+(trường hợp|điều kiện|học phần|loại|lần)' },
+  { name = "những … nào / những … gì", pattern = '\bnhững\b[^?.,;]{0,40}?\b(nào|gì)\b' },
+  { name = "liệt kê", pattern = '\bliệt kê\b' },
+  { name = "các trường hợp", pattern = '\bcác trường hợp\b' },
+  { name = "khi nào … bị/được (đầu câu)", pattern = '^\s*khi nào\b[^?.,;]{0,40}?\b(bị|được)\b' },
+]

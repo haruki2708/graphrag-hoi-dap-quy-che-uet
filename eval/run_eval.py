@@ -47,8 +47,9 @@ UNITS_PATH = REPO_ROOT / "data" / "processed" / "qc3626_content_units.jsonl"
 LLM_CONFIG = REPO_ROOT / "configs" / "llm.toml"
 RETRIEVAL_CONFIG = REPO_ROOT / "configs" / "retrieval.toml"
 RESULTS_DIR = REPO_ROOT / "eval" / "results"
-SYSTEMS = ("llm_only", "rag_baseline", "rag_baseline_k12", "graphrag")
-RETRIEVAL_SYSTEMS = ("rag_baseline", "rag_baseline_k12", "graphrag")
+SYSTEMS = ("llm_only", "rag_baseline", "rag_baseline_k12", "graphrag", "graphrag_t2c")
+RETRIEVAL_SYSTEMS = ("rag_baseline", "rag_baseline_k12", "graphrag", "graphrag_t2c")
+GRAPH_SYSTEMS = ("graphrag", "graphrag_t2c")
 OUTPUT_REFERENCE = RESULTS_DIR / "2026-10-27_rag_baseline_dev.csv"  # output tokens per call for --estimate
 VN_TZ = timezone(timedelta(hours=7))
 
@@ -92,10 +93,13 @@ class CostCapExceeded(Exception):
 
 def evaluate(system: str, questions: list[dict], runs: int, effort: str | None, unit_ids: set[str],
              article_ids: set[str], complete_fn=None, index=None, pricing: dict | None = None,
-             max_cost: float | None = None, retriever=None, graph_records: dict | None = None) -> list[dict]:
+             max_cost: float | None = None, retriever=None, graph_records: dict | None = None,
+             t2c=None) -> list[dict]:
     """One row per question x run. complete_fn/index/retriever can be injected for tests.
     graphrag: retrieval runs once per question (it does not depend on the run); its trace goes into graph_records
     (question id -> GraphRetrieval.record() without the triples and node names) when a dict is given.
+    graphrag_t2c: also the Text2Cypher step (t2c, a Text2CypherRoute) once per question; its record goes into
+    graph_records[question id]["t2c"].
 
     A call that still fails after the LLM layer's retries gives a row with "error" set; the loop goes on.
     With pricing and max_cost, raises CostCapExceeded once the new calls' cost passes max_cost.
@@ -105,11 +109,14 @@ def evaluate(system: str, questions: list[dict], runs: int, effort: str | None, 
     for q in questions:
         if q.get("split") != "dev":
             raise ValueError(f"{q['id']}: only dev questions may be evaluated")
-        retrieval = retriever.retrieve(q["question"]) if system == "graphrag" else None
+        retrieval = retriever.retrieve(q["question"]) if system in GRAPH_SYSTEMS else None
+        t2c_result = t2c.run(q["question"], retrieval) if system == "graphrag_t2c" else None
         if retrieval is not None and graph_records is not None:
             record = retrieval.record()
             record["n_triples"] = len(record.pop("triples"))
             record.pop("names")
+            if t2c_result is not None:
+                record["t2c"] = t2c_result.record()
             graph_records[q["id"]] = record
         for run in range(runs):
             try:
@@ -122,6 +129,9 @@ def evaluate(system: str, questions: list[dict], runs: int, effort: str | None, 
                 elif system == "graphrag":
                     result, retrieved, _ = systems.graphrag(q["question"], retriever, run=run, effort=effort,
                                                             retrieval=retrieval, **kwargs)
+                elif system == "graphrag_t2c":
+                    result, retrieved, _ = systems.graphrag_t2c(q["question"], retriever, t2c, run=run,
+                                                                effort=effort, t2c_result=t2c_result, **kwargs)
                 else:
                     raise ValueError(f"unknown system {system!r}")
                 bad = [u for u in (retrieved or []) if u not in unit_ids]
@@ -230,6 +240,13 @@ def graph_reference_check(records: dict, path: Path) -> dict:
     return {"file": path.name, "exists": True, "same_units": same, "questions": len(records)}
 
 
+def t2c_summary(records: dict) -> dict:
+    """Routed questions and what Text2Cypher did for each (graphrag_t2c)."""
+    t2c = {qid: r["t2c"] for qid, r in records.items() if r.get("t2c", {}).get("routed")}
+    return {"routed": sorted(t2c), "with_cypher_units": sorted(q for q, r in t2c.items() if not r["fallback"]),
+            "fallback": {q: r["fallback"] for q, r in t2c.items() if r["fallback"]}}
+
+
 def git_commit() -> str:
     return subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True).stdout.strip()
 
@@ -285,13 +302,22 @@ def main(argv: list[str] | None = None) -> int:
         from src.retrieval.dense import DenseIndex
 
         index = DenseIndex.from_config()
-    if args.system == "graphrag":
+    t2c = None
+    if args.system in GRAPH_SYSTEMS:
         from src.kg.load_neo4j import neo4j_driver
         from src.retrieval.graph import GraphRetriever
 
         driver = neo4j_driver()
         session = driver.session()
         retriever = GraphRetriever(index, session)
+        if args.system == "graphrag_t2c":
+            from src.retrieval.text2cypher import Text2CypherRoute
+
+            # --estimate: the Cypher generation is only counted too (no Cypher, so every question falls back)
+            t2c = Text2CypherRoute(driver, retriever.unit_ids, retriever.lengths, retriever.config,
+                                   **({"complete_fn": estimating_complete(token_counter(answer_cfg["model"]),
+                                                                          mean_output_tokens(), answer_cfg["model"])}
+                                      if args.estimate else {}))
     unit_ids, article_ids = load_unit_ids()
     pricing = llm_cfg["pricing"][answer_cfg["model"]]
     graph_records: dict = {}
@@ -302,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         rows = evaluate(args.system, questions, args.runs, args.effort, unit_ids, article_ids, index=index,
                         pricing=None if args.estimate else pricing, max_cost=args.max_cost, retriever=retriever,
-                        graph_records=graph_records, complete_fn=complete_fn)
+                        graph_records=graph_records, complete_fn=complete_fn, t2c=t2c)
     except CostCapExceeded as e:
         print(f"DỪNG: {e}. Không ghi file kết quả; câu trả lời đã có vẫn nằm trong cache.", file=sys.stderr)
         return 3
@@ -317,6 +343,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ƯỚC TÍNH [{args.system}] {len(rows)} lời gọi | input {tin} token (đếm thật, trung bình "
               f"{tin / max(len(rows), 1):.0f}/lời gọi) | output ≈ {tout} token (trung bình {out_mean:.0f}/lời gọi "
               f"của rag_baseline 27/10) | chi phí ≈ ${cost:.4f} (chưa trừ cache; không ghi file)")
+        if t2c is not None:
+            calls = [c for r in graph_records.values() for c in r.get("t2c", {}).get("llm_calls", [])]
+            t_in = sum(c["input_tokens"] or 0 for c in calls)
+            t_out = sum(c["output_tokens"] or 0 for c in calls)
+            t_cost = (t_in * pricing["input_per_mtok"] + t_out * pricing["output_per_mtok"]) / 1e6
+            print(f"ƯỚC TÍNH text2cypher: {len(calls)} lời gọi sinh Cypher (câu được định tuyến: "
+                  f"{t2c_summary(graph_records)['routed']}) | input {t_in} token | output ≈ {t_out} | ≈ ${t_cost:.4f}. "
+                  "Ở chế độ ước tính không có Cypher thật nên mọi câu quay về ngữ cảnh graphrag; câu trả lời của "
+                  "câu được định tuyến sẽ là lời gọi mới khi chạy thật.")
         return 0
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -327,9 +362,13 @@ def main(argv: list[str] | None = None) -> int:
         "answer_role": answer_cfg, "retrieval_config": (tomllib.loads(RETRIEVAL_CONFIG.read_text(encoding="utf-8"))
                                                        if args.system in RETRIEVAL_SYSTEMS else None),
         "context_units": {"rag_baseline": "top_k of [dense]", "rag_baseline_k12": systems.K12,
-                          "graphrag": "final list of src/retrieval/graph.py"}.get(args.system),
+                          "graphrag": "final list of src/retrieval/graph.py",
+                          "graphrag_t2c": "entry units -> Text2Cypher units (<= 5) -> graph expansion units, "
+                                          "within [graph] max_units / max_chars"}.get(args.system),
         "retrieval_index": index.metadata() if index else None,
         "graph": retriever.metadata() if retriever else None,
+        "text2cypher": t2c.metadata() if t2c else None,
+        "text2cypher_summary": t2c_summary(graph_records) if t2c else None,
         "graph_reference_check": graph_reference_check(graph_records, args.graph_reference) if retriever else None,
         "graph_per_question": graph_records or None,
         "context_ids_all_content_units": True if args.system in RETRIEVAL_SYSTEMS else None,

@@ -4,7 +4,8 @@ All call complete("answer", SYSTEM_PROMPT, ...) with the same prompt and the sam
 in the units put into the context:
 - rag_baseline: the top_k units of the dense index from configs/retrieval.toml (bge-m3, decision #4; top_k = 5);
 - rag_baseline_k12: the same with 12 units, to separate "longer context" from "graph" (owner decision 1/12/2026);
-- graphrag: the final list of src/retrieval/graph.py ([graph] table, up to 12 units; T5 PR 2).
+- graphrag: the final list of src/retrieval/graph.py ([graph] table, up to 12 units; T5 PR 2);
+- graphrag_t2c: graphrag plus up to 5 units found by Text2Cypher for counting/listing questions (T5 PR 3).
 """
 
 from src.llm import LLMResult, complete
@@ -56,3 +57,18 @@ def graphrag(question: str, retriever, run: int = 0, effort: str | None = None, 
     retrieval = retrieval if retrieval is not None else retriever.retrieve(question)
     result = _answer(question, retriever.context_units(retrieval), run, effort, complete_fn)
     return result, retrieval.units, retrieval
+
+
+def graphrag_t2c(question: str, retriever, t2c, run: int = 0, effort: str | None = None, complete_fn=complete,
+                 retrieval=None, t2c_result=None) -> tuple[LLMResult, list[str], object]:
+    """graphrag + Text2Cypher for counting/listing questions (T5 PR 3; src/retrieval/text2cypher.py).
+    t2c: a Text2CypherRoute. A question that is not routed, or whose Cypher fails or finds no new unit, gets the
+    graphrag context unchanged (same prompt, so the graphrag answer cache applies). Returns (answer, units, T2CResult)."""
+    if retriever.config.triples_in_context:
+        raise NotImplementedError("triples_in_context = true is not implemented")
+    if t2c_result is None:
+        retrieval = retrieval if retrieval is not None else retriever.retrieve(question)
+        t2c_result = t2c.run(question, retrieval)
+    units = [retriever.by_id[u] for u in t2c_result.units]
+    result = _answer(question, units, run, effort, complete_fn)
+    return result, t2c_result.units, t2c_result
