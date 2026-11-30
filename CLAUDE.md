@@ -6,7 +6,7 @@ Dự án: chatbot GraphRAG hỏi đáp quy chế đào tạo Trường ĐH Công
 
 ## Tuần hiện tại
 
-T4 (7–13/11/2026) — xem dòng T4 trong `docs/PLAN.md` mục 5 và phần "Chốt T3 → chuyển sang T4" (việc mang sang) ở cuối `docs/weekly/w3.md`. Chủ dự án sẽ tự cập nhật dòng này mỗi tuần.
+**T5 — pipeline GraphRAG**, bắt đầu 1/12/2026 theo **phương án A** (lịch thực tế ở `docs/PLAN.md` mục 5a; dự án trễ ~2,5 tuần so với lịch gốc, hạn nộp 25/12 giữ nguyên). T4 khép ngày 1/12, chỉ còn phần chủ dự án tự làm (chấm 30 bộ ba, chụp ảnh đồ thị con) — xem `docs/weekly/w4.md` mục 7.2, 7.3 và phần "Chốt T4 → chuyển sang T5" (việc mang sang, nhất là **quy tắc kế thừa hệ quả qua nhóm cha OR** mà bước mở rộng đồ thị phải dùng). Chủ dự án sẽ tự cập nhật dòng này mỗi tuần.
 
 ## Đầu mỗi phiên làm việc
 

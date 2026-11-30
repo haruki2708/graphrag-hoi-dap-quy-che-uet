@@ -1,7 +1,7 @@
 # PLAN — GraphRAG hỏi đáp quy chế đào tạo UET
 
 > Bản kế hoạch dành cho Claude Code. Tiến độ và quyết định được theo dõi chính trên Notion của chủ dự án.
-> Cập nhật lần cuối: 10/11/2026 (#2: chốt trích xuất KG bằng Haiku 5.5). Trước đó: 03/11/2026 (T4: tiêu chí "Xong khi" và định nghĩa bộ ba đúng ở mục 5). Trước đó: 27/10/2026 (chốt #10 bộ câu hỏi; schema S1, S2, Q11 = B: vector index trên `:DonViNoiDung`, trường câu hỏi mới; #2: quy tắc căn cứ cho giám khảo, 2 phiên bản prompt; 1/11: giám khảo chính thức = GLM + prompt v2). Khi chủ dự án chốt một quyết định ở mục 4, sửa file này trước rồi mới code theo.
+> Cập nhật lần cuối: 01/12/2026 (mục 5a: lịch thực tế theo phương án A — dự án trễ, bỏ thêm văn bản và LightRAG; mục 2, 3 sửa theo). Trước đó: 10/11/2026 (#2: chốt trích xuất KG bằng Haiku 5.5); 03/11/2026 (T4: tiêu chí "Xong khi" và định nghĩa bộ ba đúng ở mục 5). Trước đó: 27/10/2026 (chốt #10 bộ câu hỏi; schema S1, S2, Q11 = B: vector index trên `:DonViNoiDung`, trường câu hỏi mới; #2: quy tắc căn cứ cho giám khảo, 2 phiên bản prompt; 1/11: giám khảo chính thức = GLM + prompt v2). Khi chủ dự án chốt một quyết định ở mục 4, sửa file này trước rồi mới code theo.
 
 ## 1. Mục tiêu
 
@@ -17,8 +17,8 @@ Không tìm thấy căn cứ → nói rõ là không tìm thấy, không đoán.
 | Văn bản | Trạng thái |
 | --- | --- |
 | Quy chế đào tạo đại học ĐHQGHN, QĐ 3626/QĐ-ĐHQGHN ngày 21/10/2022 — 9 chương, 51 điều | Văn bản lõi, làm trước. Chưa kiểm tra văn bản sửa đổi sau 2022 |
-| Quy định, hướng dẫn riêng của UET (học bổng, tốt nghiệp, POHE…) | Chưa có danh sách. Chỉ thêm khi pipeline đã ổn và còn thời gian |
-| Thông tư 08/2021/TT-BGDĐT (quy chế đào tạo đại học của Bộ) | Tùy chọn, tuần 5 |
+| Quy định, hướng dẫn riêng của UET (học bổng, tốt nghiệp, POHE…) | **Bỏ khỏi phạm vi v1** (phương án A, 23/11/2026). Ghi vào hướng phát triển của báo cáo |
+| Thông tư 08/2021/TT-BGDĐT (quy chế đào tạo đại học của Bộ) | **Bỏ** (phương án A, 23/11/2026) |
 
 **Không dùng dữ liệu sinh viên thật** (điểm, họ tên, mã SV). Cần demo cá nhân hóa → dữ liệu giả lập.
 
@@ -39,7 +39,7 @@ Ba hệ để so sánh (cùng LLM, cùng prompt sinh câu trả lời):
 - `llm_only`: LLM không có tài liệu.
 - `rag_baseline`: chỉ vector index trên `:DonViNoiDung` → sinh câu trả lời.
 - `graphrag`: luồng B đầy đủ (hybrid vector + đồ thị).
-- (tùy chọn) `lightrag`: LightRAG đóng gói sẵn.
+- ~~(tùy chọn) `lightrag`: LightRAG đóng gói sẵn.~~ Bỏ (phương án A, 23/11/2026): không chạy LightRAG.
 
 ## 4. Quyết định kỹ thuật
 
@@ -71,10 +71,26 @@ Ba hệ để so sánh (cùng LLM, cùng prompt sinh câu trả lời):
 | T4 · 7–13/11 | Lớp ngữ nghĩa | Trích thực thể–quan hệ theo schema, chạy thử 5 điều trước; gộp thực thể trùng; xuất mẫu 30 bộ ba để kiểm tay | Kiểm tay 30 bộ ba ngẫu nhiên, ghi lại tỷ lệ đúng (`docs/weekly/w4.md`); có ảnh đồ thị con cho một chủ đề |
 | T5 · 14–20/11 | Pipeline GraphRAG | Điểm vào bằng vector; mở rộng 1–2 bước; Text2Cypher; hybrid | Trả lời hết tập dev không lỗi; mọi trích dẫn trỏ tới mã khoản có thật |
 | T6 · 21–27/11 | Số liệu so sánh | Bộ câu hỏi v2 (~100 câu), tách dev/test; chạy các hệ trên dev; phân tích lỗi theo loại câu | Bảng kết quả theo 4 loại câu; 10 lỗi tiêu biểu có nguyên nhân |
-| T7 · 28/11–4/12 | Phân tích lỗi, cải tiến | Sửa theo 10 lỗi tiêu biểu (prompt, schema, truy xuất); chạy lại trên dev; nếu còn thời gian: thêm văn bản hoặc chạy LightRAG | Bảng trước/sau trên dev; mỗi thay đổi có lý do và kết quả |
+| T7 · 28/11–4/12 | Phân tích lỗi, cải tiến | Sửa theo 10 lỗi tiêu biểu (prompt, schema, truy xuất); chạy lại trên dev; ~~nếu còn thời gian: thêm văn bản hoặc chạy LightRAG~~ (bỏ, phương án A) | Bảng trước/sau trên dev; mỗi thay đổi có lý do và kết quả |
 | T8 · 5–11/12 | Demo | UI Streamlit (chat, trích dẫn, đoạn gốc); README cài và chạy; đóng băng code cuối tuần | Người khác clone repo, làm theo README và chạy được demo |
 | T9 · 12–18/12 | Kết quả cuối | Chạy tập test **đúng một lần**; hỗ trợ viết báo cáo | Kết quả test lưu kèm mã commit |
 | T10 · 19–25/12 | Nộp | Báo cáo, slide, video demo; **không thêm tính năng** | Tag `v1.0` |
+
+### 5a. Lịch thực tế (phương án A, chốt 23/11/2026, giữ nguyên 30/11/2026)
+
+Bảng trên là lịch gốc, giữ để đối chiếu. Thực tế T4 trễ ~2,5 tuần (hạn gốc 13/11; PR #9, #10 ngày 23–24/11; bước 7 ngày 1/12). Chủ dự án chốt **giữ phạm vi, không cắt T5, tăng tốc**:
+
+| Việc | Lịch gốc | Thực tế / mốc mới | Ghi chú |
+| --- | --- | --- | --- |
+| T4 Lớp ngữ nghĩa | 7–13/11 | Khép **1/12**; còn chủ dự án chấm 30 bộ ba + chụp ảnh đồ thị con | `docs/weekly/w4.md` |
+| T5 Pipeline GraphRAG | 14–20/11 | Bắt đầu **1/12**, xong càng sớm càng tốt | Giữ nguyên nội dung: điểm vào vector, mở rộng 1–2 bước (dùng quy tắc kế thừa hệ quả qua nhóm cha OR, schema 2.3/2.4), Text2Cypher, hybrid |
+| T6 Số liệu so sánh | 21–27/11 | Bộ câu hỏi v2 trước **~10/12** (câu `test` mới do chủ dự án tự soạn); chạy các hệ trên dev **dời vào T7** | |
+| T7 Phân tích lỗi | 28/11–4/12 | Gộp với số liệu T6; vòng sửa lỗi **rút gọn**; không thêm văn bản, không LightRAG | Nếu T5 trễ tiếp: cắt vòng sửa lỗi, không cắt T8 |
+| T8 Demo, đóng băng code | 5–11/12 | **Giữ nguyên** | |
+| T9 Chạy `test` một lần | 12–18/12 | Giữ nguyên | |
+| T10 Nộp | 19–25/12 | **Giữ nguyên 25/12** | |
+
+Ngày bắt đầu/kết thúc cụ thể của T6–T7 theo lịch mới chưa chốt; chủ dự án cập nhật khi T5 xong. Claude Code: báo ngay khi một việc T5 có nguy cơ kéo quá 3 ngày.
 
 **Định nghĩa bộ ba đúng** (tiêu chí T4; schema `docs/schema_v1.md` mục 2). Mỗi cạnh ngữ nghĩa (nút – cạnh – nút) là một bộ ba. Bộ ba **đúng** khi: cả hai nút đúng loại và đúng tên; cạnh đúng loại; các thuộc tính quan trọng đúng (`min`/`max`/`min_incl`/`max_incl`, `co`, `boi_canh`, `phu_dinh`, và `ket_hop` của nhóm cha); và `nguon` đúng. Sai một thuộc tính số thì cả bộ ba tính là sai.
 
