@@ -1,10 +1,8 @@
 {
  "metadata": {
-  "run_at": "2026-12-01T00:45:30+07:00",
-  "git_commit": "cd35b6659a72348450bea59105c05cf6f3eef227-dirty",
-  "git_dirty_files": [
-   "docs/weekly/w4.md"
-  ],
+  "run_at": "2026-12-01T00:53:10+07:00",
+  "git_commit": "6bb5bd36e686719d211b1ff99b080a102446c76c",
+  "git_dirty_files": [],
   "split": "dev",
   "trace_file": "2026-12-01_graph_retrieval_dev_trace.json",
   "questions": "data\\eval\\questions_v1_dev.jsonl",
@@ -17,7 +15,7 @@
     "hub_cap": 20,
     "max_units": 12,
     "max_chars": 6000,
-    "touch_weight": 0.05,
+    "touch_weight": 0.02,
     "triples_in_context": false
    },
    "cypher": {
@@ -105,7 +103,7 @@
    "total": {
     "n": 35,
     "recall@5": 0.9476,
-    "recall@10": 0.9548,
+    "recall@10": 0.9643,
     "hit@5": 1.0,
     "mrr": 0.8762
    },
@@ -114,7 +112,7 @@
     "generated": {
      "n": 11,
      "recall@5": 0.8333,
-     "recall@10": 0.8561,
+     "recall@10": 0.8864,
      "hit@5": 1.0,
      "mrr": 0.9545
     },
@@ -137,7 +135,7 @@
     "multi": {
      "n": 13,
      "recall@5": 0.859,
-     "recall@10": 0.8782,
+     "recall@10": 0.9038,
      "hit@5": 1.0,
      "mrr": 0.8718
     },
@@ -160,7 +158,7 @@
     "false": {
      "n": 28,
      "recall@5": 0.9345,
-     "recall@10": 0.9435,
+     "recall@10": 0.9554,
      "hit@5": 1.0,
      "mrr": 0.8631
     },
@@ -277,11 +275,9 @@
     "qc3626.d21.k1",
     "qc3626.d17.k2",
     "qc3626.d43.k2",
-    "qc3626.d47.k10",
-    "qc3626.d28.k1",
-    "qc3626.d45.k2",
-    "qc3626.d28.k2",
-    "qc3626.d42.k1"
+    "qc3626.d46.k1",
+    "qc3626.d26.k6",
+    "qc3626.d47.k10"
    ],
    "origin": [
     "entry",
@@ -289,8 +285,6 @@
     "entry",
     "entry",
     "entry",
-    "graph",
-    "graph",
     "graph",
     "graph",
     "graph",
@@ -323,10 +317,8 @@
     "qc3626.d40.k2",
     "qc3626.d43.k2",
     "qc3626.d47.k10",
-    "qc3626.d28.k1",
-    "qc3626.d45.k2",
-    "qc3626.d28.k2",
-    "qc3626.d42.k1"
+    "qc3626.d46.k1",
+    "qc3626.d26.k6"
    ],
    "origin": [
     "entry",
@@ -334,8 +326,6 @@
     "entry",
     "entry",
     "entry",
-    "graph",
-    "graph",
     "graph",
     "graph",
     "graph",
@@ -352,10 +342,10 @@
     "qc3626.d44",
     "qc3626.d17.k2",
     "qc3626.d23.k2",
-    "qc3626.d21.k1",
     "qc3626.d21.k3",
+    "qc3626.d21.k1",
     "qc3626.d43.k2",
-    "qc3626.d44.k1",
+    "qc3626.d5.k2",
     "qc3626.d45.k2",
     "qc3626.d23.k1",
     "qc3626.d42.k1"
@@ -392,45 +382,45 @@
      "hits": 15
     },
     {
-     "unit": "qc3626.d21.k1",
-     "origin": "graph",
-     "score": 0.700351,
-     "hits": 8
-    },
-    {
      "unit": "qc3626.d21.k3",
      "origin": "graph",
-     "score": 0.695566,
+     "score": 0.641813,
      "hits": 5
+    },
+    {
+     "unit": "qc3626.d21.k1",
+     "origin": "graph",
+     "score": 0.634434,
+     "hits": 8
     },
     {
      "unit": "qc3626.d43.k2",
      "origin": "graph",
-     "score": 0.689313,
+     "score": 0.608072,
      "hits": 14
     },
     {
-     "unit": "qc3626.d44.k1",
+     "unit": "qc3626.d5.k2",
      "origin": "graph",
-     "score": 0.655082,
-     "hits": 6
+     "score": 0.606611,
+     "hits": 2
     },
     {
      "unit": "qc3626.d45.k2",
      "origin": "graph",
-     "score": 0.653523,
+     "score": 0.59977,
      "hits": 5
     },
     {
      "unit": "qc3626.d23.k1",
      "origin": "graph",
-     "score": 0.628823,
+     "score": 0.570446,
      "hits": 6
     },
     {
      "unit": "qc3626.d42.k1",
      "origin": "graph",
-     "score": 0.512645,
+     "score": 0.49185,
      "hits": 1
     }
    ],
@@ -698,9 +688,9 @@
     "qc3626.d20.k2",
     "qc3626.d20.k1",
     "qc3626.d17.k1",
+    "qc3626.d5.k2",
     "qc3626.d7.k2",
     "qc3626.d21.k3",
-    "qc3626.d5.k2",
     "qc3626.d26.k5",
     "qc3626.d25.k1"
    ],
@@ -736,33 +726,33 @@
      "hits": 16
     },
     {
+     "unit": "qc3626.d5.k2",
+     "origin": "graph",
+     "score": 0.556141,
+     "hits": 1
+    },
+    {
      "unit": "qc3626.d7.k2",
      "origin": "graph",
-     "score": 0.598554,
+     "score": 0.55027,
      "hits": 4
     },
     {
      "unit": "qc3626.d21.k3",
      "origin": "graph",
-     "score": 0.59798,
+     "score": 0.544227,
      "hits": 5
-    },
-    {
-     "unit": "qc3626.d5.k2",
-     "origin": "graph",
-     "score": 0.576935,
-     "hits": 1
     },
     {
      "unit": "qc3626.d26.k5",
      "origin": "graph",
-     "score": 0.549163,
+     "score": 0.528368,
      "hits": 1
     },
     {
      "unit": "qc3626.d25.k1",
      "origin": "graph",
-     "score": 0.481722,
+     "score": 0.440133,
      "hits": 3
     }
    ],
@@ -994,13 +984,13 @@
     "qc3626.d50.k1",
     "qc3626.d47.k1",
     "qc3626.d3.k5",
-    "qc3626.d46.k1",
     "qc3626.d21.k1",
     "qc3626.d47.k10",
     "qc3626.d47.k2",
+    "qc3626.d46.k1",
+    "qc3626.d5.k2",
     "qc3626.d46.k2",
-    "qc3626.d6.k2",
-    "qc3626.d45.k2"
+    "qc3626.d28.k2"
    ],
    "ranked": [
     {
@@ -1034,46 +1024,46 @@
      "hits": 0
     },
     {
-     "unit": "qc3626.d46.k1",
-     "origin": "graph",
-     "score": 0.593352,
-     "hits": 13
-    },
-    {
      "unit": "qc3626.d21.k1",
      "origin": "graph",
-     "score": 0.592423,
+     "score": 0.53004,
      "hits": 7
     },
     {
      "unit": "qc3626.d47.k10",
      "origin": "graph",
-     "score": 0.581341,
+     "score": 0.522964,
      "hits": 6
     },
     {
      "unit": "qc3626.d47.k2",
      "origin": "graph",
-     "score": 0.572773,
+     "score": 0.514396,
      "hits": 6
+    },
+    {
+     "unit": "qc3626.d46.k1",
+     "origin": "graph",
+     "score": 0.51418,
+     "hits": 13
+    },
+    {
+     "unit": "qc3626.d5.k2",
+     "origin": "graph",
+     "score": 0.506114,
+     "hits": 2
     },
     {
      "unit": "qc3626.d46.k2",
      "origin": "graph",
-     "score": 0.558943,
+     "score": 0.50519,
      "hits": 5
     },
     {
-     "unit": "qc3626.d6.k2",
+     "unit": "qc3626.d28.k2",
      "origin": "graph",
-     "score": 0.553833,
-     "hits": 8
-    },
-    {
-     "unit": "qc3626.d45.k2",
-     "origin": "graph",
-     "score": 0.493951,
-     "hits": 5
+     "score": 0.467158,
+     "hits": 1
     }
    ],
    "entry": [
@@ -1323,11 +1313,9 @@
     "qc3626.d18.k5",
     "qc3626.d20.k1",
     "qc3626.d23.k1",
+    "qc3626.d17.k2",
     "qc3626.d21.k2",
-    "qc3626.d47.k10",
-    "qc3626.d23.k2",
-    "qc3626.d21.k6",
-    "qc3626.d42.k1"
+    "qc3626.d23.k2"
    ],
    "ranked": [
     {
@@ -1363,38 +1351,26 @@
     {
      "unit": "qc3626.d23.k1",
      "origin": "graph",
-     "score": 0.63368,
+     "score": 0.575303,
      "hits": 6
+    },
+    {
+     "unit": "qc3626.d17.k2",
+     "origin": "graph",
+     "score": 0.569327,
+     "hits": 4
     },
     {
      "unit": "qc3626.d21.k2",
      "origin": "graph",
-     "score": 0.627585,
+     "score": 0.565202,
      "hits": 7
-    },
-    {
-     "unit": "qc3626.d47.k10",
-     "origin": "graph",
-     "score": 0.619978,
-     "hits": 6
     },
     {
      "unit": "qc3626.d23.k2",
      "origin": "graph",
-     "score": 0.602833,
+     "score": 0.54908,
      "hits": 5
-    },
-    {
-     "unit": "qc3626.d21.k6",
-     "origin": "graph",
-     "score": 0.536415,
-     "hits": 3
-    },
-    {
-     "unit": "qc3626.d42.k1",
-     "origin": "graph",
-     "score": 0.483121,
-     "hits": 1
     }
    ],
    "entry": [
@@ -1621,13 +1597,13 @@
     "qc3626.d32.k1",
     "qc3626.d32.k3",
     "qc3626.d32.k4",
-    "qc3626.d41.k2",
     "qc3626.d47.k5",
+    "qc3626.d41.k2",
     "qc3626.d45.k2",
     "qc3626.d43.k1",
-    "qc3626.d21.k4",
+    "qc3626.d22.k3",
     "qc3626.d21.k5",
-    "qc3626.d22.k3"
+    "qc3626.d46.k1"
    ],
    "ranked": [
     {
@@ -1661,45 +1637,45 @@
      "hits": 12
     },
     {
-     "unit": "qc3626.d41.k2",
-     "origin": "graph",
-     "score": 0.701083,
-     "hits": 18
-    },
-    {
      "unit": "qc3626.d47.k5",
      "origin": "graph",
-     "score": 0.685956,
+     "score": 0.620039,
      "hits": 8
+    },
+    {
+     "unit": "qc3626.d41.k2",
+     "origin": "graph",
+     "score": 0.61275,
+     "hits": 18
     },
     {
      "unit": "qc3626.d45.k2",
      "origin": "graph",
-     "score": 0.657203,
+     "score": 0.585266,
      "hits": 10
     },
     {
      "unit": "qc3626.d43.k1",
      "origin": "graph",
-     "score": 0.644834,
+     "score": 0.575756,
      "hits": 9
-    },
-    {
-     "unit": "qc3626.d21.k4",
-     "origin": "graph",
-     "score": 0.579541,
-     "hits": 6
-    },
-    {
-     "unit": "qc3626.d21.k5",
-     "origin": "graph",
-     "score": 0.570267,
-     "hits": 2
     },
     {
      "unit": "qc3626.d22.k3",
      "origin": "graph",
-     "score": 0.570123,
+     "score": 0.549328,
+     "hits": 1
+    },
+    {
+     "unit": "qc3626.d21.k5",
+     "origin": "graph",
+     "score": 0.537308,
+     "hits": 2
+    },
+    {
+     "unit": "qc3626.d46.k1",
+     "origin": "graph",
+     "score": 0.528407,
      "hits": 1
     }
    ],
@@ -1966,12 +1942,12 @@
     "qc3626.d37.k1",
     "qc3626.d41.k1",
     "qc3626.d43.k1",
-    "qc3626.d21.k4",
     "qc3626.d41.k6",
+    "qc3626.d21.k4",
     "qc3626.d21.k5",
-    "qc3626.d41.k4",
     "qc3626.d38.k1",
-    "qc3626.d45.k2"
+    "qc3626.d45.k2",
+    "qc3626.d41.k4"
    ],
    "ranked": [
     {
@@ -2007,44 +1983,44 @@
     {
      "unit": "qc3626.d43.k1",
      "origin": "graph",
-     "score": 0.624395,
+     "score": 0.555317,
      "hits": 9
-    },
-    {
-     "unit": "qc3626.d21.k4",
-     "origin": "graph",
-     "score": 0.572629,
-     "hits": 7
     },
     {
      "unit": "qc3626.d41.k6",
      "origin": "graph",
-     "score": 0.544016,
+     "score": 0.523222,
      "hits": 1
+    },
+    {
+     "unit": "qc3626.d21.k4",
+     "origin": "graph",
+     "score": 0.510245,
+     "hits": 7
     },
     {
      "unit": "qc3626.d21.k5",
      "origin": "graph",
-     "score": 0.511183,
+     "score": 0.490389,
      "hits": 1
-    },
-    {
-     "unit": "qc3626.d41.k4",
-     "origin": "graph",
-     "score": 0.509807,
-     "hits": 3
     },
     {
      "unit": "qc3626.d38.k1",
      "origin": "graph",
-     "score": 0.505218,
+     "score": 0.484424,
      "hits": 1
     },
     {
      "unit": "qc3626.d45.k2",
      "origin": "graph",
-     "score": 0.492176,
+     "score": 0.471381,
      "hits": 1
+    },
+    {
+     "unit": "qc3626.d41.k4",
+     "origin": "graph",
+     "score": 0.468218,
+     "hits": 3
     }
    ],
    "entry": [
@@ -2313,8 +2289,8 @@
     "qc3626.d28.k2",
     "qc3626.d29.k3",
     "qc3626.d29.k2",
-    "qc3626.d21.k1",
     "qc3626.d47.k10",
+    "qc3626.d21.k1",
     "qc3626.d21.k4"
    ],
    "ranked": [
@@ -2351,25 +2327,25 @@
     {
      "unit": "qc3626.d29.k2",
      "origin": "graph",
-     "score": 0.5737,
+     "score": 0.499153,
      "hits": 11
-    },
-    {
-     "unit": "qc3626.d21.k1",
-     "origin": "graph",
-     "score": 0.538185,
-     "hits": 7
     },
     {
      "unit": "qc3626.d47.k10",
      "origin": "graph",
-     "score": 0.516805,
+     "score": 0.483846,
      "hits": 2
+    },
+    {
+     "unit": "qc3626.d21.k1",
+     "origin": "graph",
+     "score": 0.475802,
+     "hits": 7
     },
     {
      "unit": "qc3626.d21.k4",
      "origin": "graph",
-     "score": 0.442895,
+     "score": 0.422101,
      "hits": 1
     }
    ],
@@ -2621,9 +2597,9 @@
     "qc3626.d20.k3",
     "qc3626.d49",
     "qc3626.d50.k3",
-    "qc3626.d39.k5",
-    "qc3626.d7.k2",
     "qc3626.d22.k3",
+    "qc3626.d7.k2",
+    "qc3626.d39.k5",
     "qc3626.d25.k1",
     "qc3626.d47.k8"
    ],
@@ -2659,33 +2635,33 @@
      "hits": 0
     },
     {
-     "unit": "qc3626.d39.k5",
+     "unit": "qc3626.d22.k3",
      "origin": "graph",
-     "score": 0.40294,
-     "hits": 5
+     "score": 0.357382,
+     "hits": 3
     },
     {
      "unit": "qc3626.d7.k2",
      "origin": "graph",
-     "score": 0.40114,
+     "score": 0.352857,
      "hits": 4
     },
     {
-     "unit": "qc3626.d22.k3",
+     "unit": "qc3626.d39.k5",
      "origin": "graph",
-     "score": 0.398971,
-     "hits": 3
+     "score": 0.349187,
+     "hits": 5
     },
     {
      "unit": "qc3626.d25.k1",
      "origin": "graph",
-     "score": 0.341664,
+     "score": 0.300076,
      "hits": 3
     },
     {
      "unit": "qc3626.d47.k8",
      "origin": "graph",
-     "score": 0.279712,
+     "score": 0.258918,
      "hits": 1
     }
    ],
@@ -2851,10 +2827,9 @@
     "qc3626.d19",
     "qc3626.d5.k2",
     "qc3626.d26.k5",
+    "qc3626.d43.k2",
     "qc3626.d26.k6",
-    "qc3626.d26.k1",
-    "qc3626.d21.k4",
-    "qc3626.d25.k1"
+    "qc3626.d21.k6"
    ],
    "ranked": [
     {
@@ -2890,38 +2865,32 @@
     {
      "unit": "qc3626.d5.k2",
      "origin": "graph",
-     "score": 0.763783,
+     "score": 0.7155,
      "hits": 4
     },
     {
      "unit": "qc3626.d26.k5",
      "origin": "graph",
-     "score": 0.660378,
+     "score": 0.639584,
+     "hits": 1
+    },
+    {
+     "unit": "qc3626.d43.k2",
+     "origin": "graph",
+     "score": 0.591615,
      "hits": 1
     },
     {
      "unit": "qc3626.d26.k6",
      "origin": "graph",
-     "score": 0.633801,
+     "score": 0.580048,
      "hits": 5
     },
     {
-     "unit": "qc3626.d26.k1",
+     "unit": "qc3626.d21.k6",
      "origin": "graph",
-     "score": 0.614819,
-     "hits": 3
-    },
-    {
-     "unit": "qc3626.d21.k4",
-     "origin": "graph",
-     "score": 0.600418,
+     "score": 0.501699,
      "hits": 1
-    },
-    {
-     "unit": "qc3626.d25.k1",
-     "origin": "graph",
-     "score": 0.539652,
-     "hits": 3
     }
    ],
    "entry": [
@@ -3112,8 +3081,8 @@
     "qc3626.d13.k3",
     "qc3626.d14.k2",
     "qc3626.d21.k1",
-    "qc3626.d13.k2",
-    "qc3626.d42.k1"
+    "qc3626.d46.k2",
+    "qc3626.d28.k2"
    ],
    "ranked": [
     {
@@ -3147,15 +3116,15 @@
      "hits": 14
     },
     {
-     "unit": "qc3626.d13.k2",
+     "unit": "qc3626.d46.k2",
      "origin": "graph",
-     "score": 0.608754,
-     "hits": 4
+     "score": 0.575699,
+     "hits": 2
     },
     {
-     "unit": "qc3626.d42.k1",
+     "unit": "qc3626.d28.k2",
      "origin": "graph",
-     "score": 0.497396,
+     "score": 0.384064,
      "hits": 1
     }
    ],
@@ -3505,13 +3474,13 @@
     {
      "unit": "qc3626.d21.k1",
      "origin": "graph",
-     "score": 0.634824,
+     "score": 0.61403,
      "hits": 1
     },
     {
      "unit": "qc3626.d21.k2",
      "origin": "graph",
-     "score": 0.624204,
+     "score": 0.60341,
      "hits": 1
     }
    ],
@@ -3623,12 +3592,12 @@
     "qc3626.d23.k1",
     "qc3626.d23.k3",
     "qc3626.d21.k1",
-    "qc3626.d45.k2",
-    "qc3626.d47.k10",
     "qc3626.d17.k2",
     "qc3626.d44.k2",
-    "qc3626.d43.k2",
-    "qc3626.d45.k1"
+    "qc3626.d41.k5",
+    "qc3626.d28.k1",
+    "qc3626.d47.k10",
+    "qc3626.d45.k2"
    ],
    "ranked": [
     {
@@ -3662,40 +3631,40 @@
      "hits": 14
     },
     {
-     "unit": "qc3626.d45.k2",
-     "origin": "graph",
-     "score": 0.695854,
-     "hits": 16
-    },
-    {
-     "unit": "qc3626.d47.k10",
-     "origin": "graph",
-     "score": 0.670002,
-     "hits": 6
-    },
-    {
      "unit": "qc3626.d17.k2",
      "origin": "graph",
-     "score": 0.669507,
+     "score": 0.621224,
      "hits": 4
     },
     {
      "unit": "qc3626.d44.k2",
      "origin": "graph",
-     "score": 0.650642,
+     "score": 0.617683,
      "hits": 2
     },
     {
-     "unit": "qc3626.d43.k2",
+     "unit": "qc3626.d41.k5",
      "origin": "graph",
-     "score": 0.646362,
-     "hits": 14
+     "score": 0.612889,
+     "hits": 1
     },
     {
-     "unit": "qc3626.d45.k1",
+     "unit": "qc3626.d28.k1",
      "origin": "graph",
-     "score": 0.642653,
-     "hits": 3
+     "score": 0.612668,
+     "hits": 1
+    },
+    {
+     "unit": "qc3626.d47.k10",
+     "origin": "graph",
+     "score": 0.611625,
+     "hits": 6
+    },
+    {
+     "unit": "qc3626.d45.k2",
+     "origin": "graph",
+     "score": 0.610858,
+     "hits": 16
     }
    ],
    "entry": [
@@ -3939,9 +3908,8 @@
     "qc3626.d47.k10",
     "qc3626.d23.k3",
     "qc3626.d21.k1",
-    "qc3626.d23.k1",
     "qc3626.d41.k5",
-    "qc3626.d45.k2"
+    "qc3626.d27.k3"
    ],
    "ranked": [
     {
@@ -3977,32 +3945,26 @@
     {
      "unit": "qc3626.d23.k3",
      "origin": "graph",
-     "score": 0.703517,
+     "score": 0.655234,
      "hits": 4
     },
     {
      "unit": "qc3626.d21.k1",
      "origin": "graph",
-     "score": 0.701523,
+     "score": 0.63914,
      "hits": 7
-    },
-    {
-     "unit": "qc3626.d23.k1",
-     "origin": "graph",
-     "score": 0.686357,
-     "hits": 8
     },
     {
      "unit": "qc3626.d41.k5",
      "origin": "graph",
-     "score": 0.673938,
+     "score": 0.632349,
      "hits": 3
     },
     {
-     "unit": "qc3626.d45.k2",
+     "unit": "qc3626.d27.k3",
      "origin": "graph",
-     "score": 0.638001,
-     "hits": 8
+     "score": 0.621872,
+     "hits": 4
     }
    ],
    "entry": [
@@ -4327,25 +4289,25 @@
     {
      "unit": "qc3626.d32.k2",
      "origin": "graph",
-     "score": 0.643068,
+     "score": 0.601479,
      "hits": 3
     },
     {
      "unit": "qc3626.d27.k1",
      "origin": "graph",
-     "score": 0.557584,
+     "score": 0.524626,
      "hits": 2
     },
     {
      "unit": "qc3626.d21.k2",
      "origin": "graph",
-     "score": 0.551923,
+     "score": 0.518964,
      "hits": 2
     },
     {
      "unit": "qc3626.d5.k2",
      "origin": "graph",
-     "score": 0.533009,
+     "score": 0.512215,
      "hits": 1
     }
    ],
@@ -4509,7 +4471,7 @@
     {
      "unit": "qc3626.d36.k4",
      "origin": "graph",
-     "score": 0.633292,
+     "score": 0.574914,
      "hits": 6
     }
    ],
@@ -4680,13 +4642,13 @@
     {
      "unit": "qc3626.d46.k1",
      "origin": "graph",
-     "score": 0.668429,
+     "score": 0.593882,
      "hits": 11
     },
     {
      "unit": "qc3626.d46.k2",
      "origin": "graph",
-     "score": 0.612262,
+     "score": 0.558509,
      "hits": 5
     }
    ],
@@ -4884,25 +4846,25 @@
     {
      "unit": "qc3626.d45.k2",
      "origin": "graph",
-     "score": 0.751599,
+     "score": 0.666603,
      "hits": 16
     },
     {
      "unit": "qc3626.d47.k10",
      "origin": "graph",
-     "score": 0.689641,
+     "score": 0.631263,
      "hits": 6
     },
     {
      "unit": "qc3626.d23.k2",
      "origin": "graph",
-     "score": 0.667143,
+     "score": 0.61339,
      "hits": 5
     },
     {
      "unit": "qc3626.d28.k2",
      "origin": "graph",
-     "score": 0.518675,
+     "score": 0.497881,
      "hits": 1
     }
    ],
@@ -5314,19 +5276,19 @@
     {
      "unit": "qc3626.d17.k2",
      "origin": "graph",
-     "score": 0.771541,
+     "score": 0.645852,
      "hits": 65
     },
     {
      "unit": "qc3626.d46.k2",
      "origin": "graph",
-     "score": 0.630984,
+     "score": 0.577231,
      "hits": 5
     },
     {
      "unit": "qc3626.d42.k1",
      "origin": "graph",
-     "score": 0.499905,
+     "score": 0.47911,
      "hits": 1
     }
    ],
@@ -5686,11 +5648,12 @@
     "qc3626.d45.k2",
     "qc3626.d23.k1",
     "qc3626.d45.k1",
-    "qc3626.d43.k2",
     "qc3626.d44.k1",
     "qc3626.d23.k2",
+    "qc3626.d43.k2",
+    "qc3626.d41.k5",
     "qc3626.d47.k10",
-    "qc3626.d28.k1"
+    "qc3626.d28.k2"
    ],
    "ranked": [
     {
@@ -5724,34 +5687,40 @@
      "hits": 4
     },
     {
-     "unit": "qc3626.d43.k2",
-     "origin": "graph",
-     "score": 0.687767,
-     "hits": 14
-    },
-    {
      "unit": "qc3626.d44.k1",
      "origin": "graph",
-     "score": 0.679249,
+     "score": 0.620872,
      "hits": 6
     },
     {
      "unit": "qc3626.d23.k2",
      "origin": "graph",
-     "score": 0.666905,
+     "score": 0.613152,
      "hits": 5
+    },
+    {
+     "unit": "qc3626.d43.k2",
+     "origin": "graph",
+     "score": 0.606525,
+     "hits": 14
+    },
+    {
+     "unit": "qc3626.d41.k5",
+     "origin": "graph",
+     "score": 0.597425,
+     "hits": 1
     },
     {
      "unit": "qc3626.d47.k10",
      "origin": "graph",
-     "score": 0.648133,
+     "score": 0.589756,
      "hits": 6
     },
     {
-     "unit": "qc3626.d28.k1",
+     "unit": "qc3626.d28.k2",
      "origin": "graph",
-     "score": 0.644947,
-     "hits": 5
+     "score": 0.543033,
+     "hits": 1
     }
    ],
    "entry": [
@@ -6078,11 +6047,11 @@
     "qc3626.d26.k4",
     "qc3626.d25.k1",
     "qc3626.d26.k6",
-    "qc3626.d17.k1",
-    "qc3626.d41.k2",
     "qc3626.d26.k5",
     "qc3626.d21.k4",
-    "qc3626.d47.k5"
+    "qc3626.d17.k1",
+    "qc3626.d21.k5",
+    "qc3626.d27.k3"
    ],
    "ranked": [
     {
@@ -6118,44 +6087,44 @@
     {
      "unit": "qc3626.d25.k1",
      "origin": "graph",
-     "score": 0.66302,
+     "score": 0.621431,
      "hits": 3
     },
     {
      "unit": "qc3626.d26.k6",
      "origin": "graph",
-     "score": 0.661206,
+     "score": 0.607453,
      "hits": 5
-    },
-    {
-     "unit": "qc3626.d17.k1",
-     "origin": "graph",
-     "score": 0.660726,
-     "hits": 6
-    },
-    {
-     "unit": "qc3626.d41.k2",
-     "origin": "graph",
-     "score": 0.62493,
-     "hits": 10
     },
     {
      "unit": "qc3626.d26.k5",
      "origin": "graph",
-     "score": 0.624597,
+     "score": 0.603802,
      "hits": 1
     },
     {
      "unit": "qc3626.d21.k4",
      "origin": "graph",
-     "score": 0.62404,
+     "score": 0.603245,
      "hits": 1
     },
     {
-     "unit": "qc3626.d47.k5",
+     "unit": "qc3626.d17.k1",
      "origin": "graph",
-     "score": 0.597679,
-     "hits": 8
+     "score": 0.602348,
+     "hits": 6
+    },
+    {
+     "unit": "qc3626.d21.k5",
+     "origin": "graph",
+     "score": 0.568449,
+     "hits": 1
+    },
+    {
+     "unit": "qc3626.d27.k3",
+     "origin": "graph",
+     "score": 0.557118,
+     "hits": 1
     }
    ],
    "entry": [
@@ -6351,8 +6320,8 @@
     "qc3626.d25.k2",
     "qc3626.d26.k4",
     "qc3626.d26.k7",
-    "qc3626.d17.k1",
     "qc3626.d27.k4",
+    "qc3626.d17.k1",
     "qc3626.d17.k2",
     "qc3626.d25.k1"
    ],
@@ -6388,27 +6357,27 @@
      "hits": 8
     },
     {
-     "unit": "qc3626.d17.k1",
-     "origin": "graph",
-     "score": 0.737182,
-     "hits": 6
-    },
-    {
      "unit": "qc3626.d27.k4",
      "origin": "graph",
-     "score": 0.737104,
+     "score": 0.688821,
      "hits": 4
+    },
+    {
+     "unit": "qc3626.d17.k1",
+     "origin": "graph",
+     "score": 0.678805,
+     "hits": 6
     },
     {
      "unit": "qc3626.d17.k2",
      "origin": "graph",
-     "score": 0.718779,
+     "score": 0.670496,
      "hits": 4
     },
     {
      "unit": "qc3626.d25.k1",
      "origin": "graph",
-     "score": 0.64181,
+     "score": 0.600221,
      "hits": 3
     }
    ],
@@ -6678,10 +6647,10 @@
     "qc3626.d39.k4",
     "qc3626.d41.k3",
     "qc3626.d47.k7",
-    "qc3626.d17.k2",
-    "qc3626.d41.k2",
-    "qc3626.d38.k9",
     "qc3626.d21.k4",
+    "qc3626.d41.k2",
+    "qc3626.d17.k2",
+    "qc3626.d38.k9",
     "qc3626.d46.k2"
    ],
    "ranked": [
@@ -6716,33 +6685,33 @@
      "hits": 8
     },
     {
-     "unit": "qc3626.d17.k2",
+     "unit": "qc3626.d21.k4",
      "origin": "graph",
-     "score": 0.644945,
-     "hits": 12
+     "score": 0.58353,
+     "hits": 1
     },
     {
      "unit": "qc3626.d41.k2",
      "origin": "graph",
-     "score": 0.640116,
+     "score": 0.568179,
      "hits": 10
+    },
+    {
+     "unit": "qc3626.d17.k2",
+     "origin": "graph",
+     "score": 0.567997,
+     "hits": 12
     },
     {
      "unit": "qc3626.d38.k9",
      "origin": "graph",
-     "score": 0.608902,
+     "score": 0.567314,
      "hits": 3
-    },
-    {
-     "unit": "qc3626.d21.k4",
-     "origin": "graph",
-     "score": 0.604325,
-     "hits": 1
     },
     {
      "unit": "qc3626.d46.k2",
      "origin": "graph",
-     "score": 0.599688,
+     "score": 0.56673,
      "hits": 2
     }
    ],
@@ -6998,8 +6967,8 @@
     "qc3626.d40.k2",
     "qc3626.d40.k1",
     "qc3626.d47.k7",
-    "qc3626.d44.k2",
     "qc3626.d41.k5",
+    "qc3626.d44.k2",
     "qc3626.d45.k2",
     "qc3626.d23.k1",
     "qc3626.d27.k3"
@@ -7036,33 +7005,33 @@
      "hits": 8
     },
     {
-     "unit": "qc3626.d44.k2",
-     "origin": "graph",
-     "score": 0.628117,
-     "hits": 7
-    },
-    {
      "unit": "qc3626.d41.k5",
      "origin": "graph",
-     "score": 0.611384,
+     "score": 0.569795,
      "hits": 3
+    },
+    {
+     "unit": "qc3626.d44.k2",
+     "origin": "graph",
+     "score": 0.565734,
+     "hits": 7
     },
     {
      "unit": "qc3626.d45.k2",
      "origin": "graph",
-     "score": 0.591151,
+     "score": 0.549562,
      "hits": 3
     },
     {
      "unit": "qc3626.d23.k1",
      "origin": "graph",
-     "score": 0.570673,
+     "score": 0.529085,
      "hits": 3
     },
     {
      "unit": "qc3626.d27.k3",
      "origin": "graph",
-     "score": 0.55637,
+     "score": 0.514781,
      "hits": 3
     }
    ],
@@ -7273,11 +7242,12 @@
     "qc3626.d47.k6",
     "qc3626.d17.k2",
     "qc3626.d26.k4",
-    "qc3626.d43.k2",
     "qc3626.d21.k1",
     "qc3626.d46.k1",
-    "qc3626.d44.k1",
-    "qc3626.d47.k10"
+    "qc3626.d43.k2",
+    "qc3626.d5.k2",
+    "qc3626.d42.k1",
+    "qc3626.d28.k2"
    ],
    "ranked": [
     {
@@ -7311,34 +7281,40 @@
      "hits": 6
     },
     {
-     "unit": "qc3626.d43.k2",
-     "origin": "graph",
-     "score": 0.709517,
-     "hits": 15
-    },
-    {
      "unit": "qc3626.d21.k1",
      "origin": "graph",
-     "score": 0.703343,
+     "score": 0.640959,
      "hits": 7
     },
     {
      "unit": "qc3626.d46.k1",
      "origin": "graph",
-     "score": 0.675257,
+     "score": 0.626973,
      "hits": 4
     },
     {
-     "unit": "qc3626.d44.k1",
+     "unit": "qc3626.d43.k2",
      "origin": "graph",
-     "score": 0.670989,
-     "hits": 6
+     "score": 0.62634,
+     "hits": 15
     },
     {
-     "unit": "qc3626.d47.k10",
+     "unit": "qc3626.d5.k2",
      "origin": "graph",
-     "score": 0.666436,
-     "hits": 6
+     "score": 0.617369,
+     "hits": 2
+    },
+    {
+     "unit": "qc3626.d42.k1",
+     "origin": "graph",
+     "score": 0.543894,
+     "hits": 1
+    },
+    {
+     "unit": "qc3626.d28.k2",
+     "origin": "graph",
+     "score": 0.503588,
+     "hits": 1
     }
    ],
    "entry": [
@@ -7690,19 +7666,19 @@
     {
      "unit": "qc3626.d29.k2",
      "origin": "graph",
-     "score": 0.489298,
+     "score": 0.420221,
      "hits": 9
     },
     {
      "unit": "qc3626.d35",
      "origin": "graph",
-     "score": 0.48463,
+     "score": 0.412693,
      "hits": 10
     },
     {
      "unit": "qc3626.d35.k1",
      "origin": "graph",
-     "score": 0.405671,
+     "score": 0.384877,
      "hits": 1
     }
    ],
@@ -7903,9 +7879,9 @@
     "qc3626.d45.k2",
     "qc3626.d44.k1",
     "qc3626.d23.k1",
-    "qc3626.d43.k2",
+    "qc3626.d21.k1",
     "qc3626.d45.k1",
-    "qc3626.d28.k2"
+    "qc3626.d41.k5"
    ],
    "ranked": [
     {
@@ -7941,25 +7917,25 @@
     {
      "unit": "qc3626.d23.k1",
      "origin": "graph",
-     "score": 0.562049,
+     "score": 0.496133,
      "hits": 8
     },
     {
-     "unit": "qc3626.d43.k2",
+     "unit": "qc3626.d21.k1",
      "origin": "graph",
-     "score": 0.555133,
-     "hits": 15
+     "score": 0.485555,
+     "hits": 7
     },
     {
      "unit": "qc3626.d45.k1",
      "origin": "graph",
-     "score": 0.503129,
+     "score": 0.46154,
      "hits": 3
     },
     {
-     "unit": "qc3626.d28.k2",
+     "unit": "qc3626.d41.k5",
      "origin": "graph",
-     "score": 0.455873,
+     "score": 0.442086,
      "hits": 1
     }
    ],
@@ -8362,8 +8338,8 @@
     "qc3626.d5.k2",
     "qc3626.d22.k3",
     "qc3626.d21.k6",
+    "qc3626.d46.k1",
     "qc3626.d41.k3",
-    "qc3626.d26.k1",
     "qc3626.d39.k5"
    ],
    "ranked": [
@@ -8400,37 +8376,37 @@
     {
      "unit": "qc3626.d5.k2",
      "origin": "graph",
-     "score": 0.466702,
+     "score": 0.445907,
      "hits": 1
     },
     {
      "unit": "qc3626.d22.k3",
      "origin": "graph",
-     "score": 0.461867,
+     "score": 0.441072,
      "hits": 1
     },
     {
      "unit": "qc3626.d21.k6",
      "origin": "graph",
-     "score": 0.449714,
+     "score": 0.428919,
+     "hits": 1
+    },
+    {
+     "unit": "qc3626.d46.k1",
+     "origin": "graph",
+     "score": 0.421543,
      "hits": 1
     },
     {
      "unit": "qc3626.d41.k3",
      "origin": "graph",
-     "score": 0.446516,
-     "hits": 2
-    },
-    {
-     "unit": "qc3626.d26.k1",
-     "origin": "graph",
-     "score": 0.444922,
+     "score": 0.413557,
      "hits": 2
     },
     {
      "unit": "qc3626.d39.k5",
      "origin": "graph",
-     "score": 0.436222,
+     "score": 0.394633,
      "hits": 3
     }
    ],
@@ -8608,10 +8584,10 @@
     "qc3626.d20.k1",
     "qc3626.d51",
     "qc3626.d36.k3",
+    "qc3626.d5.k2",
+    "qc3626.d22.k3",
     "qc3626.d23.k1",
-    "qc3626.d45.k2",
-    "qc3626.d41.k5",
-    "qc3626.d47.k10"
+    "qc3626.d21.k6"
    ],
    "ranked": [
     {
@@ -8647,32 +8623,32 @@
     {
      "unit": "qc3626.d36.k3",
      "origin": "graph",
-     "score": 0.468342,
+     "score": 0.420059,
      "hits": 4
+    },
+    {
+     "unit": "qc3626.d5.k2",
+     "origin": "graph",
+     "score": 0.417132,
+     "hits": 1
+    },
+    {
+     "unit": "qc3626.d22.k3",
+     "origin": "graph",
+     "score": 0.416936,
+     "hits": 1
     },
     {
      "unit": "qc3626.d23.k1",
      "origin": "graph",
-     "score": 0.457929,
+     "score": 0.41634,
      "hits": 3
     },
     {
-     "unit": "qc3626.d45.k2",
+     "unit": "qc3626.d21.k6",
      "origin": "graph",
-     "score": 0.455991,
-     "hits": 3
-    },
-    {
-     "unit": "qc3626.d41.k5",
-     "origin": "graph",
-     "score": 0.447953,
-     "hits": 3
-    },
-    {
-     "unit": "qc3626.d47.k10",
-     "origin": "graph",
-     "score": 0.443367,
-     "hits": 3
+     "score": 0.34915,
+     "hits": 1
     }
    ],
    "entry": [
@@ -8867,11 +8843,12 @@
     "qc3626.d21.k4",
     "qc3626.d36.k2",
     "qc3626.d23.k1",
-    "qc3626.d41.k2",
-    "qc3626.d23.k3",
     "qc3626.d21.k5",
+    "qc3626.d23.k3",
     "qc3626.d5.k2",
-    "qc3626.d43.k1"
+    "qc3626.d26.k1",
+    "qc3626.d5.k1",
+    "qc3626.d41.k4"
    ],
    "ranked": [
     {
@@ -8907,38 +8884,44 @@
     {
      "unit": "qc3626.d23.k1",
      "origin": "graph",
-     "score": 0.629864,
+     "score": 0.576111,
      "hits": 5
-    },
-    {
-     "unit": "qc3626.d41.k2",
-     "origin": "graph",
-     "score": 0.628021,
-     "hits": 21
-    },
-    {
-     "unit": "qc3626.d23.k3",
-     "origin": "graph",
-     "score": 0.61419,
-     "hits": 4
     },
     {
      "unit": "qc3626.d21.k5",
      "origin": "graph",
-     "score": 0.610901,
+     "score": 0.569312,
      "hits": 3
+    },
+    {
+     "unit": "qc3626.d23.k3",
+     "origin": "graph",
+     "score": 0.565907,
+     "hits": 4
     },
     {
      "unit": "qc3626.d5.k2",
      "origin": "graph",
-     "score": 0.589671,
+     "score": 0.541388,
      "hits": 4
     },
     {
-     "unit": "qc3626.d43.k1",
+     "unit": "qc3626.d26.k1",
      "origin": "graph",
-     "score": 0.570543,
-     "hits": 9
+     "score": 0.536578,
+     "hits": 2
+    },
+    {
+     "unit": "qc3626.d5.k1",
+     "origin": "graph",
+     "score": 0.518643,
+     "hits": 1
+    },
+    {
+     "unit": "qc3626.d41.k4",
+     "origin": "graph",
+     "score": 0.495774,
+     "hits": 3
     }
    ],
    "entry": [
@@ -9150,11 +9133,11 @@
     "qc3626.d18.k5",
     "qc3626.d21.k3",
     "qc3626.d21.k1",
-    "qc3626.d41.k2",
     "qc3626.d21.k5",
     "qc3626.d21.k6",
+    "qc3626.d26.k1",
     "qc3626.d22.k3",
-    "qc3626.d43.k1"
+    "qc3626.d19"
    ],
    "ranked": [
     {
@@ -9190,44 +9173,44 @@
     {
      "unit": "qc3626.d21.k3",
      "origin": "graph",
-     "score": 0.578,
+     "score": 0.515617,
      "hits": 7
     },
     {
      "unit": "qc3626.d21.k1",
      "origin": "graph",
-     "score": 0.576738,
+     "score": 0.514354,
      "hits": 7
-    },
-    {
-     "unit": "qc3626.d41.k2",
-     "origin": "graph",
-     "score": 0.557897,
-     "hits": 21
     },
     {
      "unit": "qc3626.d21.k5",
      "origin": "graph",
-     "score": 0.548222,
+     "score": 0.506633,
      "hits": 3
     },
     {
      "unit": "qc3626.d21.k6",
      "origin": "graph",
-     "score": 0.499684,
+     "score": 0.47889,
      "hits": 1
+    },
+    {
+     "unit": "qc3626.d26.k1",
+     "origin": "graph",
+     "score": 0.477925,
+     "hits": 2
     },
     {
      "unit": "qc3626.d22.k3",
      "origin": "graph",
-     "score": 0.49658,
+     "score": 0.475786,
      "hits": 1
     },
     {
-     "unit": "qc3626.d43.k1",
+     "unit": "qc3626.d19",
      "origin": "graph",
-     "score": 0.495086,
-     "hits": 9
+     "score": 0.433027,
+     "hits": 1
     }
    ],
    "entry": [
@@ -9416,13 +9399,12 @@
     "qc3626.d41.k2",
     "qc3626.d41.k1",
     "qc3626.d47.k5",
-    "qc3626.d21.k4",
     "qc3626.d21.k5",
     "qc3626.d37.k1",
+    "qc3626.d21.k4",
     "qc3626.d41.k5",
-    "qc3626.d41.k4",
     "qc3626.d27.k3",
-    "qc3626.d38.k1"
+    "qc3626.d27.k4"
    ],
    "ranked": [
     {
@@ -9456,45 +9438,39 @@
      "hits": 16
     },
     {
-     "unit": "qc3626.d21.k4",
-     "origin": "graph",
-     "score": 0.564418,
-     "hits": 7
-    },
-    {
      "unit": "qc3626.d21.k5",
      "origin": "graph",
-     "score": 0.547144,
+     "score": 0.52635,
      "hits": 1
     },
     {
      "unit": "qc3626.d37.k1",
      "origin": "graph",
-     "score": 0.536451,
+     "score": 0.515657,
      "hits": 1
+    },
+    {
+     "unit": "qc3626.d21.k4",
+     "origin": "graph",
+     "score": 0.502035,
+     "hits": 7
     },
     {
      "unit": "qc3626.d41.k5",
      "origin": "graph",
-     "score": 0.531657,
+     "score": 0.483373,
      "hits": 4
-    },
-    {
-     "unit": "qc3626.d41.k4",
-     "origin": "graph",
-     "score": 0.49842,
-     "hits": 3
     },
     {
      "unit": "qc3626.d27.k3",
      "origin": "graph",
-     "score": 0.485175,
+     "score": 0.46438,
      "hits": 1
     },
     {
-     "unit": "qc3626.d38.k1",
+     "unit": "qc3626.d27.k4",
      "origin": "graph",
-     "score": 0.458775,
+     "score": 0.461927,
      "hits": 1
     }
    ],
@@ -9791,19 +9767,19 @@
     {
      "unit": "qc3626.d21.k1",
      "origin": "graph",
-     "score": 0.548873,
+     "score": 0.48649,
      "hits": 7
     },
     {
      "unit": "qc3626.d14.k2",
      "origin": "graph",
-     "score": 0.545414,
+     "score": 0.483031,
      "hits": 7
     },
     {
      "unit": "qc3626.d28.k2",
      "origin": "graph",
-     "score": 0.471083,
+     "score": 0.450289,
      "hits": 1
     }
    ],
@@ -10136,9 +10112,10 @@
     "qc3626.d43.k2",
     "qc3626.d41.k2",
     "qc3626.d17.k2",
-    "qc3626.d44.k1",
     "qc3626.d45.k2",
-    "qc3626.d21.k1"
+    "qc3626.d44.k1",
+    "qc3626.d21.k5",
+    "qc3626.d47.k6"
    ],
    "ranked": [
     {
@@ -10174,32 +10151,38 @@
     {
      "unit": "qc3626.d41.k2",
      "origin": "graph",
-     "score": 0.680899,
+     "score": 0.571771,
      "hits": 37
     },
     {
      "unit": "qc3626.d17.k2",
      "origin": "graph",
-     "score": 0.670076,
+     "score": 0.55394,
      "hits": 47
-    },
-    {
-     "unit": "qc3626.d44.k1",
-     "origin": "graph",
-     "score": 0.557657,
-     "hits": 9
     },
     {
      "unit": "qc3626.d45.k2",
      "origin": "graph",
-     "score": 0.55618,
+     "score": 0.502427,
      "hits": 5
     },
     {
-     "unit": "qc3626.d21.k1",
+     "unit": "qc3626.d44.k1",
      "origin": "graph",
-     "score": 0.537192,
-     "hits": 7
+     "score": 0.488579,
+     "hits": 9
+    },
+    {
+     "unit": "qc3626.d21.k5",
+     "origin": "graph",
+     "score": 0.476676,
+     "hits": 1
+    },
+    {
+     "unit": "qc3626.d47.k6",
+     "origin": "graph",
+     "score": 0.463895,
+     "hits": 5
     }
    ],
    "entry": [
@@ -10464,11 +10447,11 @@
     "qc3626.d37.k1",
     "qc3626.d41.k2",
     "qc3626.d21.k1",
+    "qc3626.d46.k3",
     "qc3626.d47.k5",
-    "qc3626.d45.k2",
-    "qc3626.d43.k1",
-    "qc3626.d21.k4",
-    "qc3626.d46.k3"
+    "qc3626.d21.k5",
+    "qc3626.d23.k1",
+    "qc3626.d43.k1"
    ],
    "ranked": [
     {
@@ -10504,38 +10487,38 @@
     {
      "unit": "qc3626.d21.k1",
      "origin": "graph",
-     "score": 0.614611,
+     "score": 0.552228,
      "hits": 7
-    },
-    {
-     "unit": "qc3626.d47.k5",
-     "origin": "graph",
-     "score": 0.597932,
-     "hits": 8
-    },
-    {
-     "unit": "qc3626.d45.k2",
-     "origin": "graph",
-     "score": 0.594991,
-     "hits": 15
-    },
-    {
-     "unit": "qc3626.d43.k1",
-     "origin": "graph",
-     "score": 0.587642,
-     "hits": 9
-    },
-    {
-     "unit": "qc3626.d21.k4",
-     "origin": "graph",
-     "score": 0.585044,
-     "hits": 11
     },
     {
      "unit": "qc3626.d46.k3",
      "origin": "graph",
-     "score": 0.582545,
+     "score": 0.540956,
      "hits": 3
+    },
+    {
+     "unit": "qc3626.d47.k5",
+     "origin": "graph",
+     "score": 0.532015,
+     "hits": 8
+    },
+    {
+     "unit": "qc3626.d21.k5",
+     "origin": "graph",
+     "score": 0.529268,
+     "hits": 3
+    },
+    {
+     "unit": "qc3626.d23.k1",
+     "origin": "graph",
+     "score": 0.526872,
+     "hits": 3
+    },
+    {
+     "unit": "qc3626.d43.k1",
+     "origin": "graph",
+     "score": 0.518564,
+     "hits": 9
     }
    ],
    "entry": [
@@ -10855,11 +10838,10 @@
     "qc3626.d27.k4",
     "qc3626.d26.k7",
     "qc3626.d27.k1",
-    "qc3626.d17.k2",
     "qc3626.d47.k1",
     "qc3626.d47.k10",
-    "qc3626.d47.k2",
-    "qc3626.d28.k2"
+    "qc3626.d27.k3",
+    "qc3626.d47.k2"
    ],
    "ranked": [
     {
@@ -10893,34 +10875,28 @@
      "hits": 16
     },
     {
-     "unit": "qc3626.d17.k2",
-     "origin": "graph",
-     "score": 0.688104,
-     "hits": 59
-    },
-    {
      "unit": "qc3626.d47.k1",
      "origin": "graph",
-     "score": 0.661162,
+     "score": 0.598779,
      "hits": 7
     },
     {
      "unit": "qc3626.d47.k10",
      "origin": "graph",
-     "score": 0.633874,
+     "score": 0.575497,
+     "hits": 6
+    },
+    {
+     "unit": "qc3626.d27.k3",
+     "origin": "graph",
+     "score": 0.573274,
      "hits": 6
     },
     {
      "unit": "qc3626.d47.k2",
      "origin": "graph",
-     "score": 0.611467,
+     "score": 0.553089,
      "hits": 6
-    },
-    {
-     "unit": "qc3626.d28.k2",
-     "origin": "graph",
-     "score": 0.462073,
-     "hits": 1
     }
    ],
    "entry": [
@@ -11197,8 +11173,8 @@
     "qc3626.d36.k3",
     "qc3626.d47.k10",
     "qc3626.d41.k5",
-    "qc3626.d20.k1",
     "qc3626.d35.k4",
+    "qc3626.d24.k2",
     "qc3626.d23.k1"
    ],
    "ranked": [
@@ -11233,21 +11209,21 @@
      "hits": 16
     },
     {
-     "unit": "qc3626.d20.k1",
-     "origin": "graph",
-     "score": 0.58657,
-     "hits": 6
-    },
-    {
      "unit": "qc3626.d35.k4",
      "origin": "graph",
-     "score": 0.585869,
+     "score": 0.54428,
+     "hits": 3
+    },
+    {
+     "unit": "qc3626.d24.k2",
+     "origin": "graph",
+     "score": 0.53503,
      "hits": 3
     },
     {
      "unit": "qc3626.d23.k1",
      "origin": "graph",
-     "score": 0.579048,
+     "score": 0.530764,
      "hits": 4
     }
    ],
@@ -11991,11 +11967,9 @@
     "qc3626.d21.k1",
     "qc3626.d17.k2",
     "qc3626.d43.k2",
-    "qc3626.d47.k10",
-    "qc3626.d28.k1",
-    "qc3626.d45.k2",
-    "qc3626.d28.k2",
-    "qc3626.d42.k1"
+    "qc3626.d46.k1",
+    "qc3626.d26.k6",
+    "qc3626.d47.k10"
    ],
    "ranked": [
     {
@@ -12031,38 +12005,26 @@
     {
      "unit": "qc3626.d43.k2",
      "origin": "graph",
-     "score": 0.643192,
+     "score": 0.560014,
      "hits": 15
+    },
+    {
+     "unit": "qc3626.d46.k1",
+     "origin": "graph",
+     "score": 0.521099,
+     "hits": 4
+    },
+    {
+     "unit": "qc3626.d26.k6",
+     "origin": "graph",
+     "score": 0.515043,
+     "hits": 2
     },
     {
      "unit": "qc3626.d47.k10",
      "origin": "graph",
-     "score": 0.572712,
+     "score": 0.514334,
      "hits": 6
-    },
-    {
-     "unit": "qc3626.d28.k1",
-     "origin": "graph",
-     "score": 0.570673,
-     "hits": 7
-    },
-    {
-     "unit": "qc3626.d45.k2",
-     "origin": "graph",
-     "score": 0.568062,
-     "hits": 5
-    },
-    {
-     "unit": "qc3626.d28.k2",
-     "origin": "graph",
-     "score": 0.509549,
-     "hits": 1
-    },
-    {
-     "unit": "qc3626.d42.k1",
-     "origin": "graph",
-     "score": 0.504687,
-     "hits": 1
     }
    ],
    "entry": [
@@ -12410,9 +12372,9 @@
     "qc3626.d35.k4",
     "qc3626.d40.k2",
     "qc3626.d47.k10",
+    "qc3626.d26.k6",
     "qc3626.d17.k2",
-    "qc3626.d23.k1",
-    "qc3626.d45.k2"
+    "qc3626.d28.k2"
    ],
    "ranked": [
     {
@@ -12448,26 +12410,26 @@
     {
      "unit": "qc3626.d47.k10",
      "origin": "graph",
-     "score": 0.564301,
+     "score": 0.522713,
      "hits": 3
+    },
+    {
+     "unit": "qc3626.d26.k6",
+     "origin": "graph",
+     "score": 0.506015,
+     "hits": 2
     },
     {
      "unit": "qc3626.d17.k2",
      "origin": "graph",
-     "score": 0.555477,
+     "score": 0.4971,
      "hits": 6
     },
     {
-     "unit": "qc3626.d23.k1",
+     "unit": "qc3626.d28.k2",
      "origin": "graph",
-     "score": 0.543983,
-     "hits": 4
-    },
-    {
-     "unit": "qc3626.d45.k2",
-     "origin": "graph",
-     "score": 0.515199,
-     "hits": 8
+     "score": 0.43373,
+     "hits": 1
     }
    ],
    "entry": [
@@ -12773,12 +12735,13 @@
     "qc3626.d39.k3",
     "qc3626.d43.k2",
     "qc3626.d26.k4",
-    "qc3626.d21.k1",
-    "qc3626.d47.k10",
     "qc3626.d46.k3",
+    "qc3626.d47.k10",
+    "qc3626.d21.k1",
+    "qc3626.d46.k1",
     "qc3626.d47.k6",
-    "qc3626.d44.k1",
-    "qc3626.d17.k2"
+    "qc3626.d21.k5",
+    "qc3626.d21.k4"
    ],
    "ranked": [
     {
@@ -12812,40 +12775,46 @@
      "hits": 6
     },
     {
-     "unit": "qc3626.d21.k1",
+     "unit": "qc3626.d46.k3",
      "origin": "graph",
-     "score": 0.617767,
-     "hits": 7
+     "score": 0.56038,
+     "hits": 3
     },
     {
      "unit": "qc3626.d47.k10",
      "origin": "graph",
-     "score": 0.605677,
+     "score": 0.557394,
      "hits": 4
     },
     {
-     "unit": "qc3626.d46.k3",
+     "unit": "qc3626.d21.k1",
      "origin": "graph",
-     "score": 0.601969,
-     "hits": 3
+     "score": 0.555384,
+     "hits": 7
+    },
+    {
+     "unit": "qc3626.d46.k1",
+     "origin": "graph",
+     "score": 0.548528,
+     "hits": 1
     },
     {
      "unit": "qc3626.d47.k6",
      "origin": "graph",
-     "score": 0.599592,
+     "score": 0.545839,
      "hits": 5
     },
     {
-     "unit": "qc3626.d44.k1",
+     "unit": "qc3626.d21.k5",
      "origin": "graph",
-     "score": 0.590777,
-     "hits": 9
+     "score": 0.533005,
+     "hits": 2
     },
     {
-     "unit": "qc3626.d17.k2",
+     "unit": "qc3626.d21.k4",
      "origin": "graph",
-     "score": 0.574773,
-     "hits": 3
+     "score": 0.506673,
+     "hits": 6
     }
    ],
    "entry": [
@@ -13074,9 +13043,9 @@
     "qc3626.d28.k1",
     "qc3626.d47.k7",
     "qc3626.d41.k5",
-    "qc3626.d17.k2",
     "qc3626.d27.k3",
     "qc3626.d44.k2",
+    "qc3626.d17.k2",
     "qc3626.d47.k10",
     "qc3626.d41.k3"
    ],
@@ -13112,33 +13081,33 @@
      "hits": 16
     },
     {
-     "unit": "qc3626.d17.k2",
-     "origin": "graph",
-     "score": 0.709141,
-     "hits": 53
-    },
-    {
      "unit": "qc3626.d27.k3",
      "origin": "graph",
-     "score": 0.649632,
+     "score": 0.616674,
      "hits": 2
     },
     {
      "unit": "qc3626.d44.k2",
      "origin": "graph",
-     "score": 0.635363,
+     "score": 0.602405,
      "hits": 2
+    },
+    {
+     "unit": "qc3626.d17.k2",
+     "origin": "graph",
+     "score": 0.589472,
+     "hits": 53
     },
     {
      "unit": "qc3626.d47.k10",
      "origin": "graph",
-     "score": 0.620159,
+     "score": 0.578571,
      "hits": 3
     },
     {
      "unit": "qc3626.d41.k3",
      "origin": "graph",
-     "score": 0.599347,
+     "score": 0.557758,
      "hits": 3
     }
    ],
