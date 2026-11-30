@@ -185,5 +185,107 @@ class RunEvalTests(unittest.TestCase):
         self.assertIs(systems.SYSTEM_PROMPT, SYSTEM_PROMPT)
 
 
+class BigIndex:
+    """14 real unit ids, ranked in file order; top_k = 5 like the [dense] config."""
+    top_k = 5
+    units = [{"id": u["id"], "heading": "H", "text": "T"} for u in _UNIT_RECORDS[:14]]
+
+    def search(self, query, k):
+        return [(u["id"], 1.0) for u in self.units][:k]
+
+
+class FakeRetrieval:
+    def __init__(self, units):
+        self.units = units
+
+    def record(self):
+        return {"units": self.units, "ranked": [], "triples": [{"x": 1}], "names": {"a": "b"}, "cypher": [{"name": "anchors"}]}
+
+
+class FakeRetriever:
+    def __init__(self, units, triples_in_context=False):
+        from src.retrieval.graph import GraphConfig
+
+        self.config = GraphConfig(triples_in_context=triples_in_context)
+        self.units, self.calls = units, 0
+
+    def retrieve(self, question):
+        self.calls += 1
+        return FakeRetrieval(self.units)
+
+    def context_units(self, result):
+        return [{"id": u, "heading": "G", "text": "T"} for u in result.units]
+
+
+def capturing():
+    seen = []
+
+    def capture(role, system, messages, **kwargs):
+        seen.append((system, messages[0]["content"]))
+        return fake_complete(role, system, messages, **kwargs)
+    return capture, seen
+
+
+class NewSystemsTests(unittest.TestCase):
+    def test_k12_puts_12_units_in_the_prompt_and_keeps_rag_baseline_at_top_k(self):
+        capture, seen = capturing()
+        rows = run_eval.evaluate("rag_baseline_k12", [question()], 1, None, UNITS, ARTICLES, complete_fn=capture,
+                                 index=BigIndex())
+        self.assertEqual(len(rows[0]["retrieved_ids"]), 12)
+        self.assertEqual(seen[0][1].count("(mã "), 12)
+        rows = run_eval.evaluate("rag_baseline", [question()], 1, None, UNITS, ARTICLES, complete_fn=capture,
+                                 index=BigIndex())
+        self.assertEqual(len(rows[0]["retrieved_ids"]), 10)
+        self.assertEqual(seen[1][1].count("(mã "), 5)
+
+    def test_graphrag_context_is_the_final_list_and_retrieval_runs_once(self):
+        capture, seen = capturing()
+        retriever = FakeRetriever(ids("d44.k1", "d17.k2", "d16"))
+        records = {}
+        rows = run_eval.evaluate("graphrag", [question()], 3, None, UNITS, ARTICLES, complete_fn=capture,
+                                 retriever=retriever, graph_records=records)
+        self.assertEqual(retriever.calls, 1)
+        self.assertEqual([r["retrieved_ids"] for r in rows], [ids("d44.k1", "d17.k2", "d16")] * 3)
+        self.assertEqual((rows[0]["recall@5"], rows[0]["mrr"]), (1.0, 1.0))
+        self.assertEqual(seen[0][0], SYSTEM_PROMPT)
+        self.assertIn("[G] (mã qc3626.d16)", seen[0][1])
+        self.assertEqual(records["dev-x"], {"units": ids("d44.k1", "d17.k2", "d16"), "ranked": [],
+                                            "cypher": [{"name": "anchors"}], "n_triples": 1})
+
+    def test_graphrag_and_rag_share_the_context_format(self):
+        from src.qa.answer import context_message
+
+        capture, seen = capturing()
+        units = ids("d44.k1", "d17.k2")
+        run_eval.evaluate("graphrag", [question()], 1, None, UNITS, ARTICLES, complete_fn=capture,
+                          retriever=FakeRetriever(units))
+        self.assertEqual(seen[0][1], context_message("q?", [{"id": u, "heading": "G", "text": "T"} for u in units]))
+
+    def test_context_id_that_is_not_a_unit_is_refused(self):
+        with self.assertRaises(ValueError):
+            run_eval.evaluate("graphrag", [question()], 1, None, UNITS, ARTICLES, complete_fn=fake_complete,
+                              retriever=FakeRetriever(["qc3626.d99.k1"]))
+
+    def test_triples_in_context_not_implemented(self):
+        with self.assertRaises(NotImplementedError):
+            systems.graphrag("q?", FakeRetriever(ids("d44.k1"), triples_in_context=True), complete_fn=fake_complete)
+
+    def test_estimate_counts_each_distinct_prompt_once(self):
+        counted = []
+
+        def count(system, messages):
+            counted.append(messages[0]["content"])
+            return 1000
+
+        fake = run_eval.estimating_complete(count, 400.4, "m")
+        rows = run_eval.evaluate("llm_only", [question(), question(qid="dev-y")], 3, None, UNITS, ARTICLES,
+                                 complete_fn=fake)
+        self.assertEqual(len(counted), 1)  # same question text -> same prompt
+        self.assertEqual(sum(r["input_tokens"] for r in rows), 6000)
+        self.assertEqual(rows[0]["output_tokens"], 400)
+        self.assertEqual(run_eval.cost_usd(rows, {"input_per_mtok": 0.1, "output_per_mtok": 0.5}, False),
+                         round(6000 / 1e6 * 0.1 + 2400 / 1e6 * 0.5, 6))
+
+
 if __name__ == "__main__":
     unittest.main()

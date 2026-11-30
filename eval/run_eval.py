@@ -1,8 +1,15 @@
-"""Run a baseline system on the dev split and score retrieval and citations.
+"""Run an answer system on the dev split and score retrieval and citations.
 
 Run from the repo root:
     python eval/run_eval.py --system llm_only --ids dev-m001 dev-m002 --effort low
     python eval/run_eval.py --system rag_baseline --limit 5 --runs 1
+    python eval/run_eval.py --system graphrag --runs 3 --estimate    # count prompt tokens, no answer call
+
+Systems: llm_only, rag_baseline, rag_baseline_k12 (12 units), graphrag (src/retrieval/graph.py; needs Neo4j). For
+graphrag the .json also holds the graph config, the Cypher templates and, per question, the final unit list, the
+ranking and the Cypher calls. Every unit id put into a context must be one of the 192 content units (checked).
+--estimate counts the input tokens of every prompt with the Anthropic count_tokens endpoint (free, no answer call,
+nothing written) and estimates output tokens from the 2026-10-27 rag_baseline run.
 
 Only the dev split is allowed (--split test is refused). Writes eval/results/<date>_<system>_dev.csv
 (PLAN section 6; "_<effort>" is added only when --effort differs from the answer role's default) and a
@@ -40,7 +47,9 @@ UNITS_PATH = REPO_ROOT / "data" / "processed" / "qc3626_content_units.jsonl"
 LLM_CONFIG = REPO_ROOT / "configs" / "llm.toml"
 RETRIEVAL_CONFIG = REPO_ROOT / "configs" / "retrieval.toml"
 RESULTS_DIR = REPO_ROOT / "eval" / "results"
-SYSTEMS = ("llm_only", "rag_baseline")
+SYSTEMS = ("llm_only", "rag_baseline", "rag_baseline_k12", "graphrag")
+RETRIEVAL_SYSTEMS = ("rag_baseline", "rag_baseline_k12", "graphrag")
+OUTPUT_REFERENCE = RESULTS_DIR / "2026-10-27_rag_baseline_dev.csv"  # output tokens per call for --estimate
 VN_TZ = timezone(timedelta(hours=7))
 
 CSV_FIELDS = ["id", "origin", "type", "delegated", "source_ids", "retrieved_ids", "recall@5", "recall@10", "mrr",
@@ -83,8 +92,10 @@ class CostCapExceeded(Exception):
 
 def evaluate(system: str, questions: list[dict], runs: int, effort: str | None, unit_ids: set[str],
              article_ids: set[str], complete_fn=None, index=None, pricing: dict | None = None,
-             max_cost: float | None = None) -> list[dict]:
-    """One row per question x run. complete_fn/index can be injected for tests.
+             max_cost: float | None = None, retriever=None, graph_records: dict | None = None) -> list[dict]:
+    """One row per question x run. complete_fn/index/retriever can be injected for tests.
+    graphrag: retrieval runs once per question (it does not depend on the run); its trace goes into graph_records
+    (question id -> GraphRetrieval.record() without the triples and node names) when a dict is given.
 
     A call that still fails after the LLM layer's retries gives a row with "error" set; the loop goes on.
     With pricing and max_cost, raises CostCapExceeded once the new calls' cost passes max_cost.
@@ -94,12 +105,28 @@ def evaluate(system: str, questions: list[dict], runs: int, effort: str | None, 
     for q in questions:
         if q.get("split") != "dev":
             raise ValueError(f"{q['id']}: only dev questions may be evaluated")
+        retrieval = retriever.retrieve(q["question"]) if system == "graphrag" else None
+        if retrieval is not None and graph_records is not None:
+            record = retrieval.record()
+            record["n_triples"] = len(record.pop("triples"))
+            record.pop("names")
+            graph_records[q["id"]] = record
         for run in range(runs):
             try:
                 if system == "llm_only":
                     result, retrieved = systems.llm_only(q["question"], run=run, effort=effort, **kwargs)
-                else:
+                elif system == "rag_baseline":
                     result, retrieved = systems.rag_baseline(q["question"], index, run=run, effort=effort, **kwargs)
+                elif system == "rag_baseline_k12":
+                    result, retrieved = systems.rag_baseline_k12(q["question"], index, run=run, effort=effort, **kwargs)
+                elif system == "graphrag":
+                    result, retrieved, _ = systems.graphrag(q["question"], retriever, run=run, effort=effort,
+                                                            retrieval=retrieval, **kwargs)
+                else:
+                    raise ValueError(f"unknown system {system!r}")
+                bad = [u for u in (retrieved or []) if u not in unit_ids]
+                if bad:  # every unit in a context must be a real content unit (T5 "Xong khi")
+                    raise ValueError(f"{q['id']}: context ids that are not content units: {bad}")
             except LLMError as e:
                 print(f"  LỖI {q['id']} run {run}: HTTP {e.http_code} sau {e.attempts} lần")
                 rows.append({**{k: None for k in CSV_FIELDS}, "id": q["id"], "origin": q["origin"], "type": q["type"],
@@ -158,6 +185,51 @@ def cost_usd(rows: list[dict], pricing: dict, fresh_only: bool) -> float:
     return round(tokens_in / 1e6 * pricing["input_per_mtok"] + tokens_out / 1e6 * pricing["output_per_mtok"], 6)
 
 
+def mean_output_tokens(path: Path = OUTPUT_REFERENCE) -> float:
+    with path.open(encoding="utf-8") as f:
+        values = [int(r["output_tokens"]) for r in csv.DictReader(f) if r.get("output_tokens")]
+    return sum(values) / len(values)
+
+
+def token_counter(model: str):
+    """count_tokens(system, messages) -> input tokens, from the Anthropic count_tokens endpoint (no generation)."""
+    import anthropic
+
+    from src.llm.providers import api_key
+
+    client = anthropic.Anthropic(api_key=api_key("anthropic"))
+
+    def count(system: str, messages: list[dict]) -> int:
+        return client.messages.count_tokens(model=model, system=system, messages=messages).input_tokens
+    return count
+
+
+def estimating_complete(count, output_tokens: float, model: str):
+    """A complete_fn that does not answer: input tokens are counted (once per distinct prompt), output estimated."""
+    from src.llm import LLMResult
+
+    seen: dict[tuple[str, str], int] = {}
+
+    def fake(role, system, messages, run=0, params_override=None, **kwargs):
+        key = (system, messages[0]["content"])
+        if key not in seen:
+            seen[key] = count(system, messages)
+        return LLMResult(text="", parsed=None, role=role, provider="estimate", model_requested=model,
+                         model_served=None, run=run, finish_reason=None, input_tokens=seen[key],
+                         output_tokens=round(output_tokens), latency_s=0.0, attempts=0, called_at="",
+                         from_cache=False, structured_output=False)
+    return fake
+
+
+def graph_reference_check(records: dict, path: Path) -> dict:
+    """Compare graphrag's final lists with a graph_retrieval_dev.py result (same code and config => same lists)."""
+    if not path.exists():
+        return {"file": path.name, "exists": False}
+    ref = json.loads(path.read_text(encoding="utf-8"))["questions"]
+    same = sum(ref.get(qid, {}).get("units") == rec["units"] for qid, rec in records.items())
+    return {"file": path.name, "exists": True, "same_units": same, "questions": len(records)}
+
+
 def git_commit() -> str:
     return subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True).stdout.strip()
 
@@ -183,6 +255,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--overwrite", action="store_true", help="replace existing result files")
     parser.add_argument("--max-cost", type=float, default=1.0,
                         help="stop when new answer calls in this invocation cost more than this (USD)")
+    parser.add_argument("--estimate", action="store_true",
+                        help="count prompt tokens (count_tokens endpoint) and estimate the cost; no answer call, no file")
+    parser.add_argument("--graph-reference", type=Path,
+                        default=RESULTS_DIR / "2026-12-01_graph_retrieval_dev.json",
+                        help="graphrag: graph_retrieval_dev.py result whose final lists should be the same")
     args = parser.parse_args(argv)
     if args.split != "dev":
         print(f"LỖI: split {args.split!r} bị từ chối; chỉ chạy trên dev (test chỉ chạy ở T9).", file=sys.stderr)
@@ -196,26 +273,51 @@ def main(argv: list[str] | None = None) -> int:
     suffix = f"_{effort}" if effort != default_effort else ""
     stem = f"{now:%Y-%m-%d}_{args.system}{suffix}_dev"
     existing = [p.name for p in (RESULTS_DIR / f"{stem}.csv", RESULTS_DIR / f"{stem}.json") if p.exists()]
-    if existing and not args.overwrite:
+    if existing and not args.overwrite and not args.estimate:
         print(f"LỖI: đã có {existing}; không ghi đè (dùng --overwrite nếu muốn thay).", file=sys.stderr)
         return 2
     questions = select(rm.load_dev_questions(), args.ids, args.limit)
     print(f"[{args.system}] effort={effort} | {len(questions)} câu × {args.runs} lượt = "
           f"tối đa {len(questions) * args.runs} lời gọi answer (lời gọi đã có trong cache không tính phí)")
 
-    index = None
-    if args.system == "rag_baseline":
+    index = retriever = driver = session = None
+    if args.system in RETRIEVAL_SYSTEMS:
         from src.retrieval.dense import DenseIndex
 
         index = DenseIndex.from_config()
+    if args.system == "graphrag":
+        from src.kg.load_neo4j import neo4j_driver
+        from src.retrieval.graph import GraphRetriever
+
+        driver = neo4j_driver()
+        session = driver.session()
+        retriever = GraphRetriever(index, session)
     unit_ids, article_ids = load_unit_ids()
     pricing = llm_cfg["pricing"][answer_cfg["model"]]
+    graph_records: dict = {}
+    complete_fn = None
+    if args.estimate:
+        out_mean = mean_output_tokens()
+        complete_fn = estimating_complete(token_counter(answer_cfg["model"]), out_mean, answer_cfg["model"])
     try:
         rows = evaluate(args.system, questions, args.runs, args.effort, unit_ids, article_ids, index=index,
-                        pricing=pricing, max_cost=args.max_cost)
+                        pricing=None if args.estimate else pricing, max_cost=args.max_cost, retriever=retriever,
+                        graph_records=graph_records, complete_fn=complete_fn)
     except CostCapExceeded as e:
         print(f"DỪNG: {e}. Không ghi file kết quả; câu trả lời đã có vẫn nằm trong cache.", file=sys.stderr)
         return 3
+    finally:
+        if session is not None:
+            session.close()
+            driver.close()
+    if args.estimate:
+        tin = sum(r["input_tokens"] or 0 for r in rows)
+        tout = sum(r["output_tokens"] or 0 for r in rows)
+        cost = cost_usd(rows, pricing, fresh_only=False)
+        print(f"ƯỚC TÍNH [{args.system}] {len(rows)} lời gọi | input {tin} token (đếm thật, trung bình "
+              f"{tin / max(len(rows), 1):.0f}/lời gọi) | output ≈ {tout} token (trung bình {out_mean:.0f}/lời gọi "
+              f"của rag_baseline 27/10) | chi phí ≈ ${cost:.4f} (chưa trừ cache; không ghi file)")
+        return 0
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     write_csv(RESULTS_DIR / f"{stem}.csv", rows)
@@ -223,8 +325,14 @@ def main(argv: list[str] | None = None) -> int:
         "run_at": now.isoformat(timespec="seconds"), "git_commit": git_commit(), "system": args.system,
         "split": "dev", "question_ids": [q["id"] for q in questions], "runs": args.runs, "effort": effort,
         "answer_role": answer_cfg, "retrieval_config": (tomllib.loads(RETRIEVAL_CONFIG.read_text(encoding="utf-8"))
-                                                       if args.system == "rag_baseline" else None),
+                                                       if args.system in RETRIEVAL_SYSTEMS else None),
+        "context_units": {"rag_baseline": "top_k of [dense]", "rag_baseline_k12": systems.K12,
+                          "graphrag": "final list of src/retrieval/graph.py"}.get(args.system),
         "retrieval_index": index.metadata() if index else None,
+        "graph": retriever.metadata() if retriever else None,
+        "graph_reference_check": graph_reference_check(graph_records, args.graph_reference) if retriever else None,
+        "graph_per_question": graph_records or None,
+        "context_ids_all_content_units": True if args.system in RETRIEVAL_SYSTEMS else None,
         "system_prompt_sha256": prompt_sha256(), "system_prompt": SYSTEM_PROMPT,
         "libraries": {p: version(p) for p in ("anthropic", "sentence-transformers", "torch", "numpy")},
         "tokens": {"input": sum(r["input_tokens"] or 0 for r in rows),

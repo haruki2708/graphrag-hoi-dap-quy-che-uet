@@ -139,5 +139,55 @@ class V2Tests(unittest.TestCase):
                 sm.build_summary(DATE, "v2", Path(tmp), v1_agreement)
 
 
+def add_system(tmp: Path, name: str, date: str, source: str = "rag_baseline") -> None:
+    """Copy a system's v2 fixture files under another system name and date."""
+    for suffix in ("_dev_judged_v2.csv", "_dev_judged_v2.json", "_dev.json"):
+        (tmp / f"{date}_{name}{suffix}").write_text((tmp / f"{DATE}_{source}{suffix}").read_text(encoding="utf-8"),
+                                                    encoding="utf-8")
+
+
+class MoreSystemsTests(unittest.TestCase):
+    def test_extra_systems_at_their_own_date(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            agreement = make_v2_fixture(Path(tmp))
+            add_system(Path(tmp), "graphrag", "2026-12-01")
+            add_system(Path(tmp), "rag_baseline_k12", "2026-12-01")
+            dates = sm.parse_system_dates(["graphrag=2026-12-01", "rag_baseline_k12=2026-12-01"], DATE)
+            summary = sm.build_summary(DATE, "v2", Path(tmp), agreement, dates)
+        self.assertEqual(list(summary["systems"]), ["llm_only", "rag_baseline", "graphrag", "rag_baseline_k12"])
+        self.assertEqual(summary["system_dates"]["graphrag"], "2026-12-01")
+        self.assertIn("retrieval", summary["systems"]["graphrag"]["groups"]["total"])
+        self.assertNotIn("retrieval", summary["systems"]["llm_only"]["groups"]["total"])
+        cv = summary["systems"]["graphrag"]["citation_validity"]
+        self.assertEqual(cv["total"], cv["valid"] + cv["coarse"] + cv["invalid"])
+
+    def test_main_writes_under_the_latest_date_and_keeps_the_old_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            agreement = make_v2_fixture(Path(tmp))
+            add_system(Path(tmp), "graphrag", "2026-12-01")
+            out = io.StringIO()
+            with mock.patch.object(sm, "RESULTS_DIR", Path(tmp)), redirect_stdout(out):
+                self.assertEqual(sm.main(["--date", DATE, "--judge-prompt", "v2", "--agreement", str(agreement),
+                                          "--system", "graphrag=2026-12-01"]), 0)
+            self.assertTrue((Path(tmp) / "2026-12-01_summary_dev_judge_v2.json").exists())
+            self.assertFalse((Path(tmp) / f"{DATE}_summary_dev_judge_v2.json").exists())
+            self.assertIn("So sánh các hệ", out.getvalue())
+
+    def test_system_option_refused_for_v1_and_bad_form(self):
+        with self.assertRaises(sm.MissingInput):
+            sm.build_summary(DATE, "v1", system_dates={"graphrag": "2026-12-01"})
+        with self.assertRaises(sm.MissingInput):
+            sm.parse_system_dates(["graphrag"], DATE)
+
+    def test_different_judge_hash_in_an_extra_system_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            agreement = make_v2_fixture(Path(tmp))
+            add_system(Path(tmp), "graphrag", "2026-12-01")
+            (Path(tmp) / "2026-12-01_graphrag_dev_judged_v2.json").write_text(
+                json.dumps({"judge_prompt_version": "v2", "judge_prompt_sha256": "other"}), encoding="utf-8")
+            with self.assertRaises(sm.MissingInput):
+                sm.build_summary(DATE, "v2", Path(tmp), agreement, {"llm_only": DATE, "graphrag": "2026-12-01"})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,763 @@
+id,origin,type,delegated,source_ids,retrieved_ids,recall@5,recall@10,mrr,answer,cited_ids,coarse_citations,invalid_citations,citation_recall,citation_precision,finish_reason,truncated,input_tokens,output_tokens,latency_s,from_cache,run,effort,model_served,called_at,error,judge_label,judge_reason,judge_model,judge_error,judge_prompt
+dev-m001,manual,single,False,qc3626.d16,qc3626.d16 qc3626.d38.k3 qc3626.d44 qc3626.d17.k2 qc3626.d23.k2 qc3626.d17.k1 qc3626.d38.k2 qc3626.d21.k3 qc3626.d21.k1 qc3626.d5.k1 qc3626.d5.k2 qc3626.d20.k2,1.0,1.0,1.0,"Theo **Điều 16**, một năm học có:
+
+- **2 học kỳ chính.** Mỗi học kỳ chính gồm 15 tuần học, từ 3 đến 4 tuần thi và 1 tuần dự phòng.
+- **1 học kỳ phụ.** Học kỳ này được tổ chức giữa hai học kỳ chính, gồm ít nhất 5 tuần học và 1 tuần thi.",qc3626.d16,,,1.0,1.0,end_turn,False,4920,298,31.342,False,0,medium,claude-haiku-5-5,2026-12-01T01:16:24+07:00,,dung,"Câu trả lời nêu đúng 2 học kỳ chính, 1 học kỳ phụ với đầy đủ số tuần học, thi, dự phòng và tổ chức giữa hai kỳ chính, căn cứ đúng Điều 16.",z-ai/glm-5.3-flash,,v2
+dev-m001,manual,single,False,qc3626.d16,qc3626.d16 qc3626.d38.k3 qc3626.d44 qc3626.d17.k2 qc3626.d23.k2 qc3626.d17.k1 qc3626.d38.k2 qc3626.d21.k3 qc3626.d21.k1 qc3626.d5.k1 qc3626.d5.k2 qc3626.d20.k2,1.0,1.0,1.0,"Theo **Điều 16**, mỗi năm học có **2 học kỳ chính** và **1 học kỳ phụ**.
+
+- **Học kỳ chính:** 15 tuần học, 3-4 tuần thi và 1 tuần dự phòng.
+- **Học kỳ phụ:** ít nhất 5 tuần học và 1 tuần thi, tổ chức giữa hai học kỳ chính.",qc3626.d16,,,1.0,1.0,end_turn,False,4920,391,2.381,False,1,medium,claude-haiku-5-5,2026-12-01T01:16:55+07:00,,dung,"Câu trả lời nêu đúng căn cứ Điều 16 và đầy đủ các ý chính: 2 kỳ chính, 1 kỳ phụ, 15 tuần học, 3–4 tuần thi, 1 tuần dự phòng, kỳ phụ ít nhất 5 tuần học, 1 tuần thi, tổ chức giữa hai kỳ chính.",z-ai/glm-5.3-flash,,v2
+dev-m001,manual,single,False,qc3626.d16,qc3626.d16 qc3626.d38.k3 qc3626.d44 qc3626.d17.k2 qc3626.d23.k2 qc3626.d17.k1 qc3626.d38.k2 qc3626.d21.k3 qc3626.d21.k1 qc3626.d5.k1 qc3626.d5.k2 qc3626.d20.k2,1.0,1.0,1.0,"Theo **Điều 16**, mỗi năm học có:
+
+- **2 học kỳ chính.** Mỗi học kỳ gồm 15 tuần học, 3 đến 4 tuần thi và 1 tuần dự phòng.
+- **1 học kỳ phụ.** Học kỳ này có ít nhất 5 tuần học và 1 tuần thi, được tổ chức giữa hai học kỳ chính. Điều 16 không quy định số tuần dự phòng cho học kỳ phụ.",qc3626.d16,,,1.0,1.0,end_turn,False,4920,379,2.051,False,2,medium,claude-haiku-5-5,2026-12-01T01:16:58+07:00,,dung,"Câu trả lời nêu đúng 2 kỳ chính, 1 kỳ phụ với đầy đủ số tuần học, thi, dự phòng theo Điều 16 và căn cứ đúng.",z-ai/glm-5.3-flash,,v2
+dev-m002,manual,single,True,qc3626.d19,qc3626.d16 qc3626.d19 qc3626.d20.k2 qc3626.d20.k1 qc3626.d17.k1 qc3626.d38.k3 qc3626.d23.k2 qc3626.d7.k1 qc3626.d4.k3 qc3626.d44 qc3626.d5.k2 qc3626.d5.k1,1.0,1.0,0.5,"**Khung giờ:** Hoạt động giảng dạy và học tập chính quy diễn ra từ **06 giờ đến 20 giờ hàng ngày**, và thời gian này thống nhất trong toàn Đại học Quốc gia Hà Nội (Điều 19).
+
+**Chủ nhật:** Không học. Quy định loại trừ ngày Chủ nhật khỏi khung thời gian trên (Điều 19).
+
+**Lịch cho hoạt động đặc thù:** Thời gian tổ chức những hoạt động đặc thù của chương trình đào tạo do **đơn vị đào tạo** quy định (Điều 19). Quy chế không nêu cụ thể các hoạt động này hay lịch riêng, nên bạn nên xem thông báo của đơn vị đào tạo quản lý chương trình của mình.
+
+Ngoài ra, một tiết học là 50 phút, nghỉ giữa hai tiết không quá 10 phút (Điều 19). Thời khóa biểu của lớp học phần thường được bố trí đều trong các tuần của học kỳ; nếu cần xếp lịch tập trung, một học phần không vượt quá 15 giờ/tuần và 4 giờ/ngày (Điều 20 khoản 2 điểm d).",qc3626.d19 qc3626.d20.k2,,,1.0,0.5,end_turn,False,4809,771,3.998,False,0,medium,claude-haiku-5-5,2026-12-01T01:17:00+07:00,,dung,"Câu trả lời nêu đúng khung giờ 06–20 hằng ngày trừ Chủ nhật và hoạt động đặc thù do đơn vị đào tạo quy định, với căn cứ đúng là Điều 19.",z-ai/glm-5.3-flash,,v2
+dev-m002,manual,single,True,qc3626.d19,qc3626.d16 qc3626.d19 qc3626.d20.k2 qc3626.d20.k1 qc3626.d17.k1 qc3626.d38.k3 qc3626.d23.k2 qc3626.d7.k1 qc3626.d4.k3 qc3626.d44 qc3626.d5.k2 qc3626.d5.k1,1.0,1.0,0.5,"Lịch học chính quy được xếp từ **06 giờ đến 20 giờ hàng ngày, trừ Chủ nhật**. Khung giờ này thống nhất trong toàn Đại học Quốc gia Hà Nội. Một tiết học là 50 phút, và thời gian nghỉ giữa hai tiết không quá 10 phút (Điều 19).
+
+Quy chế không cho phép học vào Chủ nhật. Theo Điều 19, khung giờ hoạt động giảng dạy và học tập là từ thứ Hai đến thứ Bảy.
+
+Lịch cho các hoạt động đặc thù của chương trình đào tạo do **đơn vị đào tạo quyết định** theo quy định của đơn vị đó (Điều 19).
+
+Ngoài ra, thời khóa biểu của các lớp học phần thường được bố trí đều trong các tuần của học kỳ. Nếu cần xếp lịch học tập trung, số giờ giảng của một học phần không vượt quá 15 giờ/tuần và 4 giờ/ngày (Điều 20 khoản 2 điểm d).",qc3626.d19 qc3626.d20.k2,,,1.0,0.5,end_turn,False,4809,616,3.12,False,1,medium,claude-haiku-5-5,2026-12-01T01:17:04+07:00,,dung,"Câu trả lời nêu đúng khung giờ 06–20 hằng ngày trừ Chủ nhật và việc hoạt động đặc thù do đơn vị đào tạo quyết định, đều có căn cứ đúng là Điều 19; phần trích thêm Điều 20 chỉ là thông tin bổ sung không mâu thuẫn.",z-ai/glm-5.3-flash,,v2
+dev-m002,manual,single,True,qc3626.d19,qc3626.d16 qc3626.d19 qc3626.d20.k2 qc3626.d20.k1 qc3626.d17.k1 qc3626.d38.k3 qc3626.d23.k2 qc3626.d7.k1 qc3626.d4.k3 qc3626.d44 qc3626.d5.k2 qc3626.d5.k1,1.0,1.0,0.5,"**Khung giờ học:** Theo Điều 19, hoạt động giảng dạy và học tập chính quy diễn ra từ **6 giờ đến 20 giờ hàng ngày**, **trừ Chủ nhật**. Khung giờ này được thống nhất trong toàn Đại học Quốc gia Hà Nội. Một tiết học là 50 phút, và thời gian nghỉ giữa hai tiết không quá 10 phút.
+
+**Học Chủ nhật:** Không. Theo Điều 19, Chủ nhật không thuộc thời gian hoạt động giảng dạy và học tập chính quy.
+
+**Hoạt động đặc thù:** Theo Điều 19, thời gian tổ chức những hoạt động đặc thù của chương trình đào tạo do **đơn vị đào tạo** quy định.
+
+Quy chế không nêu cụ thể lịch riêng của từng lớp hay từng chương trình. Muốn biết lịch cụ thể của lớp mình, bạn cần xem quy định và thời khóa biểu của đơn vị đào tạo quản lý chương trình.",qc3626.d19,,,1.0,1.0,end_turn,False,4809,619,3.368,False,2,medium,claude-haiku-5-5,2026-12-01T01:17:08+07:00,,dung,"Câu trả lời nêu đúng khung giờ 6–20 hàng ngày trừ Chủ nhật, khẳng định không học Chủ nhật và hoạt động đặc thù do đơn vị đào tạo quy định, đều căn cứ đúng Điều 19.",z-ai/glm-5.3-flash,,v2
+dev-m003,manual,single,False,qc3626.d51,qc3626.d51 qc3626.d17.k2 qc3626.d50.k1 qc3626.d47.k1 qc3626.d3.k5 qc3626.d9.k1 qc3626.d21.k1 qc3626.d17.k1 qc3626.d7.k1 qc3626.d5.k2 qc3626.d47.k10 qc3626.d27.k3,1.0,1.0,1.0,"Quy chế có hiệu lực thi hành kể từ ngày ký và áp dụng cho các khóa tuyển sinh từ năm 2022 trở đi (Điều 51). Quyết định số 3626/QĐ-ĐHQGHN được ký ngày 21/10/2022, nên quy chế có hiệu lực từ ngày 21/10/2022.
+
+Những quy định trước đây trái với quy chế này đều bị bãi bỏ. Trường hợp đặc biệt, đơn vị báo cáo Giám đốc Đại học Quốc gia Hà Nội xem xét quyết định (Điều 51).",qc3626.d51,,,1.0,1.0,end_turn,False,5397,218,1.435,False,0,medium,claude-haiku-5-5,2026-12-01T01:17:11+07:00,,dung,"Câu trả lời nêu đúng hiệu lực kể từ ngày ký, áp dụng cho khóa tuyển sinh từ 2022 và bãi bỏ quy định trái, với căn cứ Điều 51 như đáp án mẫu; thông tin ngày ký là bổ sung thêm không mâu thuẫn.",z-ai/glm-5.3-flash,,v2
+dev-m003,manual,single,False,qc3626.d51,qc3626.d51 qc3626.d17.k2 qc3626.d50.k1 qc3626.d47.k1 qc3626.d3.k5 qc3626.d9.k1 qc3626.d21.k1 qc3626.d17.k1 qc3626.d7.k1 qc3626.d5.k2 qc3626.d47.k10 qc3626.d27.k3,1.0,1.0,1.0,"Quy chế có hiệu lực thi hành kể từ ngày ký và áp dụng cho các khóa tuyển sinh từ năm 2022 trở đi (Điều 51). Quyết định 3626/QĐ-ĐHQGHN được ký ngày 21/10/2022, nên quy chế có hiệu lực từ ngày 21/10/2022.
+
+Căn cứ: Điều 51.",qc3626.d51,,,1.0,1.0,end_turn,False,5397,141,1.124,False,1,medium,claude-haiku-5-5,2026-12-01T01:17:13+07:00,,dung,"Câu trả lời nêu đúng kết luận (hiệu lực từ ngày ký, áp dụng cho khóa tuyển sinh từ 2022 trở đi) với căn cứ đúng là Điều 51; chi tiết ngày ký 21/10/2022 không mâu thuẫn với quy chế.",z-ai/glm-5.3-flash,,v2
+dev-m003,manual,single,False,qc3626.d51,qc3626.d51 qc3626.d17.k2 qc3626.d50.k1 qc3626.d47.k1 qc3626.d3.k5 qc3626.d9.k1 qc3626.d21.k1 qc3626.d17.k1 qc3626.d7.k1 qc3626.d5.k2 qc3626.d47.k10 qc3626.d27.k3,1.0,1.0,1.0,"Quy chế có hiệu lực kể từ ngày ký và áp dụng cho các khóa tuyển sinh từ năm 2022 trở đi. Quy chế ban hành theo Quyết định số 3626/QĐ-ĐHQGHN ngày 21/10/2022, nên hiệu lực tính từ ngày ký này.
+
+Căn cứ: Điều 51.",qc3626.d51,,,1.0,1.0,end_turn,False,5397,133,1.154,False,2,medium,claude-haiku-5-5,2026-12-01T01:17:14+07:00,,dung,"Câu trả lời nêu đúng hiệu lực kể từ ngày ký, áp dụng cho khóa tuyển sinh từ 2022 trở đi và dẫn đúng căn cứ Điều 51; ngày ký bổ sung không mâu thuẫn với quy chế.",z-ai/glm-5.3-flash,,v2
+dev-m004,manual,single,True,qc3626.d20.k2,qc3626.d20.k2 qc3626.d21.k1 qc3626.d23.k3 qc3626.d18.k5 qc3626.d20.k1 qc3626.d22.k3 qc3626.d18.k6 qc3626.d20.k3 qc3626.d21.k7 qc3626.d44.k2 qc3626.d21.k4 qc3626.d38.k4,1.0,1.0,1.0,"**Số lượng tối thiểu:** Quy chế không quy định con số cụ thể. Việc này do **Thủ trưởng đơn vị đào tạo** quyết định (Điều 20 khoản 2 điểm c). Em cần xem thông báo của đơn vị phụ trách học phần để biết ngưỡng tối thiểu của lớp.
+
+**Nếu lớp không mở:**
+- Lớp học phần sẽ không được tổ chức nếu số sinh viên đăng ký ít hơn mức tối thiểu (Điều 20 khoản 2 điểm c).
+- Khi đó em phải đăng ký học phần khác, nếu số tín chỉ đăng ký chưa đạt khối lượng tối thiểu của học kỳ (Điều 20 khoản 2 điểm c; Điều 21 khoản 1).
+- Khối lượng đăng ký tối thiểu là không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn. Nếu em muốn đăng ký ít hơn mức này, cần được Thủ trưởng đơn vị đào tạo đồng ý (Điều 21 khoản 1).
+- Sau khi hết hạn đăng ký, đơn vị đào tạo sẽ thông báo các học phần không thể tổ chức theo kế hoạch đã công bố (Điều 18 khoản 6).",qc3626.d20.k2 qc3626.d21.k1 qc3626.d18.k6,,,1.0,0.3333,end_turn,False,5024,764,3.571,False,0,medium,claude-haiku-5-5,2026-12-01T01:17:16+07:00,,dung,"Câu trả lời đúng cả hai ý chính: quy chế không ấn định số lượng, thủ trưởng đơn vị đào tạo quy định sĩ số tối thiểu/tối đa và sinh viên phải đăng ký học phần khác nếu chưa đủ khối lượng tối thiểu, đều căn cứ đúng Điều 20 khoản 2 (điểm c).",z-ai/glm-5.3-flash,,v2
+dev-m004,manual,single,True,qc3626.d20.k2,qc3626.d20.k2 qc3626.d21.k1 qc3626.d23.k3 qc3626.d18.k5 qc3626.d20.k1 qc3626.d22.k3 qc3626.d18.k6 qc3626.d20.k3 qc3626.d21.k7 qc3626.d44.k2 qc3626.d21.k4 qc3626.d38.k4,1.0,1.0,1.0,"**1. Số sinh viên tối thiểu để mở lớp:** Quy chế không quy định con số cụ thể. Thủ trưởng đơn vị đào tạo quy định số lượng sinh viên tối thiểu và tối đa cho mỗi lớp học phần (Điều 20 khoản 2 điểm c). Em cần xem quy định của đơn vị phụ trách học phần để biết con số đó.
+
+**2. Nếu lớp không được mở:**
+- Lớp học phần sẽ không được tổ chức nếu số sinh viên đăng ký ít hơn số tối thiểu đã quy định (Điều 20 khoản 2 điểm c).
+- Khi đó, em phải đăng ký học phần khác nếu chưa đủ khối lượng học tập tối thiểu cho học kỳ (Điều 20 khoản 2 điểm c).
+- Khối lượng đăng ký tối thiểu trong học kỳ chính không được ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn. Nếu em muốn đăng ký ít hơn mức này, phải được thủ trưởng đơn vị đào tạo đồng ý (Điều 21 khoản 1).
+- Sau khi hết hạn đăng ký, đơn vị đào tạo sẽ thông báo các học phần không thể tổ chức theo kế hoạch đã công bố (Điều 18 khoản 6).",qc3626.d20.k2 qc3626.d21.k1 qc3626.d18.k6,,,1.0,0.3333,end_turn,False,5024,937,4.05,False,1,medium,claude-haiku-5-5,2026-12-01T01:17:19+07:00,,dung,"Câu trả lời đúng kết luận và đủ các ý chính của đáp án mẫu, căn cứ Điều 20 khoản 2 điểm c trùng với căn cứ đúng, các trích dẫn bổ sung (Điều 18, Điều 21) không mâu thuẫn.",z-ai/glm-5.3-flash,,v2
+dev-m004,manual,single,True,qc3626.d20.k2,qc3626.d20.k2 qc3626.d21.k1 qc3626.d23.k3 qc3626.d18.k5 qc3626.d20.k1 qc3626.d22.k3 qc3626.d18.k6 qc3626.d20.k3 qc3626.d21.k7 qc3626.d44.k2 qc3626.d21.k4 qc3626.d38.k4,1.0,1.0,1.0,"Quy chế **không quy định con số cụ thể**. Số sinh viên tối thiểu và tối đa của mỗi lớp học phần do **thủ trưởng đơn vị đào tạo** quyết định (Điều 20 khoản 2 điểm c). Bạn cần xem thông báo của đơn vị phụ trách học phần để biết con số áp dụng cho lớp mình.
+
+Nếu lớp không mở:
+
+- **Lớp không được tổ chức** khi số sinh viên đăng ký ít hơn số tối thiểu đã quy định (Điều 20 khoản 2 điểm c).
+- **Bạn phải đăng ký học phần khác** nếu chưa đủ khối lượng học tập tối thiểu cho học kỳ (Điều 20 khoản 2 điểm c).
+- Khối lượng đăng ký tối thiểu trong học kỳ chính là không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn. Nếu bạn muốn đăng ký ít hơn mức này, cần được thủ trưởng đơn vị đào tạo đồng ý (Điều 21 khoản 1).
+- Đơn vị đào tạo sẽ thông báo các học phần không thể tổ chức sau khi hết hạn đăng ký (Điều 18 khoản 6), nên bạn cần theo dõi thông báo này.",qc3626.d20.k2 qc3626.d21.k1 qc3626.d18.k6,,,1.0,0.3333,end_turn,False,5024,819,3.442,False,2,medium,claude-haiku-5-5,2026-12-01T01:17:23+07:00,,dung,"Câu trả lời đúng và đủ các ý chính: quy chế không ấn định con số, thủ trưởng đơn vị đào tạo quy định sĩ số tối thiểu/tối đa, lớp không mở nếu dưới tối thiểu và sinh viên phải đăng ký học phần khác nếu chưa đủ khối lượng tối thiểu, đều căn cứ đúng Điều 20 khoản 2 điểm c; các trích dẫn thêm (Điều 21, Điều 18) không làm sai lệch kết luận.",z-ai/glm-5.3-flash,,v2
+dev-m005,manual,single,True,qc3626.d32.k2,qc3626.d32.k2 qc3626.d39.k2 qc3626.d32.k1 qc3626.d32.k3 qc3626.d32.k4 qc3626.d47.k5 qc3626.d41.k1 qc3626.d39.k3 qc3626.d41.k2 qc3626.d30.k1 qc3626.d22.k4 qc3626.d39.k5,1.0,1.0,1.0,"Quy chế **không quy định mức điểm cụ thể** cho bài báo được công bố.
+
+- Theo **Điều 32 khoản 2**, sinh viên có công bố quốc tế, trong nước hoặc bằng sở hữu trí tuệ được cộng **không quá 0,2 điểm**.
+- Mức điểm cụ thể do **thủ trưởng đơn vị đào tạo quy định bằng văn bản**. Em cần tra văn bản của đơn vị đào tạo đang quản lý chương trình của mình để biết chính xác số điểm.
+- Điểm thưởng này được cộng vào điểm trung bình chung học kỳ và điểm trung bình chung tích lũy, dùng để xét học bổng, xét chuyển tiếp sau đại học và các quyền lợi khác. Điểm này **không dùng để xếp loại học lực hoặc xác định hạng tốt nghiệp** (Điều 32 khoản 1).",qc3626.d32.k2 qc3626.d32.k1,,,1.0,0.5,end_turn,False,4107,648,3.31,False,0,medium,claude-haiku-5-5,2026-12-01T01:17:27+07:00,,dung,"Câu trả lời đúng với đáp án mẫu: nêu mức cộng không quá 0,2 điểm và mức cụ thể do thủ trưởng đơn vị đào tạo quy định bằng văn bản, đúng căn cứ Điều 32 khoản 2.",z-ai/glm-5.3-flash,,v2
+dev-m005,manual,single,True,qc3626.d32.k2,qc3626.d32.k2 qc3626.d39.k2 qc3626.d32.k1 qc3626.d32.k3 qc3626.d32.k4 qc3626.d47.k5 qc3626.d41.k1 qc3626.d39.k3 qc3626.d41.k2 qc3626.d30.k1 qc3626.d22.k4 qc3626.d39.k5,1.0,1.0,1.0,"Quy chế **không quy định cố định số điểm chính xác** cho bài báo được công bố.
+
+- Theo **Điều 32 khoản 2**, sinh viên có công bố quốc tế, trong nước hoặc bằng sở hữu trí tuệ được cộng **không quá 0,2 điểm**.
+- Mức điểm cụ thể do **thủ trưởng đơn vị đào tạo quy định bằng văn bản** (Điều 32 khoản 2). Vì vậy, để biết chính xác số điểm, em cần xem văn bản của đơn vị đào tạo quản lý ngành của mình.
+
+Lưu ý thêm:
+- Điểm thưởng này được cộng vào điểm trung bình chung học kỳ và điểm trung bình chung tích lũy để xét học bổng, xét chuyển tiếp sau đại học và các quyền lợi khác. Điểm này **không dùng để xếp loại học lực hoặc xác định hạng tốt nghiệp** (Điều 32 khoản 1).
+- Nếu sinh viên đạt nhiều giải thưởng nghiên cứu khoa học ở các cấp, chỉ cộng điểm thưởng một lần ở mức giải cao nhất (Điều 32 khoản 3).",qc3626.d32.k2 qc3626.d32.k1 qc3626.d32.k3,,,1.0,0.3333,end_turn,False,4107,783,4.15,False,1,medium,claude-haiku-5-5,2026-12-01T01:17:31+07:00,,dung,"Câu trả lời đúng kết luận (không có mức điểm chính xác cố định), nêu đủ căn cứ Điều 32 khoản 2 và ngưỡng không quá 0,2 điểm cùng việc mức cụ thể do thủ trưởng đơn vị đào tạo quy định.",z-ai/glm-5.3-flash,,v2
+dev-m005,manual,single,True,qc3626.d32.k2,qc3626.d32.k2 qc3626.d39.k2 qc3626.d32.k1 qc3626.d32.k3 qc3626.d32.k4 qc3626.d47.k5 qc3626.d41.k1 qc3626.d39.k3 qc3626.d41.k2 qc3626.d30.k1 qc3626.d22.k4 qc3626.d39.k5,1.0,1.0,1.0,"Quy chế không quy định một mức điểm cố định cho bài báo đã công bố. Theo **Điều 32 khoản 2**, sinh viên có công bố quốc tế, trong nước hoặc bằng sở hữu trí tuệ được cộng **không quá 0,2 điểm**. Mức cụ thể do **thủ trưởng đơn vị đào tạo quy định bằng văn bản**. Để biết chính xác số điểm, bạn cần xem văn bản của đơn vị đào tạo đang quản lý chương trình của mình.
+
+Một số lưu ý liên quan:
+- Điểm thưởng này được cộng vào điểm trung bình chung học kỳ và điểm trung bình chung tích lũy để xét học bổng, xét chuyển tiếp sau đại học và các quyền lợi khác. Theo **Điều 32 khoản 1**, điểm này không dùng để xếp loại học lực hoặc xác định hạng tốt nghiệp.
+- Nếu bạn đạt thêm giải thưởng nghiên cứu khoa học, theo **Điều 32 khoản 3**, chỉ được cộng điểm thưởng một lần ở mức giải cao nhất.",qc3626.d32.k2 qc3626.d32.k1 qc3626.d32.k3,,,1.0,0.3333,end_turn,False,4107,827,4.262,False,2,medium,claude-haiku-5-5,2026-12-01T01:17:35+07:00,,dung,"Câu trả lời kết luận đúng, nêu đủ căn cứ (Điều 32 khoản 2) và ngưỡng (không quá 0,2 điểm, mức cụ thể do thủ trưởng đơn vị đào tạo quy định bằng văn bản); các trích dẫn bổ sung khác không bị trừ điểm.",z-ai/glm-5.3-flash,,v2
+dev-m006,manual,single,False,qc3626.d41.k2,qc3626.d41.k2 qc3626.d41.k3 qc3626.d41.k5 qc3626.d37.k1 qc3626.d41.k1 qc3626.d41.k6 qc3626.d43.k1 qc3626.d39.k2 qc3626.d43.k2 qc3626.d37.k6 qc3626.d38.k7 qc3626.d47.k3,1.0,1.0,1.0,"Trên bảng điểm, các ký hiệu này có nghĩa như sau:
+
+- **I**: Chưa đủ điểm đánh giá bộ phận (Điều 41 khoản 2 điểm d). Được áp dụng khi sinh viên bị ốm, tai nạn hoặc vì lý do khách quan không thể dự kiểm tra hoặc thi và được thủ trưởng đơn vị đào tạo cho phép hoặc chấp thuận (Điều 41 khoản 5). Trong học kỳ kế tiếp, sinh viên phải hoàn thành các nội dung kiểm tra còn nợ để được chuyển điểm, trừ trường hợp đặc biệt do thủ trưởng đơn vị đào tạo quy định (Điều 41 khoản 5). Khi đủ điểm, học phần được chuyển thành điểm chữ (Điều 41 khoản 3 điểm b).
+
+- **X**: Chưa có kết quả thi kết thúc học phần (Điều 41 khoản 2 điểm d). Áp dụng khi Phòng Đào tạo chưa nhận được kết quả thi từ giảng viên phụ trách (Điều 41 khoản 6). Khi có kết quả, học phần được chuyển thành điểm chữ (Điều 41 khoản 3 điểm c).
+
+- **R**: Ký hiệu ghi sau điểm học phần, áp dụng cho học phần được thủ trưởng đơn vị đào tạo cho phép công nhận tín chỉ, chuyển điểm hoặc đánh giá đầu học kỳ (Điều 41 khoản 2 điểm đ).",qc3626.d41.k2 qc3626.d41.k5 qc3626.d41.k3 qc3626.d41.k6,,,1.0,0.25,end_turn,False,4237,1121,4.779,False,0,medium,claude-haiku-5-5,2026-12-01T01:17:39+07:00,,dung,"Câu trả lời nêu đúng và đủ nghĩa của cả ba ký hiệu I, X, R và viện dẫn đúng căn cứ Điều 41 khoản 2 (điểm d cho I, X; điểm đ cho R), các trích dẫn bổ sung khác không mâu thuẫn và không bị trừ điểm.",z-ai/glm-5.3-flash,,v2
+dev-m006,manual,single,False,qc3626.d41.k2,qc3626.d41.k2 qc3626.d41.k3 qc3626.d41.k5 qc3626.d37.k1 qc3626.d41.k1 qc3626.d41.k6 qc3626.d43.k1 qc3626.d39.k2 qc3626.d43.k2 qc3626.d37.k6 qc3626.d38.k7 qc3626.d47.k3,1.0,1.0,1.0,"Trên bảng điểm, các ký hiệu này có nghĩa như sau:
+
+- **I (Chưa đủ điểm đánh giá bộ phận):** Học phần chưa đủ cơ sở để đưa vào tính điểm trung bình chung học kỳ (Điều 41 khoản 2 điểm d). Ký hiệu này áp dụng khi sinh viên bị ốm, tai nạn hoặc có lý do khách quan và không thể dự kiểm tra bộ phận hoặc thi, đã được thủ trưởng đơn vị đào tạo cho phép hoặc chấp thuận (Điều 41 khoản 5). Trừ trường hợp đặc biệt do thủ trưởng đơn vị đào tạo quy định, sinh viên phải trả xong các nội dung kiểm tra bộ phận còn nợ trong học kỳ kế tiếp để được chuyển điểm (Điều 41 khoản 5).
+
+- **X (Chưa có kết quả thi kết thúc học phần):** Phòng Đào tạo chưa nhận được kết quả thi kết thúc học phần từ giảng viên phụ trách (Điều 41 khoản 2 điểm d và khoản 6). Khi có kết quả, học phần được chuyển sang điểm chữ chính thức (Điều 41 khoản 3 điểm c).
+
+- **R (ghi sau điểm học phần):** Học phần được công nhận tín chỉ, chuyển điểm hoặc được đánh giá đầu học kỳ, theo cho phép của thủ trưởng đơn vị đào tạo (Điều 41 khoản 2 điểm đ).",qc3626.d41.k2 qc3626.d41.k5 qc3626.d41.k3,,,1.0,0.3333,end_turn,False,4237,1049,4.398,False,1,medium,claude-haiku-5-5,2026-12-01T01:17:44+07:00,,dung,"Câu trả lời nêu đúng nghĩa cả ba ký hiệu I, X, R với căn cứ đúng tại Điều 41 khoản 2 (điểm d và điểm đ); các trích dẫn bổ sung khác không mâu thuẫn và không bị trừ điểm.",z-ai/glm-5.3-flash,,v2
+dev-m006,manual,single,False,qc3626.d41.k2,qc3626.d41.k2 qc3626.d41.k3 qc3626.d41.k5 qc3626.d37.k1 qc3626.d41.k1 qc3626.d41.k6 qc3626.d43.k1 qc3626.d39.k2 qc3626.d43.k2 qc3626.d37.k6 qc3626.d38.k7 qc3626.d47.k3,1.0,1.0,1.0,"Các ký hiệu này được quy định tại **Điều 41 khoản 2 điểm d** và **điểm đ**:
+
+- **I**: Học phần chưa đủ điểm đánh giá bộ phận. Sinh viên được thủ trưởng đơn vị đào tạo cho phép nợ do ốm, tai nạn hoặc lý do khách quan (**Điều 41 khoản 5**). Thường phải trả xong nội dung kiểm tra còn nợ trong học kỳ kế tiếp (**Điều 41 khoản 5**). Khi đủ điểm, I được chuyển thành điểm chữ (**Điều 41 khoản 3 điểm b**).
+- **X**: Chưa có kết quả thi kết thúc học phần, tức Phòng Đào tạo chưa nhận được kết quả thi từ giảng viên (**Điều 41 khoản 6**). Khi có kết quả, X được chuyển thành điểm chữ (**Điều 41 khoản 3 điểm c**).
+- **R**: Học phần được thủ trưởng đơn vị đào tạo cho phép công nhận tín chỉ, chuyển điểm hoặc được đánh giá đầu học kỳ. R được ghi sau điểm học phần (**Điều 41 khoản 2 điểm đ**).
+
+I và X chưa được đưa vào tính điểm trung bình chung học kỳ vì chưa đủ cơ sở tính điểm (**Điều 41 khoản 2 điểm d**).",qc3626.d41.k2 qc3626.d41.k5 qc3626.d41.k3 qc3626.d41.k6,,,1.0,0.25,end_turn,False,4237,918,4.096,False,2,medium,claude-haiku-5-5,2026-12-01T01:17:49+07:00,,dung,"Câu trả lời nêu đúng và đủ nghĩa của I, X, R với căn cứ đúng là Điều 41 khoản 2 (điểm d và điểm đ); các trích dẫn bổ sung khác không bị trừ điểm.",z-ai/glm-5.3-flash,,v2
+dev-m007,manual,single,False,qc3626.d24.k1,qc3626.d24.k1 qc3626.d24.k2 qc3626.d36.k1 qc3626.d28.k2 qc3626.d29.k3 qc3626.d47.k7 qc3626.d36.k2 qc3626.d11.k1 qc3626.d47.k4 qc3626.d47.k10 qc3626.d36.k4 qc3626.d5.k2,1.0,1.0,1.0,"Theo **Điều 24 khoản 1 điểm a**, sinh viên được miễn học toàn bộ học phần giáo dục quốc phòng - an ninh nếu thuộc một trong các trường hợp sau:
+
+- Có bằng tốt nghiệp học viện, trường sĩ quan quân đội hoặc công an.
+- Đã có chứng chỉ giáo dục quốc phòng - an ninh.
+- Là người nước ngoài.",qc3626.d24.k1,,,1.0,1.0,end_turn,False,4769,339,2.045,False,0,medium,claude-haiku-5-5,2026-12-01T01:17:53+07:00,,dung,"Câu trả lời nêu đúng cả ba trường hợp được miễn học toàn bộ (bằng tốt nghiệp học viện/trường sĩ quan quân đội, công an; đã có chứng chỉ GDQP-AN; là người nước ngoài) với căn cứ Điều 24 khoản 1 điểm a thuộc khoản đúng.",z-ai/glm-5.3-flash,,v2
+dev-m007,manual,single,False,qc3626.d24.k1,qc3626.d24.k1 qc3626.d24.k2 qc3626.d36.k1 qc3626.d28.k2 qc3626.d29.k3 qc3626.d47.k7 qc3626.d36.k2 qc3626.d11.k1 qc3626.d47.k4 qc3626.d47.k10 qc3626.d36.k4 qc3626.d5.k2,1.0,1.0,1.0,"Theo **Điều 24 khoản 1 điểm a**, sinh viên được miễn học toàn bộ học phần giáo dục quốc phòng - an ninh gồm:
+
+- Sinh viên có bằng tốt nghiệp học viện, trường sĩ quan quân đội, công an.
+- Sinh viên đã có chứng chỉ giáo dục quốc phòng - an ninh.
+- Sinh viên là người nước ngoài.",qc3626.d24.k1,,,1.0,1.0,end_turn,False,4769,394,2.297,False,1,medium,claude-haiku-5-5,2026-12-01T01:17:55+07:00,,dung,"Câu trả lời nêu đúng và đủ ba đối tượng được miễn học toàn bộ môn GDQP-AN, căn cứ Điều 24 khoản 1 điểm a thuộc khoản đúng.",z-ai/glm-5.3-flash,,v2
+dev-m007,manual,single,False,qc3626.d24.k1,qc3626.d24.k1 qc3626.d24.k2 qc3626.d36.k1 qc3626.d28.k2 qc3626.d29.k3 qc3626.d47.k7 qc3626.d36.k2 qc3626.d11.k1 qc3626.d47.k4 qc3626.d47.k10 qc3626.d36.k4 qc3626.d5.k2,1.0,1.0,1.0,"Theo **Điều 24 khoản 1 điểm a**, sinh viên được miễn học toàn bộ học phần giáo dục quốc phòng - an ninh nếu thuộc một trong các trường hợp sau:
+
+- Có bằng tốt nghiệp học viện, trường sĩ quan quân đội hoặc công an.
+- Đã có chứng chỉ giáo dục quốc phòng - an ninh.
+- Là người nước ngoài.
+
+Nếu chỉ có kết quả đạt từ 5,0 điểm trở lên đối với một số học phần hoặc nội dung cụ thể, sinh viên được miễn học, miễn thi phần đó theo **Điều 24 khoản 1 điểm b**, chứ không được miễn toàn bộ.",qc3626.d24.k1,,,1.0,1.0,end_turn,False,4769,476,2.525,False,2,medium,claude-haiku-5-5,2026-12-01T01:17:58+07:00,,dung,"Câu trả lời nêu đúng cả ba trường hợp được miễn học toàn bộ (bằng tốt nghiệp học viện/trường sĩ quan quân đội, công an; đã có chứng chỉ GDQP-AN; là người nước ngoài) với căn cứ Điều 24 khoản 1 điểm a phù hợp quy chế.",z-ai/glm-5.3-flash,,v2
+dev-m008,manual,single,True,qc3626.d39.k1,qc3626.d39.k1 qc3626.d50.k2 qc3626.d20.k3 qc3626.d49 qc3626.d50.k3 qc3626.d25.k4 qc3626.d24.k1 qc3626.d10.k2 qc3626.d3.k5 qc3626.d38.k7 qc3626.d51 qc3626.d21.k7,1.0,1.0,1.0,"**Quy trình bảo vệ KLTN do ai quy định:** Thủ trưởng đơn vị đào tạo quy định cụ thể quy trình thực hiện bảo vệ và đánh giá khóa luận, đồ án tốt nghiệp (Điều 39 khoản 1). Điều 21 khoản 7 điểm a cũng giao cho thủ trưởng đơn vị đào tạo quy định hình thức, quy trình bảo vệ và đánh giá khóa luận, đồ án tốt nghiệp.
+
+**Điều kiện bảo vệ trực tuyến:** Khi đơn vị không thể tổ chức bảo vệ trực tiếp, việc bảo vệ có thể thực hiện trực tuyến nếu đáp ứng đồng thời các điều kiện sau (Điều 39 khoản 1):
+- **Điểm a:** Việc đánh giá được thực hiện bởi hội đồng chuyên môn gồm ít nhất 3 thành viên.
+- **Điểm b:** Hình thức bảo vệ trực tuyến được sự đồng thuận của các thành viên hội đồng và người học.
+- **Điểm c:** Toàn bộ diễn biến buổi bảo vệ được ghi hình, ghi âm đầy đủ và lưu trữ theo quy định.",qc3626.d39.k1 qc3626.d21.k7,,,1.0,0.5,end_turn,False,5691,581,2.524,False,0,medium,claude-haiku-5-5,2026-12-01T01:18:00+07:00,,dung,"Câu trả lời đúng: Thủ trưởng đơn vị đào tạo quy định quy trình và nêu đủ ba điều kiện bảo vệ trực tuyến (hội đồng chuyên môn ít nhất 3 thành viên, sự đồng thuận, ghi hình ghi âm lưu trữ) với căn cứ Điều 39 khoản 1.",z-ai/glm-5.3-flash,,v2
+dev-m008,manual,single,True,qc3626.d39.k1,qc3626.d39.k1 qc3626.d50.k2 qc3626.d20.k3 qc3626.d49 qc3626.d50.k3 qc3626.d25.k4 qc3626.d24.k1 qc3626.d10.k2 qc3626.d3.k5 qc3626.d38.k7 qc3626.d51 qc3626.d21.k7,1.0,1.0,1.0,"**Ai quy định quy trình bảo vệ:** Thủ trưởng đơn vị đào tạo quy định cụ thể quy trình thực hiện bảo vệ và đánh giá khóa luận, đồ án tốt nghiệp (Điều 39 khoản 1). Hình thức, quy trình bảo vệ và đánh giá cũng thuộc nội dung do thủ trưởng đơn vị đào tạo quy định (Điều 21 khoản 7 điểm a).
+
+**Điều kiện để bảo vệ trực tuyến** (Điều 39 khoản 1): Chỉ áp dụng khi đơn vị không thể tổ chức bảo vệ trực tiếp, và phải đáp ứng đồng thời các điều kiện sau:
+- **Điểm a:** Việc đánh giá được thực hiện bởi một hội đồng chuyên môn gồm ít nhất 3 thành viên.
+- **Điểm b:** Hình thức bảo vệ trực tuyến được sự đồng thuận của các thành viên hội đồng và người học.
+- **Điểm c:** Toàn bộ diễn biến buổi bảo vệ được ghi hình, ghi âm đầy đủ và lưu trữ theo quy định.",qc3626.d39.k1 qc3626.d21.k7,,,1.0,0.5,end_turn,False,5691,763,3.549,False,1,medium,claude-haiku-5-5,2026-12-01T01:18:03+07:00,,dung,"Câu trả lời nêu đúng thủ trưởng đơn vị đào tạo quy định quy trình và đầy đủ ba điều kiện bảo vệ trực tuyến (hội đồng chuyên môn ít nhất 3 thành viên, sự đồng thuận của hội đồng và người học, ghi hình ghi âm lưu trữ) với căn cứ Điều 39 khoản 1 trùng khớp đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m008,manual,single,True,qc3626.d39.k1,qc3626.d39.k1 qc3626.d50.k2 qc3626.d20.k3 qc3626.d49 qc3626.d50.k3 qc3626.d25.k4 qc3626.d24.k1 qc3626.d10.k2 qc3626.d3.k5 qc3626.d38.k7 qc3626.d51 qc3626.d21.k7,1.0,1.0,1.0,"**1. Ai quy định quy trình bảo vệ KLTN?**
+
+Thủ trưởng đơn vị đào tạo quy định cụ thể quy trình thực hiện bảo vệ và đánh giá khóa luận, đồ án tốt nghiệp (Điều 39 khoản 1). Hình thức, quy trình bảo vệ và đánh giá cũng thuộc nội dung đơn vị quy định (Điều 21 khoản 7 điểm a).
+
+**2. Điều kiện để bảo vệ trực tuyến**
+
+Việc bảo vệ trực tuyến chỉ áp dụng khi đơn vị không thể tổ chức bảo vệ trực tiếp, và phải đáp ứng đủ các điều kiện sau (Điều 39 khoản 1):
+
+- **Điểm a:** Việc đánh giá được thực hiện thông qua một hội đồng chuyên môn gồm ít nhất 3 thành viên.
+- **Điểm b:** Hình thức bảo vệ trực tuyến được sự đồng thuận của các thành viên hội đồng và người học.
+- **Điểm c:** Diễn biến buổi bảo vệ trực tuyến được ghi hình, ghi âm đầy đủ và lưu trữ theo quy định.
+
+Chi tiết cụ thể khác về quy trình bảo vệ trực tuyến do thủ trưởng đơn vị đào tạo quy định, không được trái với quy chế.",qc3626.d39.k1 qc3626.d21.k7,,,1.0,0.5,end_turn,False,5691,789,3.45,False,2,medium,claude-haiku-5-5,2026-12-01T01:18:07+07:00,,dung,"Câu trả lời đúng và đủ các ý chính: thủ trưởng đơn vị đào tạo quy định quy trình, cùng ba điều kiện bảo vệ trực tuyến (hội đồng ít nhất 3 thành viên, sự đồng thuận, ghi hình ghi âm lưu trữ), căn cứ đúng Điều 39 khoản 1; trích thêm Điều 21 không bị trừ.",z-ai/glm-5.3-flash,,v2
+dev-m009,manual,multi,False,qc3626.d4.k2 qc3626.d4.k3 qc3626.d19,qc3626.d4.k3 qc3626.d4.k2 qc3626.d5.k1 qc3626.d17.k1 qc3626.d19 qc3626.d5.k2 qc3626.d21.k1 qc3626.d17.k2 qc3626.d16 qc3626.d42.k1 qc3626.d20.k2 qc3626.d37.k1,1.0,1.0,1.0,"**Tóm tắt:**
+
+- **1 tín chỉ = 15 giờ tín chỉ** (Điều 4 khoản 2).
+- **1 giờ tín chỉ lý thuyết = 1 tiết lý thuyết** (Điều 4 khoản 3 điểm a).
+- **1 tiết học = 50 phút**; thời gian nghỉ giữa hai tiết không quá 10 phút (Điều 19).
+- **Chuẩn bị cá nhân:** để tiếp thu 1 giờ tín chỉ lý thuyết, sinh viên phải dành **ít nhất 2 tiết chuẩn bị cá nhân**, tức khoảng 100 phút (Điều 4 khoản 3 điểm a).
+
+**Ví dụ với học phần lý thuyết 3 tín chỉ** (tính từ các quy định trên):
+- Số giờ tín chỉ: 3 × 15 = 45 giờ tín chỉ, tương ứng 45 tiết lý thuyết (khoảng 37,5 giờ đồng hồ trên lớp).
+- Chuẩn bị cá nhân tối thiểu: 45 × 2 = 90 tiết (khoảng 75 giờ đồng hồ).
+
+Quy chế không quy định cụ thể thời lượng cho từng học phần, nên các con số trên chỉ là phép tính theo quy định chung.",qc3626.d4.k2 qc3626.d4.k3 qc3626.d19,,,1.0,1.0,end_turn,False,4971,1104,4.769,False,0,medium,claude-haiku-5-5,2026-12-01T01:18:10+07:00,,dung,"Câu trả lời nêu đủ các ý chính của đáp án mẫu (1 tín chỉ = 15 giờ tín chỉ, 1 giờ tín chỉ lý thuyết = 1 tiết lý thuyết, ít nhất 2 tiết chuẩn bị cá nhân, 1 tiết 50 phút) với căn cứ đúng là Điều 4 khoản 2, khoản 3 và Điều 19.",z-ai/glm-5.3-flash,,v2
+dev-m009,manual,multi,False,qc3626.d4.k2 qc3626.d4.k3 qc3626.d19,qc3626.d4.k3 qc3626.d4.k2 qc3626.d5.k1 qc3626.d17.k1 qc3626.d19 qc3626.d5.k2 qc3626.d21.k1 qc3626.d17.k2 qc3626.d16 qc3626.d42.k1 qc3626.d20.k2 qc3626.d37.k1,1.0,1.0,1.0,"- **1 tín chỉ = 15 giờ tín chỉ** (Điều 4 khoản 2).
+- **1 giờ tín chỉ lý thuyết = 1 tiết lý thuyết** (Điều 4 khoản 3 điểm a).
+- **1 tiết = 50 phút** (Điều 19).
+- **Thời gian chuẩn bị cá nhân:** để tiếp thu 1 giờ tín chỉ lý thuyết, sinh viên phải dành **ít nhất 2 tiết** chuẩn bị cá nhân (Điều 4 khoản 3 điểm a), tức khoảng 100 phút.
+
+Vì vậy, với 1 giờ tín chỉ lý thuyết, bạn có 1 tiết (50 phút) học trên lớp và cần ít nhất 2 tiết (khoảng 100 phút) tự chuẩn bị. Tổng cộng khoảng 150 phút cho mỗi giờ tín chỉ lý thuyết.",qc3626.d4.k2 qc3626.d4.k3 qc3626.d19,,,1.0,1.0,end_turn,False,4971,649,3.369,False,1,medium,claude-haiku-5-5,2026-12-01T01:18:15+07:00,,dung,"Câu trả lời nêu đủ các ý chính của đáp án mẫu (15 giờ tín chỉ, 1 giờ tín chỉ lý thuyết bằng 1 tiết, tiết 50 phút, ít nhất 2 tiết chuẩn bị cá nhân) với căn cứ đúng là Điều 4 khoản 2, Điều 4 khoản 3 điểm a và Điều 19.",z-ai/glm-5.3-flash,,v2
+dev-m009,manual,multi,False,qc3626.d4.k2 qc3626.d4.k3 qc3626.d19,qc3626.d4.k3 qc3626.d4.k2 qc3626.d5.k1 qc3626.d17.k1 qc3626.d19 qc3626.d5.k2 qc3626.d21.k1 qc3626.d17.k2 qc3626.d16 qc3626.d42.k1 qc3626.d20.k2 qc3626.d37.k1,1.0,1.0,1.0,"**Tóm tắt:**
+
+- **1 tín chỉ = 15 giờ tín chỉ** (Điều 4 khoản 2).
+- **1 giờ tín chỉ lý thuyết = 1 tiết lý thuyết** (Điều 4 khoản 3 điểm a).
+- **1 tiết học = 50 phút**, và thời gian nghỉ giữa hai tiết không quá 10 phút (Điều 19).
+- **Thời gian chuẩn bị cá nhân:** để tiếp thu 1 giờ tín chỉ lý thuyết, sinh viên phải dành **ít nhất 2 tiết** chuẩn bị cá nhân, tức khoảng **100 phút** (Điều 4 khoản 3 điểm a).
+
+Như vậy, với một tín chỉ lý thuyết (15 giờ tín chỉ), bạn sẽ có khoảng 15 tiết (khoảng 12,5 giờ) học trên lớp và cần ít nhất 30 tiết (khoảng 25 giờ) chuẩn bị cá nhân.",qc3626.d4.k2 qc3626.d4.k3 qc3626.d19,,,1.0,1.0,end_turn,False,4971,787,3.387,False,2,medium,claude-haiku-5-5,2026-12-01T01:18:19+07:00,,dung,"Câu trả lời nêu đủ các ý chính của đáp án mẫu (15 giờ tín chỉ, 1 tiết lý thuyết, tiết 50 phút, ít nhất 2 tiết chuẩn bị cá nhân) với căn cứ đúng là Điều 4 khoản 2, khoản 3 điểm a và Điều 19, phần tính toán bổ sung cũng nhất quán với quy chế.",z-ai/glm-5.3-flash,,v2
+dev-m010,manual,multi,False,qc3626.d14.k2 qc3626.d13.k3,qc3626.d13.k1 qc3626.d27.k4 qc3626.d13.k3 qc3626.d14.k2 qc3626.d21.k1 qc3626.d33.k3 qc3626.d46.k2 qc3626.d39.k5 qc3626.d27.k3 qc3626.d38.k9 qc3626.d17.k2 qc3626.d26.k4,1.0,1.0,0.3333,"**Số tín chỉ tối thiểu so với chương trình chuẩn:**
+- **Chương trình chất lượng cao:** được thiết kế nhiều hơn chương trình chuẩn tương ứng ít nhất **15 tín chỉ** (Điều 14 khoản 2 điểm b).
+- **Chương trình tài năng:** được thiết kế nhiều hơn chương trình chuẩn tương ứng ít nhất **30 tín chỉ** (Điều 14 khoản 2 điểm c).
+
+**Yêu cầu ngoại ngữ đầu ra:** Có khác nhau. Cả hai chương trình đều yêu cầu cao hơn chương trình chuẩn:
+- Chương trình chuẩn: tương đương **bậc 3** Khung năng lực ngoại ngữ 6 bậc (Điều 13 khoản 3 điểm a).
+- Chương trình tài năng và chất lượng cao: tương đương **bậc 4** Khung năng lực ngoại ngữ 6 bậc (Điều 13 khoản 3 điểm b).
+
+Vì vậy, về ngoại ngữ, hai chương trình này có cùng mức yêu cầu là bậc 4. Quy chế không phân biệt mức ngoại ngữ giữa chất lượng cao và tài năng ở điều khoản này. Riêng về số tín chỉ, chương trình tài năng yêu cầu thiết kế nhiều hơn chương trình chuẩn ít nhất 30 tín chỉ, còn chất lượng cao là ít nhất 15 tín chỉ.",qc3626.d14.k2 qc3626.d13.k3,,,1.0,1.0,end_turn,False,7375,750,3.406,False,0,medium,claude-haiku-5-5,2026-12-01T01:18:22+07:00,,dung,"Câu trả lời nêu đúng ngưỡng tín chỉ (CLC ít nhất 15, tài năng ít nhất 30) với căn cứ Điều 14 khoản 2 (điểm b, c thuộc khoản đúng) và khẳng định cả hai đều yêu cầu ngoại ngữ bậc 4 theo Điều 13 khoản 3, khớp đầy đủ đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m010,manual,multi,False,qc3626.d14.k2 qc3626.d13.k3,qc3626.d13.k1 qc3626.d27.k4 qc3626.d13.k3 qc3626.d14.k2 qc3626.d21.k1 qc3626.d33.k3 qc3626.d46.k2 qc3626.d39.k5 qc3626.d27.k3 qc3626.d38.k9 qc3626.d17.k2 qc3626.d26.k4,1.0,1.0,0.3333,"**Số tín chỉ tối thiểu so với chương trình chuẩn:**
+- **Chất lượng cao:** nhiều hơn chương trình chuẩn tương ứng ít nhất **15 tín chỉ** (Điều 14 khoản 2 điểm b).
+- **Tài năng:** nhiều hơn chương trình chuẩn tương ứng ít nhất **30 tín chỉ** (Điều 14 khoản 2 điểm c).
+
+**Yêu cầu ngoại ngữ đầu ra có khác nhau:**
+- **Có khác.** Chương trình chuẩn yêu cầu tương đương **bậc 3** (Điều 13 khoản 3 điểm a).
+- Chương trình chất lượng cao và tài năng yêu cầu tương đương **bậc 4** theo Khung năng lực ngoại ngữ 6 bậc (Điều 13 khoản 3 điểm b).",qc3626.d14.k2 qc3626.d13.k3,,,1.0,1.0,end_turn,False,7375,610,2.938,False,1,medium,claude-haiku-5-5,2026-12-01T01:18:26+07:00,,dung,"Câu trả lời nêu đúng 15 tín chỉ cho CLC và 30 tín chỉ cho tài năng (Điều 14 khoản 2 điểm b, c) và đúng là cả hai đều yêu cầu ngoại ngữ bậc 4 (Điều 13 khoản 3 điểm b), khớp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m010,manual,multi,False,qc3626.d14.k2 qc3626.d13.k3,qc3626.d13.k1 qc3626.d27.k4 qc3626.d13.k3 qc3626.d14.k2 qc3626.d21.k1 qc3626.d33.k3 qc3626.d46.k2 qc3626.d39.k5 qc3626.d27.k3 qc3626.d38.k9 qc3626.d17.k2 qc3626.d26.k4,1.0,1.0,0.3333,"**Số tín chỉ tối thiểu so với chương trình chuẩn:**
+- **Chương trình chất lượng cao:** thiết kế nhiều hơn chương trình chuẩn tương ứng ít nhất **15 tín chỉ** (Điều 14 khoản 2 điểm b).
+- **Chương trình tài năng:** thiết kế nhiều hơn chương trình chuẩn tương ứng ít nhất **30 tín chỉ** (Điều 14 khoản 2 điểm c).
+
+**Yêu cầu ngoại ngữ đầu ra:** có khác nhau.
+- **Chương trình chuẩn:** tương đương **bậc 3** theo Khung năng lực ngoại ngữ 6 bậc (Điều 13 khoản 3 điểm a).
+- **Chương trình chất lượng cao và tài năng:** tương đương **bậc 4** theo Khung năng lực ngoại ngữ 6 bậc (Điều 13 khoản 3 điểm b).",qc3626.d14.k2 qc3626.d13.k3,,,1.0,1.0,end_turn,False,7375,597,2.637,False,2,medium,claude-haiku-5-5,2026-12-01T01:18:29+07:00,,dung,"Câu trả lời nêu đúng cả hai ngưỡng tín chỉ (CLC ít nhất 15, tài năng ít nhất 30 so với chuẩn) và yêu cầu ngoại ngữ bậc 4 cho cả CLC lẫn tài năng (khác bậc 3 của chuẩn), với căn cứ Điều 14 khoản 2 và Điều 13 khoản 3 đều đúng.",z-ai/glm-5.3-flash,,v2
+dev-m011,manual,multi,False,qc3626.d18.k5 qc3626.d38.k3,qc3626.d38.k3 qc3626.d18.k5 qc3626.d16 qc3626.d21.k3 qc3626.d18.k1 qc3626.d17.k1 qc3626.d50.k3 qc3626.d44 qc3626.d38.k6 qc3626.d18.k4 qc3626.d21.k1 qc3626.d23.k2,1.0,1.0,1.0,"**Thời khóa biểu:** Chậm nhất 01 tháng trước khi học kỳ mới bắt đầu, đơn vị đào tạo thông báo thời khóa biểu dự kiến của các lớp học phần (Điều 18 khoản 5 điểm a).
+
+**Lịch thi:**
+- Kỳ thi chính: thông báo trước ít nhất 1 tháng (Điều 38 khoản 3).
+- Kỳ thi phụ: thông báo trước ít nhất 1 tuần (Điều 38 khoản 3).",qc3626.d18.k5 qc3626.d38.k3,,,1.0,1.0,end_turn,False,3921,399,2.154,False,0,medium,claude-haiku-5-5,2026-12-01T01:18:32+07:00,,dung,"Câu trả lời nêu đúng cả ba mốc thời gian (thời khóa biểu chậm nhất 1 tháng trước kỳ mới, thi chính trước ít nhất 1 tháng, thi phụ trước ít nhất 1 tuần) với căn cứ đúng là Điều 18 khoản 5 và Điều 38 khoản 3.",z-ai/glm-5.3-flash,,v2
+dev-m011,manual,multi,False,qc3626.d18.k5 qc3626.d38.k3,qc3626.d38.k3 qc3626.d18.k5 qc3626.d16 qc3626.d21.k3 qc3626.d18.k1 qc3626.d17.k1 qc3626.d50.k3 qc3626.d44 qc3626.d38.k6 qc3626.d18.k4 qc3626.d21.k1 qc3626.d23.k2,1.0,1.0,1.0,"**Thời khóa biểu:** Chậm nhất 01 tháng trước khi học kỳ mới bắt đầu, đơn vị đào tạo thông báo thời khóa biểu của các lớp học phần dự kiến giảng dạy (Điều 18 khoản 5 điểm a).
+
+**Lịch thi:**
+- Kỳ thi chính: thông báo trước ít nhất 1 tháng (Điều 38 khoản 3).
+- Kỳ thi phụ: thông báo trước ít nhất 1 tuần (Điều 38 khoản 3).",qc3626.d18.k5 qc3626.d38.k3,,,1.0,1.0,end_turn,False,3921,375,2.2,False,1,medium,claude-haiku-5-5,2026-12-01T01:18:34+07:00,,dung,"Câu trả lời nêu đủ các ý chính (thời khóa biểu trước 1 tháng, thi chính trước 1 tháng, thi phụ trước 1 tuần) với căn cứ đúng Điều 18 khoản 5 điểm a và Điều 38 khoản 3.",z-ai/glm-5.3-flash,,v2
+dev-m011,manual,multi,False,qc3626.d18.k5 qc3626.d38.k3,qc3626.d38.k3 qc3626.d18.k5 qc3626.d16 qc3626.d21.k3 qc3626.d18.k1 qc3626.d17.k1 qc3626.d50.k3 qc3626.d44 qc3626.d38.k6 qc3626.d18.k4 qc3626.d21.k1 qc3626.d23.k2,1.0,1.0,1.0,"- **Thời khóa biểu:** Chậm nhất 1 tháng trước khi học kỳ mới bắt đầu, đơn vị đào tạo thông báo thời khóa biểu của các lớp học phần dự kiến giảng dạy (Điều 18 khoản 5 điểm a).
+- **Lịch thi kỳ thi chính:** Phải thông báo trước ít nhất 1 tháng (Điều 38 khoản 3).
+- **Lịch thi kỳ thi phụ:** Phải thông báo trước ít nhất 1 tuần (Điều 38 khoản 3).",qc3626.d18.k5 qc3626.d38.k3,,,1.0,1.0,end_turn,False,3921,436,2.211,False,2,medium,claude-haiku-5-5,2026-12-01T01:18:36+07:00,,dung,"Câu trả lời nêu đúng cả ba ý chính (thời khóa biểu trước 1 tháng, thi chính trước 1 tháng, thi phụ trước 1 tuần) với căn cứ Điều 18 khoản 5 điểm a và Điều 38 khoản 3 khớp với quy chế.",z-ai/glm-5.3-flash,,v2
+dev-m012,manual,multi,False,qc3626.d21.k3 qc3626.d23.k2,qc3626.d23.k2 qc3626.d21.k3 qc3626.d23.k1 qc3626.d23.k3 qc3626.d21.k1 qc3626.d38.k1 qc3626.d16 qc3626.d41.k5 qc3626.d28.k1 qc3626.d44.k2 qc3626.d21.k5 qc3626.d47.k7,1.0,1.0,1.0,"**Có, hai thời hạn này giống nhau.**
+
+- **Đăng ký thêm môn hoặc đổi lớp:** Trong **2 tuần đầu** của học kỳ chính hoặc **1 tuần đầu** của học kỳ phụ (Điều 21 khoản 3 điểm c).
+- **Rút bớt môn được trả lại học phí:** Trong **2 tuần** kể từ đầu học kỳ chính hoặc **1 tuần** kể từ đầu học kỳ phụ (Điều 23 khoản 2).
+
+Ngoài thời hạn rút bớt, học phần vẫn nằm trong phiếu đăng ký. Nếu không học, sinh viên sẽ nhận điểm F và không được trả lại học phí (Điều 23 khoản 2).
+
+Khi rút bớt, sinh viên phải viết đơn gửi Phòng Đào tạo và được thủ trưởng đơn vị đào tạo chấp nhận (Điều 23 khoản 3 điểm a, b).",qc3626.d21.k3 qc3626.d23.k2 qc3626.d23.k3,,,1.0,0.6667,end_turn,False,4515,745,3.711,False,0,medium,claude-haiku-5-5,2026-12-01T01:18:39+07:00,,dung,"Câu trả lời kết luận đúng hai thời hạn giống nhau (2 tuần đầu kỳ chính, 1 tuần đầu kỳ phụ) và nêu đủ căn cứ Điều 21 khoản 3 điểm c, Điều 23 khoản 2 cùng hệ quả quá hạn, chỉ trích thêm Điều 23 khoản 3 không bị trừ.",z-ai/glm-5.3-flash,,v2
+dev-m012,manual,multi,False,qc3626.d21.k3 qc3626.d23.k2,qc3626.d23.k2 qc3626.d21.k3 qc3626.d23.k1 qc3626.d23.k3 qc3626.d21.k1 qc3626.d38.k1 qc3626.d16 qc3626.d41.k5 qc3626.d28.k1 qc3626.d44.k2 qc3626.d21.k5 qc3626.d47.k7,1.0,1.0,1.0,"**Đăng ký thêm hoặc đổi lớp:** Trong 2 tuần đầu của học kỳ chính, hoặc 1 tuần đầu của học kỳ phụ (Điều 21 khoản 3 điểm c).
+
+**Rút bớt học phần để được trả lại học phí:** Cũng trong 2 tuần đầu của học kỳ chính, hoặc 1 tuần đầu của học kỳ phụ (Điều 23 khoản 2).
+
+Như vậy, hạn là giống nhau. Ngoài thời hạn này, học phần vẫn được giữ trong phiếu đăng ký, không được hoàn học phí, và nếu không học sẽ nhận điểm F (Điều 23 khoản 2).
+
+Ngoài ra, để rút bớt học phần đã có danh sách lớp chính thức, sinh viên phải viết đơn gửi Phòng Đào tạo, được thủ trưởng đơn vị đào tạo chấp nhận, và không vi phạm quy định về số tín chỉ đăng ký tối thiểu/tối đa tại Điều 21 khoản 1 (Điều 23 khoản 3).",qc3626.d21.k3 qc3626.d23.k2 qc3626.d21.k1 qc3626.d23.k3,,,1.0,0.5,end_turn,False,4515,879,4.159,False,1,medium,claude-haiku-5-5,2026-12-01T01:18:43+07:00,,dung,"Câu trả lời kết luận đúng (hai hạn giống nhau), nêu đủ ngưỡng 2 tuần đầu kỳ chính/1 tuần đầu kỳ phụ và hậu quả quá hạn, với căn cứ Điều 21 khoản 3 điểm c và Điều 23 khoản 2 trùng khớp căn cứ đúng; trích thêm Điều 23 khoản 3 không bị trừ.",z-ai/glm-5.3-flash,,v2
+dev-m012,manual,multi,False,qc3626.d21.k3 qc3626.d23.k2,qc3626.d23.k2 qc3626.d21.k3 qc3626.d23.k1 qc3626.d23.k3 qc3626.d21.k1 qc3626.d38.k1 qc3626.d16 qc3626.d41.k5 qc3626.d28.k1 qc3626.d44.k2 qc3626.d21.k5 qc3626.d47.k7,1.0,1.0,1.0,"**Đăng ký thêm môn hoặc đổi lớp:** Trong **2 tuần đầu** của học kỳ chính, hoặc **1 tuần đầu** của học kỳ phụ. Căn cứ: Điều 21 khoản 3 điểm c.
+
+**Rút bớt môn được hoàn học phí:** Cũng trong **2 tuần** kể từ đầu học kỳ chính, hoặc **1 tuần** kể từ đầu học kỳ phụ. Căn cứ: Điều 23 khoản 2.
+
+Hai mốc thời gian giống nhau, nhưng là hai quy định khác nhau. Khi rút bớt môn, sinh viên còn phải đáp ứng thêm các điều kiện: viết đơn gửi Phòng Đào tạo, được thủ trưởng đơn vị đào tạo chấp nhận, và không vi phạm Điều 21 khoản 1 (về số tín chỉ đăng ký tối thiểu và tối đa). Căn cứ: Điều 23 khoản 3.
+
+Nếu rút sau mốc trên, học phần vẫn được giữ trong phiếu đăng ký. Nếu không học, sinh viên sẽ nhận điểm F và không được hoàn học phí. Căn cứ: Điều 23 khoản 2.",qc3626.d21.k3 qc3626.d23.k2 qc3626.d21.k1 qc3626.d23.k3,,,1.0,0.5,end_turn,False,4515,979,4.686,False,2,medium,claude-haiku-5-5,2026-12-01T01:18:47+07:00,,dung,"Câu trả lời nêu đúng hai mốc thời gian (2 tuần đầu kỳ chính, 1 tuần đầu kỳ phụ) với căn cứ đúng Điều 21 khoản 3 điểm c và Điều 23 khoản 2, khẳng định hai hạn giống nhau; phần trích thêm Điều 23 khoản 3 không mâu thuẫn và không bị trừ.",z-ai/glm-5.3-flash,,v2
+dev-m013,manual,multi,False,qc3626.d36.k3 qc3626.d20.k1,qc3626.d36.k3 qc3626.d44.k2 qc3626.d20.k1 qc3626.d23.k2 qc3626.d47.k10 qc3626.d21.k3 qc3626.d18.k5 qc3626.d23.k3 qc3626.d21.k4 qc3626.d50.k1 qc3626.d41.k5 qc3626.d21.k1,1.0,1.0,1.0,"**1. Nộp đơn trước lúc nào?**
+Chậm nhất **2 tuần trước khi hết thời hạn nghỉ học tạm thời**, sinh viên phải có đơn đề nghị gửi thủ trưởng đơn vị đào tạo để được giải quyết (Điều 36 khoản 3). Nếu sinh viên không có đơn xin học trở lại sau khi hết hạn nghỉ, sẽ bị xem xét buộc thôi học (Điều 44 khoản 2 điểm đ).
+
+**2. Có phải đổi mã sinh viên không?**
+Không. Khi trở lại học, sinh viên **giữ nguyên mã sinh viên** đã được cấp (Điều 20 khoản 1 điểm c).
+
+**3. Có học lại với lớp cũ không?**
+Không nhất thiết. Sinh viên được bố trí vào **lớp khóa học phù hợp với khối lượng kiến thức đã tích lũy**, chứ quy chế không bảo đảm quay về đúng lớp cũ (Điều 20 khoản 1 điểm c).
+Nếu lớp mới có học phần khác biệt so với chương trình đã học trước khi nghỉ, thủ trưởng đơn vị đào tạo sẽ quyết định cho bảo lưu kết quả hoặc phải học bổ sung các học phần tương đương (Điều 20 khoản 1 điểm c).
+
+**Lưu ý:** Quy chế không quy định mẫu đơn, hồ sơ hay quy trình nộp cụ thể. Các nội dung này do thủ trưởng đơn vị đào tạo quy định, bạn nên hỏi trực tiếp đơn vị đào tạo của mình.",qc3626.d36.k3 qc3626.d44.k2 qc3626.d20.k1,,,1.0,0.6667,end_turn,False,4932,1253,5.767,False,0,medium,claude-haiku-5-5,2026-12-01T01:18:52+07:00,,dung,Câu trả lời nêu đủ các ý chính của đáp án mẫu (đơn chậm nhất 2 tuần trước khi hết hạn nghỉ theo Điều 36 khoản 3; giữ nguyên mã sinh viên và được bố trí vào lớp phù hợp với khối lượng kiến thức đã tích lũy theo Điều 20 khoản 1) với căn cứ đúng.,z-ai/glm-5.3-flash,,v2
+dev-m013,manual,multi,False,qc3626.d36.k3 qc3626.d20.k1,qc3626.d36.k3 qc3626.d44.k2 qc3626.d20.k1 qc3626.d23.k2 qc3626.d47.k10 qc3626.d21.k3 qc3626.d18.k5 qc3626.d23.k3 qc3626.d21.k4 qc3626.d50.k1 qc3626.d41.k5 qc3626.d21.k1,1.0,1.0,1.0,"**1. Nộp đơn trước lúc nào?**
+Sinh viên phải có đơn đề nghị gửi thủ trưởng đơn vị đào tạo, chậm nhất **2 tuần trước khi hết thời hạn nghỉ học tạm thời** (Điều 36 khoản 3).
+
+**2. Có phải đổi mã sinh viên không?**
+Không. Khi trở lại học tiếp, sinh viên **giữ nguyên mã sinh viên** đã được cấp (Điều 20 khoản 1 điểm c).
+
+**3. Có học lại với lớp cũ không?**
+Không nhất thiết. Sinh viên được bố trí vào **lớp khóa học phù hợp với khối lượng kiến thức đã tích lũy** (Điều 20 khoản 1 điểm c).
+Nếu lớp mới có học phần khác biệt so với chương trình cũ, thủ trưởng đơn vị đào tạo sẽ quyết định cho **bảo lưu** hoặc yêu cầu **học bổ sung** các học phần tương đương (Điều 20 khoản 1 điểm c).
+
+**Lưu ý:** Nếu hết thời hạn nghỉ học tạm thời mà sinh viên không có đơn xin học trở lại, sinh viên có thể bị buộc thôi học (Điều 44 khoản 2 điểm đ).",qc3626.d36.k3 qc3626.d20.k1 qc3626.d44.k2,,,1.0,0.6667,end_turn,False,4932,984,4.644,False,1,medium,claude-haiku-5-5,2026-12-01T01:18:58+07:00,,dung,"Câu trả lời nêu đủ hai ý chính (nộp đơn chậm nhất 2 tuần trước khi hết hạn nghỉ theo Điều 36 khoản 3; giữ nguyên mã sinh viên và được bố trí vào lớp phù hợp với khối lượng kiến thức đã tích lũy theo Điều 20 khoản 1) với căn cứ đúng, phần trích dẫn thêm Điều 44 không bị trừ điểm.",z-ai/glm-5.3-flash,,v2
+dev-m013,manual,multi,False,qc3626.d36.k3 qc3626.d20.k1,qc3626.d36.k3 qc3626.d44.k2 qc3626.d20.k1 qc3626.d23.k2 qc3626.d47.k10 qc3626.d21.k3 qc3626.d18.k5 qc3626.d23.k3 qc3626.d21.k4 qc3626.d50.k1 qc3626.d41.k5 qc3626.d21.k1,1.0,1.0,1.0,"**Thời hạn nộp đơn:** Sinh viên phải nộp đơn đề nghị học trở lại cho thủ trưởng đơn vị đào tạo **chậm nhất 2 tuần trước khi hết thời hạn nghỉ học tạm thời** (Điều 36 khoản 3). Nếu hết thời hạn nghỉ mà không có đơn, sinh viên sẽ bị xem xét buộc thôi học (Điều 44 khoản 2 điểm đ).
+
+**Mã sinh viên:** Không phải đổi. Khi quay lại, sinh viên **giữ nguyên mã sinh viên đã được cấp** (Điều 20 khoản 1 điểm c).
+
+**Lớp học:** Không nhất thiết trở về lớp cũ. Sinh viên được bố trí vào **lớp khóa học phù hợp với khối lượng kiến thức đã tích lũy** (Điều 20 khoản 1 điểm c).
+
+**Nếu chương trình đào tạo thay đổi:** Trường hợp lớp mới có học phần khác biệt so với chương trình cũ, thủ trưởng đơn vị đào tạo quyết định cho **bảo lưu** hoặc **phải học bổ sung** các học phần tương đương (Điều 20 khoản 1 điểm c).
+
+**Lưu ý:** Quy chế không quy định mẫu đơn hay hồ sơ cụ thể. Các nội dung đó do thủ trưởng đơn vị đào tạo quyết định, nên em cần hỏi trực tiếp đơn vị đào tạo của mình.",qc3626.d36.k3 qc3626.d44.k2 qc3626.d20.k1,,,1.0,0.6667,end_turn,False,4932,994,4.543,False,2,medium,claude-haiku-5-5,2026-12-01T01:19:03+07:00,,dung,"Câu trả lời đúng và đủ các ý chính: nộp đơn chậm nhất 2 tuần trước khi hết hạn nghỉ (Điều 36 khoản 3), giữ nguyên mã sinh viên và được bố trí vào lớp phù hợp với khối lượng kiến thức đã tích lũy (Điều 20 khoản 1 điểm c), các trích dẫn bổ sung không làm sai lệch nội dung.",z-ai/glm-5.3-flash,,v2
+dev-m014,manual,multi,False,qc3626.d30.k1 qc3626.d31.k1,qc3626.d30.k1 qc3626.d32.k4 qc3626.d30.k2 qc3626.d31.k1 qc3626.d31 qc3626.d32.k1 qc3626.d39.k5 qc3626.d27.k2 qc3626.d32.k3 qc3626.d35.k3 qc3626.d32.k2 qc3626.d31.k2,1.0,1.0,1.0,"**Có.** Quy chế cho phép sinh viên tham gia nghiên cứu khoa học thông qua sinh hoạt học thuật và viết bài báo. Cụ thể, sinh viên có thể tham gia câu lạc bộ khoa học sinh viên, sinh hoạt chuyên đề khoa học, báo cáo tại hội nghị, hội thảo khoa học, và công bố bài báo trên tạp chí chuyên ngành (Điều 30 khoản 1).
+
+**Cấp tổ chức:**
+- **Đơn vị đào tạo** tổ chức hội nghị khoa học sinh viên, đánh giá, xếp loại và khen thưởng công trình nghiên cứu của sinh viên (Điều 31 khoản 1 điểm c). Đơn vị cũng thành lập câu lạc bộ khoa học sinh viên và tổ chức sinh hoạt chuyên đề (Điều 31 khoản 1 điểm d).
+- **Đại học Quốc gia Hà Nội** tổ chức xét, trao giải thưởng cho các công trình nghiên cứu khoa học xuất sắc của sinh viên (Điều 31 khoản 2).
+
+Nếu có công bố quốc tế, trong nước hoặc bằng sở hữu trí tuệ, sinh viên được cộng điểm thưởng không quá 0,2 điểm. Mức điểm cụ thể do thủ trưởng đơn vị đào tạo quy định bằng văn bản (Điều 32 khoản 2).",qc3626.d30.k1 qc3626.d31.k1 qc3626.d31.k2 qc3626.d32.k2,,,1.0,0.5,end_turn,False,5157,1005,4.094,False,0,medium,claude-haiku-5-5,2026-12-01T01:19:07+07:00,,dung,"Câu trả lời có kết luận đúng, nêu đủ ý chính và viện dẫn đúng căn cứ Điều 30 khoản 1 và Điều 31 khoản 1 điểm c (việc trích thêm Điều 31 khoản 2, Điều 32 khoản 2 không mâu thuẫn và không bị trừ điểm).",z-ai/glm-5.3-flash,,v2
+dev-m014,manual,multi,False,qc3626.d30.k1 qc3626.d31.k1,qc3626.d30.k1 qc3626.d32.k4 qc3626.d30.k2 qc3626.d31.k1 qc3626.d31 qc3626.d32.k1 qc3626.d39.k5 qc3626.d27.k2 qc3626.d32.k3 qc3626.d35.k3 qc3626.d32.k2 qc3626.d31.k2,1.0,1.0,1.0,"**Có.** Theo Điều 30 khoản 1, hoạt động nghiên cứu khoa học của sinh viên bao gồm tham gia câu lạc bộ khoa học sinh viên, sinh hoạt chuyên đề khoa học, báo cáo khoa học tại hội nghị, hội thảo, và công bố bài báo khoa học trên tạp chí chuyên ngành.
+
+**Cấp tổ chức, đánh giá, khen thưởng:**
+- **Đơn vị đào tạo** tổ chức hội nghị khoa học sinh viên, đánh giá, xếp loại, khen thưởng công trình nghiên cứu của sinh viên (Điều 31 khoản 1 điểm c). Đơn vị đào tạo cũng thành lập câu lạc bộ khoa học sinh viên và tổ chức sinh hoạt chuyên đề (Điều 31 khoản 1 điểm d).
+- **Đại học Quốc gia Hà Nội** tổ chức xét, trao giải thưởng cho các công trình nghiên cứu khoa học xuất sắc của sinh viên (Điều 31 khoản 2).",qc3626.d30.k1 qc3626.d31.k1 qc3626.d31.k2,,,1.0,0.6667,end_turn,False,5157,855,3.768,False,1,medium,claude-haiku-5-5,2026-12-01T01:19:12+07:00,,dung,"Câu trả lời khẳng định đúng việc được tham gia NCKH theo Điều 30 khoản 1 và nêu đúng cấp tổ chức, đánh giá, khen thưởng là đơn vị đào tạo theo Điều 31 khoản 1 điểm c (thuộc căn cứ đúng); việc trích thêm Điều 31 khoản 2 không bị trừ điểm.",z-ai/glm-5.3-flash,,v2
+dev-m014,manual,multi,False,qc3626.d30.k1 qc3626.d31.k1,qc3626.d30.k1 qc3626.d32.k4 qc3626.d30.k2 qc3626.d31.k1 qc3626.d31 qc3626.d32.k1 qc3626.d39.k5 qc3626.d27.k2 qc3626.d32.k3 qc3626.d35.k3 qc3626.d32.k2 qc3626.d31.k2,1.0,1.0,1.0,"**1. Sinh hoạt học thuật và viết bài báo có được tính là NCKH không?**
+Có. Điều 30 khoản 1 liệt kê các hoạt động NCKH của sinh viên gồm: tham gia câu lạc bộ khoa học sinh viên, sinh hoạt chuyên đề khoa học, báo cáo khoa học tại hội nghị, hội thảo, và công bố bài báo khoa học trên tạp chí chuyên ngành.
+
+Nếu bài báo hoặc công bố có đủ điều kiện, sinh viên có thể được cộng điểm thưởng tối đa 0,2 điểm. Mức điểm cụ thể do thủ trưởng đơn vị đào tạo quy định bằng văn bản (Điều 32 khoản 2).
+
+**2. Cấp nào tổ chức hội nghị, đánh giá, xếp loại, khen thưởng công trình của sinh viên?**
+- **Đơn vị đào tạo** tổ chức hội nghị khoa học sinh viên, đánh giá, xếp loại và khen thưởng công trình nghiên cứu của sinh viên (Điều 31 khoản 1 điểm c). Đơn vị đào tạo cũng thành lập câu lạc bộ khoa học sinh viên và tổ chức sinh hoạt chuyên đề (Điều 31 khoản 1 điểm d).
+- **Đại học Quốc gia Hà Nội** tổ chức xét và trao giải thưởng cho các công trình nghiên cứu khoa học xuất sắc của sinh viên ĐHQGHN (Điều 31 khoản 2).",qc3626.d30.k1 qc3626.d32.k2 qc3626.d31.k1 qc3626.d31.k2,,,1.0,0.5,end_turn,False,5157,1113,4.619,False,2,medium,claude-haiku-5-5,2026-12-01T01:19:16+07:00,,dung,"Câu trả lời kết luận đúng và nêu đủ các ý chính: hoạt động sinh hoạt học thuật, viết bài báo là NCKH theo Điều 30 khoản 1, và đơn vị đào tạo tổ chức hội nghị, đánh giá, xếp loại, khen thưởng theo Điều 31 khoản 1 điểm c; các trích dẫn thêm không mâu thuẫn và không bị trừ.",z-ai/glm-5.3-flash,,v2
+dev-m015,manual,multi,False,qc3626.d35 qc3626.d27.k2,qc3626.d31.k1 qc3626.d35 qc3626.d30.k2 qc3626.d34.k3 qc3626.d27.k2 qc3626.d31 qc3626.d33.k1 qc3626.d30.k1 qc3626.d38.k1 qc3626.d39.k5 qc3626.d21.k7 qc3626.d32.k4,1.0,1.0,0.5,"Theo quy chế, sinh viên chương trình tài năng, chất lượng cao có các nghĩa vụ sau (Điều 35):
+
+**Tham gia và báo cáo việc nghiên cứu**
+- Tích cực tham gia nghiên cứu khoa học dưới sự hướng dẫn của giảng viên hướng dẫn và tham gia các nhóm nghiên cứu (Điều 35, gạch đầu dòng thứ tư).
+- Thường xuyên phản ánh tình hình học tập, nghiên cứu, sinh hoạt và rèn luyện cho đơn vị đào tạo thông qua giảng viên hướng dẫn học tập, nghiên cứu khoa học (Điều 35, gạch đầu dòng thứ hai).
+
+**Hoàn thành chương trình**
+- Hoàn thành chương trình đào tạo đúng thời hạn chuẩn, không tính thời gian kéo dài (Điều 35, gạch đầu dòng thứ ba).
+- Thực hiện nghiêm túc các quy định của Đại học Quốc gia Hà Nội và của đơn vị đào tạo đối với chương trình này (Điều 35, gạch đầu dòng đầu).
+
+**Thời điểm được bố trí giảng viên hướng dẫn NCKH**
+- Chậm nhất từ học kỳ thứ tư, mỗi sinh viên được một giảng viên hướng dẫn nghiên cứu khoa học (Điều 27 khoản 2 điểm g).
+
+Ngoài ra, sinh viên không tiếp tục theo học chương trình đã đăng ký phải bồi hoàn kinh phí đào tạo đã được cấp (Điều 35, gạch đầu dòng cuối).",qc3626.d35 qc3626.d27.k2,,,1.0,1.0,end_turn,False,6886,1032,4.136,False,0,medium,claude-haiku-5-5,2026-12-01T01:19:20+07:00,,dung,"Câu trả lời nêu đủ các nghĩa vụ (tham gia NCKH, phản ánh tình hình, hoàn thành đúng thời hạn chuẩn) và ngưỡng 'chậm nhất từ học kỳ thứ tư' với căn cứ đúng Điều 35 và Điều 27 khoản 2 điểm g.",z-ai/glm-5.3-flash,,v2
+dev-m015,manual,multi,False,qc3626.d35 qc3626.d27.k2,qc3626.d31.k1 qc3626.d35 qc3626.d30.k2 qc3626.d34.k3 qc3626.d27.k2 qc3626.d31 qc3626.d33.k1 qc3626.d30.k1 qc3626.d38.k1 qc3626.d39.k5 qc3626.d21.k7 qc3626.d32.k4,1.0,1.0,0.5,"**Nghĩa vụ của sinh viên chương trình tài năng, chất lượng cao** (ngoài các nghĩa vụ chung):
+
+- **Tham gia NCKH:** Tích cực tham gia nghiên cứu khoa học dưới sự hướng dẫn của giảng viên hướng dẫn và tham gia các nhóm nghiên cứu (Điều 35).
+- **Báo cáo tình hình:** Thường xuyên phản ánh tình hình học tập, nghiên cứu, sinh hoạt và rèn luyện cho đơn vị đào tạo thông qua giảng viên hướng dẫn học tập, nghiên cứu khoa học (Điều 35).
+- **Hoàn thành đúng hạn:** Hoàn thành chương trình đào tạo đúng thời hạn chuẩn, không tính thời gian kéo dài (Điều 35).
+- **Thực hiện quy định:** Thực hiện nghiêm túc quy định của Đại học Quốc gia Hà Nội và đơn vị đào tạo đối với chương trình này (Điều 35).
+
+**Thời điểm được bố trí giảng viên hướng dẫn NCKH:** Chậm nhất từ **học kỳ thứ tư**, mỗi sinh viên được một giảng viên hướng dẫn nghiên cứu khoa học (Điều 27 khoản 2 điểm g).",qc3626.d35 qc3626.d27.k2,,,1.0,1.0,end_turn,False,6886,879,3.613,False,1,medium,claude-haiku-5-5,2026-12-01T01:19:25+07:00,,dung,"Câu trả lời nêu đủ các nghĩa vụ của sinh viên CLC (tham gia NCKH, phản ánh tình hình, hoàn thành đúng hạn chuẩn) và ngưỡng chậm nhất từ học kỳ thứ tư với căn cứ đúng Điều 35 và Điều 27 khoản 2 điểm g.",z-ai/glm-5.3-flash,,v2
+dev-m015,manual,multi,False,qc3626.d35 qc3626.d27.k2,qc3626.d31.k1 qc3626.d35 qc3626.d30.k2 qc3626.d34.k3 qc3626.d27.k2 qc3626.d31 qc3626.d33.k1 qc3626.d30.k1 qc3626.d38.k1 qc3626.d39.k5 qc3626.d21.k7 qc3626.d32.k4,1.0,1.0,0.5,"**Nghĩa vụ của sinh viên chương trình tài năng, chất lượng cao** (ngoài nghĩa vụ chung) theo Điều 35:
+
+- **Tuân thủ quy định:** Thực hiện nghiêm túc quy định của Đại học Quốc gia Hà Nội và của đơn vị đào tạo đối với chương trình này.
+- **Phản ánh tình hình:** Thường xuyên phản ánh tình hình học tập, nghiên cứu, sinh hoạt và rèn luyện cho đơn vị đào tạo thông qua giảng viên hướng dẫn học tập, nghiên cứu khoa học.
+- **Hoàn thành đúng hạn:** Hoàn thành chương trình đào tạo đúng thời hạn chuẩn, không tính thời gian kéo dài.
+- **Nghiên cứu khoa học:** Tích cực tham gia nghiên cứu khoa học dưới sự hướng dẫn của giảng viên hướng dẫn và tham gia các nhóm nghiên cứu.
+- **Bồi hoàn kinh phí:** Nếu không tiếp tục theo học chương trình đã đăng ký thì phải bồi hoàn kinh phí đào tạo đã được cấp.
+
+**Thời điểm chậm nhất được bố trí giảng viên hướng dẫn NCKH:** Theo Điều 27 khoản 2 điểm g, chậm nhất từ **học kỳ thứ tư**, mỗi sinh viên được một giảng viên hướng dẫn nghiên cứu khoa học.",qc3626.d35 qc3626.d27.k2,,,1.0,1.0,end_turn,False,6886,1052,4.221,False,2,medium,claude-haiku-5-5,2026-12-01T01:19:29+07:00,,dung,"Câu trả lời nêu đủ các nghĩa vụ của sinh viên CLC (tham gia NCKH có hướng dẫn, nhóm nghiên cứu; phản ánh tình hình qua giảng viên hướng dẫn; hoàn thành đúng thời hạn chuẩn không tính thời gian kéo dài) và ngưỡng chậm nhất từ học kỳ thứ tư với căn cứ đúng Điều 35 và Điều 27 khoản 2 điểm g.",z-ai/glm-5.3-flash,,v2
+dev-m016,manual,multi,False,qc3626.d47.k2 qc3626.d48.k2,qc3626.d47.k1 qc3626.d47.k2 qc3626.d48.k2 qc3626.d48.k3 qc3626.d26.k7 qc3626.d38.k6 qc3626.d38.k1 qc3626.d47.k9 qc3626.d39.k2 qc3626.d47.k4 qc3626.d47.k3 qc3626.d46.k1,1.0,1.0,0.5,"**Ai quyết định công nhận tốt nghiệp?**
+Hiệu trưởng trường đại học thành viên ra quyết định công nhận tốt nghiệp, dựa trên đề nghị của Hội đồng xét tốt nghiệp (Điều 47 khoản 2). UET là trường đại học thành viên của ĐHQGHN, nên thẩm quyền này thuộc Hiệu trưởng Trường Đại học Công nghệ.
+
+**Hội đồng xét tốt nghiệp:** Thủ trưởng đơn vị đào tạo ra quyết định thành lập, định kỳ 4 lần mỗi năm (tháng 3, 6, 7, 9 và 12). Chủ tịch là thủ trưởng hoặc cấp phó của thủ trưởng đơn vị; ủy viên thư ký là đại diện lãnh đạo Phòng Đào tạo (Điều 47 khoản 1).
+
+**Ai ký bằng?**
+Hiệu trưởng trường đại học thành viên ký và đóng dấu của trường vào bằng tốt nghiệp đại học (Điều 48 khoản 2).
+
+**Thời hạn cấp bằng:**
+Bằng được cấp trong thời hạn 03 tháng, tính từ thời điểm sinh viên đáp ứng đầy đủ điều kiện tốt nghiệp và hoàn thành nghĩa vụ với đơn vị đào tạo (Điều 47 khoản 1 và khoản 2).
+
+Quy chế không quy định chi tiết thủ tục nội bộ của UET (hồ sơ, lịch cụ thể của từng đợt xét) và giao việc này cho thủ trưởng đơn vị đào tạo (Điều 47 khoản 1).",qc3626.d47.k2 qc3626.d47.k1 qc3626.d48.k2,,,1.0,0.6667,end_turn,False,3806,1101,4.804,False,0,medium,claude-haiku-5-5,2026-12-01T01:19:33+07:00,,dung,"Câu trả lời nêu đúng cả ba ý chính (Hiệu trưởng quyết định công nhận tốt nghiệp trên cơ sở đề nghị của Hội đồng xét tốt nghiệp, Hiệu trưởng ký và đóng dấu vào bằng, thời hạn 3 tháng tính từ khi đủ điều kiện và hoàn thành nghĩa vụ) với căn cứ đúng Điều 47 khoản 2 và Điều 48 khoản 2.",z-ai/glm-5.3-flash,,v2
+dev-m016,manual,multi,False,qc3626.d47.k2 qc3626.d48.k2,qc3626.d47.k1 qc3626.d47.k2 qc3626.d48.k2 qc3626.d48.k3 qc3626.d26.k7 qc3626.d38.k6 qc3626.d38.k1 qc3626.d47.k9 qc3626.d39.k2 qc3626.d47.k4 qc3626.d47.k3 qc3626.d46.k1,1.0,1.0,0.5,"Ở Trường Đại học Công nghệ (trường đại học thành viên), các bước như sau:
+
+- **Ai quyết định công nhận tốt nghiệp:** Hiệu trưởng Trường Đại học Công nghệ, trên cơ sở đề nghị của Hội đồng xét tốt nghiệp. Hội đồng này do thủ trưởng hoặc cấp phó của thủ trưởng đơn vị đào tạo thành lập và làm Chủ tịch (Điều 47 khoản 1 và khoản 2).
+- **Ai ký bằng:** Hiệu trưởng ký và đóng dấu của Trường vào bằng tốt nghiệp, căn cứ vào quyết định công nhận tốt nghiệp (Điều 48 khoản 2).
+- **Thời hạn cấp bằng:** Trong vòng 03 tháng, tính từ thời điểm sinh viên đáp ứng đầy đủ điều kiện tốt nghiệp và hoàn thành nghĩa vụ với đơn vị đào tạo (Điều 47 khoản 1 và khoản 2).
+
+Hội đồng xét tốt nghiệp được thành lập định kỳ 4 lần mỗi năm (tháng 3, 6, 7, 9, 12) (Điều 47 khoản 1).",qc3626.d47.k1 qc3626.d48.k2,,,0.5,0.5,end_turn,False,3806,939,4.164,False,1,medium,claude-haiku-5-5,2026-12-01T01:19:38+07:00,,dung,"Câu trả lời nêu đủ ba ý chính của đáp án mẫu (Hiệu trưởng trường thành viên quyết định công nhận tốt nghiệp trên cơ sở đề nghị Hội đồng xét tốt nghiệp, Hiệu trưởng ký và đóng dấu, thời hạn 03 tháng từ khi đủ điều kiện và hoàn thành nghĩa vụ) với căn cứ đúng là Điều 47 khoản 2 và Điều 48 khoản 2; việc trích thêm khoản 1 và thông tin phụ về hội đồng không làm sai các ý chính.",z-ai/glm-5.3-flash,,v2
+dev-m016,manual,multi,False,qc3626.d47.k2 qc3626.d48.k2,qc3626.d47.k1 qc3626.d47.k2 qc3626.d48.k2 qc3626.d48.k3 qc3626.d26.k7 qc3626.d38.k6 qc3626.d38.k1 qc3626.d47.k9 qc3626.d39.k2 qc3626.d47.k4 qc3626.d47.k3 qc3626.d46.k1,1.0,1.0,0.5,"**Ai quyết định công nhận tốt nghiệp:** Hiệu trưởng trường đại học thành viên ra quyết định công nhận tốt nghiệp và cấp bằng cho sinh viên được đào tạo tại trường mình, dựa trên đề nghị của Hội đồng xét tốt nghiệp (Điều 47 khoản 2). Với UET, là trường đại học thành viên của ĐHQGHN, đó là Hiệu trưởng UET.
+
+**Hội đồng xét tốt nghiệp:** Thủ trưởng đơn vị đào tạo ra quyết định thành lập Hội đồng, định kỳ mỗi năm 4 lần (tháng 3, 6, 7, 9, 12). Hội đồng do thủ trưởng hoặc cấp phó của thủ trưởng làm Chủ tịch, đại diện lãnh đạo Phòng Đào tạo làm ủy viên thư ký (Điều 47 khoản 1).
+
+**Ai ký bằng:** Căn cứ vào quyết định công nhận tốt nghiệp, Hiệu trưởng trường đại học thành viên ký và đóng dấu của trường vào bằng (Điều 48 khoản 2).
+
+**Thời hạn cấp bằng:** Trong thời hạn 03 tháng, tính từ thời điểm sinh viên đáp ứng đầy đủ điều kiện tốt nghiệp và hoàn thành nghĩa vụ với đơn vị đào tạo (Điều 47 khoản 1 và khoản 2).
+
+Quy chế giao cho thủ trưởng đơn vị đào tạo quyết định thành lập Hội đồng và các quy định chi tiết khác; em nên hỏi trực tiếp đơn vị đào tạo về các quy định cụ thể của trường.",qc3626.d47.k2 qc3626.d47.k1 qc3626.d48.k2,,,1.0,0.6667,end_turn,False,3806,1150,4.833,False,2,medium,claude-haiku-5-5,2026-12-01T01:19:42+07:00,,dung,"Câu trả lời nêu đủ các ý chính của đáp án mẫu (Hiệu trưởng trường thành viên quyết định công nhận tốt nghiệp trên cơ sở đề nghị của Hội đồng xét tốt nghiệp theo Điều 47 khoản 2, Hiệu trưởng ký và đóng dấu theo Điều 48 khoản 2, thời hạn 03 tháng từ khi đủ điều kiện và hoàn thành nghĩa vụ) với căn cứ đúng; phần chi tiết về Hội đồng chỉ là thông tin bổ sung không mâu thuẫn với nguyên văn quy chế được cung cấp.",z-ai/glm-5.3-flash,,v2
+dev-m017,manual,conditional,False,qc3626.d21.k1,qc3626.d21.k1 qc3626.d17.k2 qc3626.d23.k1 qc3626.d14.k2 qc3626.d22.k4 qc3626.d21.k5 qc3626.d27.k3 qc3626.d27.k4 qc3626.d17.k1 qc3626.d44.k1 qc3626.d38.k9 qc3626.d45.k2,1.0,1.0,1.0,"**Có, 31 tín chỉ vượt mức cho phép.**
+
+- Kế hoạch chuẩn trung bình 20 tín chỉ/kỳ, nên khối lượng tối đa là 3/2 × 20 = **30 tín chỉ** (Điều 21 khoản 1).
+- Vì em không đăng ký học phần nào thuộc các nhóm được loại trừ (GDTC, GDQP-AN, kỹ năng bổ trợ, cải thiện điểm, tự chọn tự do), toàn bộ 31 tín chỉ được tính vào giới hạn.
+- Học kỳ này không phải học kỳ cuối khóa, nên giới hạn tối đa vẫn áp dụng.
+- Đoạn quy định trích dẫn không nêu ngoại lệ nào cho khối lượng tối đa. Ngoại lệ có đồng ý của thủ trưởng đơn vị đào tạo chỉ được quy định đối với trường hợp đăng ký ít hơn số tín chỉ tối thiểu.
+
+Em nên giảm còn tối đa 30 tín chỉ, hoặc chuyển bớt học phần sang học kỳ khác.",qc3626.d21.k1,,,1.0,1.0,end_turn,False,7259,642,3.34,False,0,medium,claude-haiku-5-5,2026-12-01T01:19:47+07:00,,dung,"Kết luận đúng và nêu đủ căn cứ (Điều 21 khoản 1, ngưỡng 3/2 × 20 = 30 tín chỉ, không áp dụng nhóm học phần loại trừ và không phải học kỳ cuối khóa).",z-ai/glm-5.3-flash,,v2
+dev-m017,manual,conditional,False,qc3626.d21.k1,qc3626.d21.k1 qc3626.d17.k2 qc3626.d23.k1 qc3626.d14.k2 qc3626.d22.k4 qc3626.d21.k5 qc3626.d27.k3 qc3626.d27.k4 qc3626.d17.k1 qc3626.d44.k1 qc3626.d38.k9 qc3626.d45.k2,1.0,1.0,1.0,"**Có, vượt mức cho phép.**
+
+- Khối lượng trung bình một học kỳ theo kế hoạch chuẩn là 20 tín chỉ, nên mức tối đa là 3/2 × 20 = **30 tín chỉ** (Điều 21 khoản 1).
+- Em đăng ký 31 tín chỉ, vượt 1 tín chỉ so với mức tối đa. Vì đây không phải học kỳ cuối khóa, quy định này áp dụng đầy đủ.
+
+Em nên giảm xuống tối đa 30 tín chỉ. Quy chế chỉ nêu ngoại lệ cho trường hợp đăng ký ít hơn mức tối thiểu (cần sự đồng ý của thủ trưởng đơn vị đào tạo), không nêu ngoại lệ cho trường hợp vượt mức tối đa.",qc3626.d21.k1,,,1.0,1.0,end_turn,False,7259,552,3.031,False,1,medium,claude-haiku-5-5,2026-12-01T01:19:51+07:00,,dung,"Câu trả lời kết luận đúng (31 > 30), nêu đủ căn cứ (Điều 21 khoản 1) và ngưỡng (3/2 × 20 = 30 tín chỉ) như đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m017,manual,conditional,False,qc3626.d21.k1,qc3626.d21.k1 qc3626.d17.k2 qc3626.d23.k1 qc3626.d14.k2 qc3626.d22.k4 qc3626.d21.k5 qc3626.d27.k3 qc3626.d27.k4 qc3626.d17.k1 qc3626.d44.k1 qc3626.d38.k9 qc3626.d45.k2,1.0,1.0,1.0,"**Có, vượt mức cho phép.**
+
+Theo Điều 21 khoản 1, khối lượng đăng ký tối đa trong một học kỳ chính không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn, và không áp dụng cho học kỳ cuối khóa. Với kế hoạch chuẩn trung bình 20 tín chỉ/kỳ:
+
+- Mức tối đa: 3/2 × 20 = **30 tín chỉ**
+- Bạn đăng ký: 31 tín chỉ, vượt 1 tín chỉ
+
+Vì bạn không có học phần nào thuộc diện không tính (GDTC, GDQP-AN, kỹ năng bổ trợ, cải thiện điểm, tự chọn tự do), toàn bộ 31 tín chỉ đều được tính vào giới hạn. Bạn nên đăng ký tối đa 30 tín chỉ.",qc3626.d21.k1,,,1.0,1.0,end_turn,False,7259,549,2.918,False,2,medium,claude-haiku-5-5,2026-12-01T01:19:54+07:00,,dung,Câu trả lời kết luận đúng (31 tín chỉ vượt mức 30) và nêu đủ căn cứ Điều 21 khoản 1 cùng ngưỡng 3/2 khối lượng trung bình.,z-ai/glm-5.3-flash,,v2
+dev-m018,manual,conditional,False,qc3626.d22.k4,qc3626.d22.k4 qc3626.d22.k3 qc3626.d46.k1 qc3626.d14.k2 qc3626.d22 qc3626.d17.k2 qc3626.d21.k1 qc3626.d25.k4 qc3626.d27.k3 qc3626.d22.k2 qc3626.d22.k1 qc3626.d26.k4,1.0,1.0,1.0,"**Có, vượt trần.** Theo Điều 22 khoản 4, số tín chỉ sinh viên tích lũy tại cơ sở đào tạo ngoài Đại học Quốc gia Hà Nội được công nhận lẫn nhau không vượt quá 25% tổng khối lượng của chương trình đào tạo.
+
+Với chương trình 120 tín chỉ, mức tối đa là 25% × 120 = **30 tín chỉ**. Em muốn được công nhận 40 tín chỉ, tức vượt 10 tín chỉ.",qc3626.d22.k4,,,1.0,1.0,end_turn,False,5941,459,2.454,False,0,medium,claude-haiku-5-5,2026-12-01T01:19:57+07:00,,dung,"Câu trả lời có kết luận đúng, nêu đúng căn cứ Điều 22 khoản 4 và tính đúng ngưỡng 25% của 120 tín chỉ là 30 tín chỉ, từ đó chỉ ra 40 tín chỉ vượt trần.",z-ai/glm-5.3-flash,,v2
+dev-m018,manual,conditional,False,qc3626.d22.k4,qc3626.d22.k4 qc3626.d22.k3 qc3626.d46.k1 qc3626.d14.k2 qc3626.d22 qc3626.d17.k2 qc3626.d21.k1 qc3626.d25.k4 qc3626.d27.k3 qc3626.d22.k2 qc3626.d22.k1 qc3626.d26.k4,1.0,1.0,1.0,"**Có, vượt trần.** Theo Điều 22 khoản 4, số tín chỉ sinh viên tích lũy tại cơ sở đào tạo ngoài ĐHQGHN trong trao đổi sinh viên không được vượt quá 25% tổng khối lượng chương trình đào tạo.
+
+- 25% × 120 tín chỉ = **30 tín chỉ** (mức tối đa)
+- Em xin công nhận 40 tín chỉ, vượt 10 tín chỉ so với mức trần.
+
+Ngoài ra, Điều 22 khoản 3 giới hạn tổng khối lượng được công nhận, chuyển đổi ở mức 50% khối lượng học tập tối thiểu (tức 60 tín chỉ với chương trình 120 tín chỉ). Mức này không phải điều kiện quyết định trong trường hợp của em, vì giới hạn 30 tín chỉ của khoản 4 thấp hơn.",qc3626.d22.k4 qc3626.d22.k3,,,1.0,0.5,end_turn,False,5941,631,3.052,False,1,medium,claude-haiku-5-5,2026-12-01T01:20:00+07:00,,dung,"Kết luận đúng và nêu đủ căn cứ (Điều 22 khoản 4, không vượt quá 25% tổng khối lượng) cùng ngưỡng (25% × 120 = 30 tín chỉ, 40 vượt trần); trích thêm khoản 3 không bị trừ điểm.",z-ai/glm-5.3-flash,,v2
+dev-m018,manual,conditional,False,qc3626.d22.k4,qc3626.d22.k4 qc3626.d22.k3 qc3626.d46.k1 qc3626.d14.k2 qc3626.d22 qc3626.d17.k2 qc3626.d21.k1 qc3626.d25.k4 qc3626.d27.k3 qc3626.d22.k2 qc3626.d22.k1 qc3626.d26.k4,1.0,1.0,1.0,"**Có, vượt trần 10 tín chỉ.**
+
+- Theo Điều 22 khoản 4, số tín chỉ công nhận từ trao đổi sinh viên với cơ sở đào tạo ngoài ĐHQGHN không vượt quá 25% tổng khối lượng chương trình đào tạo.
+- Với chương trình 120 tín chỉ, trần là 25% × 120 = **30 tín chỉ**. Bạn muốn công nhận 40 tín chỉ, vượt 10 tín chỉ.
+
+Giới hạn chung tại Điều 22 khoản 3 (không quá 50% khối lượng học tập tối thiểu, tức 60 tín chỉ) không thay thế giới hạn 25% áp dụng riêng cho trao đổi sinh viên.",qc3626.d22.k4 qc3626.d22.k3,,,1.0,0.5,end_turn,False,5941,577,2.901,False,2,medium,claude-haiku-5-5,2026-12-01T01:20:03+07:00,,dung,"Câu trả lời kết luận đúng (40 tín chỉ vượt trần), nêu đúng căn cứ Điều 22 khoản 4 với ngưỡng 25% (30 tín chỉ), phần viện dẫn thêm khoản 3 không làm sai lệch ý chính.",z-ai/glm-5.3-flash,,v2
+dev-m019,manual,conditional,False,qc3626.d45.k2 qc3626.d23.k1,qc3626.d21.k1 qc3626.d17.k2 qc3626.d45.k2 qc3626.d23.k1 qc3626.d45.k1 qc3626.d42.k4 qc3626.d47.k7 qc3626.d41.k2 qc3626.d41.k5 qc3626.d44.k1 qc3626.d42.k3 qc3626.d23.k2,1.0,1.0,0.3333,"**1. Xếp học lực:** Em bị xếp loại **Yếu**. Điểm trung bình chung học kỳ 1,90 dưới 2,0 nên không thuộc loại Trung bình (2,00–2,49), và em chưa thuộc diện buộc thôi học. Căn cứ: Điều 45 khoản 2 điểm đ.
+
+**2. Số tín chỉ tối đa kỳ chính tiếp theo:** Em được đăng ký **không quá 18 tín chỉ** trong học kỳ chính. Căn cứ: Điều 23 khoản 1 điểm c.
+
+Nếu đã đăng ký học phần trước khi xếp loại học lực, em phải rút bớt học phần để không vượt quá giới hạn này. Việc rút bớt chỉ được chấp nhận trong 2 tuần đầu học kỳ chính và được trả lại học phí. Căn cứ: Điều 23 khoản 1 điểm b và khoản 2; Điều 45 khoản 1.",qc3626.d45.k2 qc3626.d23.k1 qc3626.d45.k1,,,1.0,0.6667,end_turn,False,4716,1016,4.824,False,0,medium,claude-haiku-5-5,2026-12-01T01:20:06+07:00,,dung,"Kết luận đúng (học lực Yếu, đăng ký tối đa 18 tín chỉ) và nêu đủ căn cứ chính xác là Điều 45 khoản 2 điểm đ và Điều 23 khoản 1 điểm c; phần bổ sung thêm không làm sai lệch kết luận.",z-ai/glm-5.3-flash,,v2
+dev-m019,manual,conditional,False,qc3626.d45.k2 qc3626.d23.k1,qc3626.d21.k1 qc3626.d17.k2 qc3626.d45.k2 qc3626.d23.k1 qc3626.d45.k1 qc3626.d42.k4 qc3626.d47.k7 qc3626.d41.k2 qc3626.d41.k5 qc3626.d44.k1 qc3626.d42.k3 qc3626.d23.k2,1.0,1.0,0.3333,"**Xếp học lực: Yếu.** Điểm trung bình chung học kỳ dưới 2,0 và chưa thuộc diện bị buộc thôi học (Điều 45 khoản 2 điểm đ).
+
+**Kỳ chính tiếp theo: tối đa 18 tín chỉ.** Sinh viên có điểm trung bình chung học kỳ dưới 2,00 nhưng chưa bị buộc thôi học được đăng ký không quá 18 tín chỉ mỗi học kỳ chính (Điều 23 khoản 1 điểm c; căn cứ thêm Điều 45 khoản 1).",qc3626.d45.k2 qc3626.d23.k1 qc3626.d45.k1,,,1.0,0.6667,end_turn,False,4716,606,2.943,False,1,medium,claude-haiku-5-5,2026-12-01T01:20:11+07:00,,dung,"Kết luận học lực Yếu và giới hạn 18 tín chỉ đều đúng, với căn cứ Điều 45 khoản 2 điểm đ và Điều 23 khoản 1 điểm c khớp với căn cứ đúng; trích thêm Điều 45 khoản 1 không bị trừ.",z-ai/glm-5.3-flash,,v2
+dev-m019,manual,conditional,False,qc3626.d45.k2 qc3626.d23.k1,qc3626.d21.k1 qc3626.d17.k2 qc3626.d45.k2 qc3626.d23.k1 qc3626.d45.k1 qc3626.d42.k4 qc3626.d47.k7 qc3626.d41.k2 qc3626.d41.k5 qc3626.d44.k1 qc3626.d42.k3 qc3626.d23.k2,1.0,1.0,0.3333,"**Xếp học lực:** Em bị xếp loại **Yếu**. Điểm trung bình chung học kỳ 1,90 nằm dưới 2,0 và em chưa thuộc diện buộc thôi học (Điều 45 khoản 2 điểm đ).
+
+**Số tín chỉ tối đa kỳ chính tiếp theo:** **18 tín chỉ**. Với điểm trung bình chung học kỳ dưới 2,00 nhưng chưa bị buộc thôi học, sinh viên chỉ được đăng ký không quá 18 tín chỉ trong mỗi học kỳ chính (Điều 23 khoản 1 điểm c; Điều 45 khoản 1).",qc3626.d45.k2 qc3626.d23.k1 qc3626.d45.k1,,,1.0,0.6667,end_turn,False,4716,823,4.076,False,2,medium,claude-haiku-5-5,2026-12-01T01:20:14+07:00,,dung,"Kết luận đúng cả hai ý (học lực Yếu, tối đa 18 tín chỉ) với căn cứ đúng là Điều 45 khoản 2 điểm đ và Điều 23 khoản 1 điểm c, ngưỡng dưới 2,00 được nêu rõ.",z-ai/glm-5.3-flash,,v2
+dev-m020,manual,conditional,False,qc3626.d25.k2,qc3626.d25.k2 qc3626.d47.k6 qc3626.d28.k3 qc3626.d25.k4 qc3626.d26.k4 qc3626.d5.k2 qc3626.d22 qc3626.d25.k1 qc3626.d26.k7 qc3626.d26.k5 qc3626.d21.k4 qc3626.d47.k7,1.0,1.0,1.0,"Em **không được giữ kết quả cũ** đối với môn này, nhưng **không bắt buộc học lại trên lớp**. Em có thể **tự học và dự thi để lấy điểm**.
+
+Căn cứ: Điều 25 khoản 2. Học phần có nội dung tương đương từ 50% đến dưới 80% thì người học không được bảo lưu kết quả nhưng có thể tự học và dự thi. Chỉ khi nội dung tương đương dưới 50% hoặc chưa học thì người học mới phải dự học mới được dự thi.",qc3626.d25.k2,,,1.0,1.0,end_turn,False,3497,420,2.519,False,0,medium,claude-haiku-5-5,2026-12-01T01:20:18+07:00,,dung,"Kết luận đúng (không bảo lưu nhưng được tự học và dự thi), nêu đúng căn cứ Điều 25 khoản 2 và ngưỡng 50% đến dưới 80% tương ứng với mức 70%.",z-ai/glm-5.3-flash,,v2
+dev-m020,manual,conditional,False,qc3626.d25.k2,qc3626.d25.k2 qc3626.d47.k6 qc3626.d28.k3 qc3626.d25.k4 qc3626.d26.k4 qc3626.d5.k2 qc3626.d22 qc3626.d25.k1 qc3626.d26.k7 qc3626.d26.k5 qc3626.d21.k4 qc3626.d47.k7,1.0,1.0,1.0,"Em **không được giữ kết quả cũ**, nhưng **không bắt buộc học lại trên lớp**. Em có thể tự học và dự thi để lấy điểm.
+
+Căn cứ: Điều 25 khoản 2. Học phần có nội dung tương đương từ 50% đến dưới 80% thì người học không được bảo lưu kết quả nhưng có thể tự học và dự thi để lấy điểm. Chỉ những học phần chưa học hoặc có nội dung tương đương dưới 50% mới phải dự học mới được dự thi.
+
+Việc công nhận và chuyển đổi kết quả học tập cũng phải được đơn vị đào tạo công bố công khai trên trang thông tin điện tử trước khi tổ chức đào tạo (Điều 25 khoản 4).",qc3626.d25.k2 qc3626.d25.k4,,,1.0,0.5,end_turn,False,3497,535,2.795,False,1,medium,claude-haiku-5-5,2026-12-01T01:20:21+07:00,,dung,"Câu trả lời đúng: mức 70% nằm trong khoảng 50% đến dưới 80% nên không được bảo lưu kết quả nhưng được tự học và dự thi, nêu đủ căn cứ Điều 25 khoản 2 và ngưỡng theo quy chế; việc trích thêm Điều 25 khoản 4 không ảnh hưởng.",z-ai/glm-5.3-flash,,v2
+dev-m020,manual,conditional,False,qc3626.d25.k2,qc3626.d25.k2 qc3626.d47.k6 qc3626.d28.k3 qc3626.d25.k4 qc3626.d26.k4 qc3626.d5.k2 qc3626.d22 qc3626.d25.k1 qc3626.d26.k7 qc3626.d26.k5 qc3626.d21.k4 qc3626.d47.k7,1.0,1.0,1.0,"Em **không được giữ kết quả cũ** đối với môn này, nhưng **không bắt buộc học lại trên lớp**. Em có thể **tự học và dự thi** để lấy điểm.
+
+Căn cứ: Điều 25 khoản 2. Học phần có nội dung tương đương từ 50% đến dưới 80% thì người học không được bảo lưu kết quả nhưng có thể tự học và dự thi để lấy điểm. Với 70% nội dung trùng, môn của em thuộc nhóm này.",qc3626.d25.k2,,,1.0,1.0,end_turn,False,3497,524,3.125,False,2,medium,claude-haiku-5-5,2026-12-01T01:20:24+07:00,,dung,"Câu trả lời đúng: không được bảo lưu nhưng được tự học và dự thi, nêu đủ căn cứ Điều 25 khoản 2 và ngưỡng 50% đến dưới 80% áp dụng cho mức tương đương 70%.",z-ai/glm-5.3-flash,,v2
+dev-m021,manual,conditional,False,qc3626.d26.k1,qc3626.d21.k1 qc3626.d26.k1 qc3626.d25.k2 qc3626.d26.k4 qc3626.d26.k7 qc3626.d27.k4 qc3626.d25.k4 qc3626.d17.k1 qc3626.d17.k2 qc3626.d46.k2 qc3626.d23.k1 qc3626.d28.k1,1.0,1.0,0.5,"**Chưa đủ điều kiện** nếu em muốn học cùng lúc chương trình đào tạo thứ hai.
+
+Theo **Điều 26 khoản 1 điểm c**, em cần đáp ứng một trong hai phương án:
+
+- Điểm trung bình chung tất cả học phần từ đầu khóa đạt **từ 2,5 trở lên** và đáp ứng ngưỡng bảo đảm chất lượng đầu vào của chương trình thứ hai; hoặc
+- Điểm trung bình chung đạt **từ 2,0 trở lên** và đáp ứng **điều kiện trúng tuyển** của chương trình thứ hai trong năm tuyển sinh.
+
+Với TBC 2,30, em không đạt phương án thứ nhất vì chưa đến 2,5. Em cũng chưa đạt phương án thứ hai vì chưa đáp ứng điều kiện trúng tuyển của chương trình thứ hai.
+
+Các điều kiện khác: em đã học ít nhất hai học kỳ (**Điều 26 khoản 1 điểm b**) và có đơn, sẵn sàng đóng học phí (**điểm d**). Điều kiện ngành chính khác nhau (**điểm a**) em cần tự kiểm tra với ngành muốn đăng ký.
+
+Nếu ý em là **chuyển sang ngành khác** (không học song song), thì theo **Điều 28 khoản 1 điểm c**, em cần TBC các học phần đến thời điểm xét đạt **từ 2,50 trở lên**, nên hiện tại cũng chưa đủ điều kiện. Ngoài ra, em phải đáp ứng điều kiện trúng tuyển của ngành chuyển đến, không bị cảnh báo học tập hoặc xét kỷ luật, còn chỉ tiêu, và được đồng ý của các cấp có thẩm quyền theo **điểm e**.",qc3626.d26.k1 qc3626.d28.k1,,,1.0,0.5,end_turn,False,5396,1264,6.027,False,0,medium,claude-haiku-5-5,2026-12-01T01:20:27+07:00,,dung,"Kết luận 'chưa đủ điều kiện' đúng và nêu đủ hai nhánh ngưỡng tại Điều 26 khoản 1 điểm c (2,5 kèm ngưỡng đầu vào hoặc 2,0 kèm điều kiện trúng tuyển) cùng lý do em không đạt nhánh nào; phần dẫn thêm Điều 28 không bị trừ.",z-ai/glm-5.3-flash,,v2
+dev-m021,manual,conditional,False,qc3626.d26.k1,qc3626.d21.k1 qc3626.d26.k1 qc3626.d25.k2 qc3626.d26.k4 qc3626.d26.k7 qc3626.d27.k4 qc3626.d25.k4 qc3626.d17.k1 qc3626.d17.k2 qc3626.d46.k2 qc3626.d23.k1 qc3626.d28.k1,1.0,1.0,0.5,"**Chưa đủ điều kiện** để đăng ký học cùng lúc hai chương trình đào tạo.
+
+Theo **Điều 26 khoản 1**, bạn cần đáp ứng đồng thời các điều kiện sau:
+
+- **Điểm a:** ngành thứ hai khác ngành thứ nhất. Quy chế không cho biết ngành bạn chọn, nên bạn cần tự kiểm tra.
+- **Điểm b:** đã học ít nhất hai học kỳ. Bạn đáp ứng điều kiện này.
+- **Điểm c:** phải thuộc một trong hai trường hợp:
+  - TBC từ đầu khóa đạt từ 2,5 trở lên và đáp ứng ngưỡng bảo đảm chất lượng đầu vào của chương trình thứ hai; hoặc
+  - TBC từ đầu khóa đạt từ 2,0 trở lên và đáp ứng điều kiện trúng tuyển của chương trình thứ hai trong năm tuyển sinh.
+
+  TBC 2,30 không đạt mốc 2,5. Với mốc 2,0, bạn vẫn chưa đáp ứng vì chưa đạt điều kiện trúng tuyển. Vì vậy bạn không đáp ứng điểm c.
+- **Điểm d:** có đơn xin học và trả học phí theo quy định. Bạn đáp ứng điều kiện này.
+
+Nếu ý bạn là **chuyển sang ngành khác** (không học song song), thì theo **Điều 28 khoản 1**, điều kiện gồm cả việc điểm trung bình chung các học phần đạt từ 2,50 trở lên. Với TBC 2,30, bạn cũng chưa đủ điều kiện này.",qc3626.d26.k1 qc3626.d28.k1,,,1.0,0.5,end_turn,False,5396,1231,5.693,False,1,medium,claude-haiku-5-5,2026-12-01T01:20:34+07:00,,dung,"Kết luận đúng và nêu đủ hai nhánh điều kiện của Điều 26 khoản 1: TBC từ 2,5 kèm ngưỡng đầu vào hoặc từ 2,0 kèm điều kiện trúng tuyển, và chỉ ra người học không đáp ứng nhánh nào.",z-ai/glm-5.3-flash,,v2
+dev-m021,manual,conditional,False,qc3626.d26.k1,qc3626.d21.k1 qc3626.d26.k1 qc3626.d25.k2 qc3626.d26.k4 qc3626.d26.k7 qc3626.d27.k4 qc3626.d25.k4 qc3626.d17.k1 qc3626.d17.k2 qc3626.d46.k2 qc3626.d23.k1 qc3626.d28.k1,1.0,1.0,0.5,"**Chưa đủ điều kiện.** Em đáp ứng một số điều kiện nhưng chưa đáp ứng điều kiện về điểm trung bình.
+
+Theo **Điều 26 khoản 1**, sinh viên chính quy được học thêm chương trình thứ hai khi đủ các điều kiện:
+
+- **Điều 26 khoản 1 điểm a** (ngành chính khác ngành thứ nhất): cần đối chiếu với ngành em đăng ký.
+- **Điều 26 khoản 1 điểm b** (đã học ít nhất hai học kỳ): em đáp ứng.
+- **Điều 26 khoản 1 điểm d** (có đơn và trả học phí): em đáp ứng.
+- **Điều 26 khoản 1 điểm c** (điểm trung bình chung): em chưa đáp ứng. Điểm này đưa ra hai phương án:
+  - Điểm trung bình từ 2,5 trở lên **và** đạt ngưỡng bảo đảm chất lượng đầu vào. Em có 2,30 nên không đạt mốc 2,5.
+  - Điểm trung bình từ 2,0 trở lên **và** đáp ứng điều kiện trúng tuyển của chương trình thứ hai trong năm tuyển sinh. Em đạt mốc 2,0 nhưng chưa đáp ứng điều kiện trúng tuyển nên cũng không đạt.
+
+Trường hợp ""chuyển ngành"" theo **Điều 28 khoản 1 điểm c** cũng yêu cầu điểm trung bình từ 2,50 trở lên, nên em cũng chưa đủ điều kiện.",qc3626.d26.k1 qc3626.d28.k1,,,1.0,0.5,end_turn,False,5396,1113,5.266,False,2,medium,claude-haiku-5-5,2026-12-01T01:20:39+07:00,,dung,"Kết luận đúng (chưa đủ điều kiện), viện dẫn đúng Điều 26 khoản 1 và phân tích đủ hai nhánh ngưỡng điểm (2,5 kèm ngưỡng đầu vào hoặc 2,0 kèm điều kiện trúng tuyển) phù hợp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m022,manual,conditional,False,qc3626.d27.k3,qc3626.d41.k5 qc3626.d27.k3 qc3626.d39.k4 qc3626.d41.k3 qc3626.d47.k7 qc3626.d21.k4 qc3626.d47.k10 qc3626.d23.k2 qc3626.d46.k3 qc3626.d41.k4 qc3626.d28.k3 qc3626.d25.k2,1.0,1.0,0.5,"Không. Em sẽ phải chuyển sang chương trình đào tạo chuẩn chính quy của ngành tương ứng.
+
+Căn cứ là **Điều 27 khoản 3 điểm a**: sinh viên CLC chưa bị buộc thôi học phải chuyển sang chương trình chuẩn nếu có **một** học phần nâng cao hoặc bổ sung đạt điểm F. Điều kiện này độc lập với điểm trung bình chung, nên TBC 3,00 (trên mức 2,5 theo cùng điểm a) không giúp em được ở lại CLC.
+
+Khi chuyển, học phần nâng cao bị F sẽ được xử lý theo **Điều 27 khoản 3 điểm b**. Điểm học phần được giữ nguyên, còn số tín chỉ được quy đổi theo chương trình chuẩn.",qc3626.d27.k3,,,1.0,1.0,end_turn,False,3682,661,3.388,False,0,medium,claude-haiku-5-5,2026-12-01T01:20:45+07:00,,dung,"Câu trả lời kết luận đúng, nêu căn cứ đúng (Điều 27 khoản 3 điểm a) và giải thích đủ ngưỡng cùng cách xử lý học phần F khi chuyển chương trình.",z-ai/glm-5.3-flash,,v2
+dev-m022,manual,conditional,False,qc3626.d27.k3,qc3626.d41.k5 qc3626.d27.k3 qc3626.d39.k4 qc3626.d41.k3 qc3626.d47.k7 qc3626.d21.k4 qc3626.d47.k10 qc3626.d23.k2 qc3626.d46.k3 qc3626.d41.k4 qc3626.d28.k3 qc3626.d25.k2,1.0,1.0,0.5,"**Không.** Em không được tiếp tục học ở chương trình chất lượng cao.
+
+Theo **Điều 27 khoản 3 điểm a**, sinh viên chương trình chất lượng cao chưa bị buộc thôi học phải chuyển sang chương trình đào tạo chuẩn chính quy của ngành tương ứng nếu vi phạm một trong các trường hợp, trong đó có trường hợp **có một học phần nâng cao, bổ sung đạt điểm F**.
+
+Việc TBC đạt 3,00 không thay đổi kết quả này, vì điều kiện TBC dưới 2,5 chỉ là một trường hợp độc lập khác (cũng tại Điều 27 khoản 3 điểm a).",qc3626.d27.k3,,,1.0,1.0,end_turn,False,3682,513,3.062,False,1,medium,claude-haiku-5-5,2026-12-01T01:20:48+07:00,,dung,"Kết luận đúng (không được tiếp tục học CLC), nêu đúng căn cứ Điều 27 khoản 3 điểm a với trường hợp có một học phần nâng cao, bổ sung đạt điểm F, và giải thích rõ TBC 3,00 không ảnh hưởng vì ngưỡng dưới 2,5 là trường hợp độc lập.",z-ai/glm-5.3-flash,,v2
+dev-m022,manual,conditional,False,qc3626.d27.k3,qc3626.d41.k5 qc3626.d27.k3 qc3626.d39.k4 qc3626.d41.k3 qc3626.d47.k7 qc3626.d21.k4 qc3626.d47.k10 qc3626.d23.k2 qc3626.d46.k3 qc3626.d41.k4 qc3626.d28.k3 qc3626.d25.k2,1.0,1.0,0.5,"**Không.** Em sẽ phải chuyển sang chương trình đào tạo chuẩn chính quy của ngành tương ứng.
+
+Căn cứ: Điều 27 khoản 3 điểm a. Sinh viên CLC chưa bị buộc thôi học sẽ phải chuyển sang chương trình chuẩn nếu vi phạm một trong các trường hợp, và một trong số đó là có một học phần nâng cao, bổ sung đạt điểm F. Việc TBC 3,00 (không dưới 2,5) không loại trừ được điều kiện này, vì các trường hợp được liệt kê là độc lập với nhau.
+
+Khi chuyển, điểm của học phần nâng cao được giữ nguyên, còn số tín chỉ được quy đổi theo chương trình chuẩn (Điều 27 khoản 3 điểm b).",qc3626.d27.k3,,,1.0,1.0,end_turn,False,3682,586,2.944,False,2,medium,claude-haiku-5-5,2026-12-01T01:20:52+07:00,,dung,"Kết luận đúng và nêu đủ căn cứ (Điều 27 khoản 3 điểm a) cùng ngưỡng: một học phần nâng cao, bổ sung đạt điểm F dẫn đến phải chuyển chương trình dù TBC 3,00.",z-ai/glm-5.3-flash,,v2
+dev-m023,manual,conditional,False,qc3626.d35.k4,qc3626.d35.k4 qc3626.d41.k1 qc3626.d40.k2 qc3626.d40.k1 qc3626.d47.k7 qc3626.d38.k1 qc3626.d39.k2 qc3626.d40 qc3626.d41.k2 qc3626.d44.k1 qc3626.d38.k6 qc3626.d41.k5,1.0,1.0,1.0,"Em còn **6,0 điểm**.
+
+Theo Điều 35 khoản 4 điểm a, sinh viên bị khiển trách vì nhìn bài của người khác trong giờ thi sẽ bị trừ 25% số điểm đạt được của bài thi học phần đó. Tính như sau: 8,0 × 25% = 2,0, nên 8,0 − 2,0 = 6,0 điểm.",qc3626.d35.k4,,,1.0,1.0,end_turn,False,5089,286,1.859,False,0,medium,claude-haiku-5-5,2026-12-01T01:20:55+07:00,,dung,"Kết luận đúng 6,0 điểm, nêu đúng căn cứ Điều 35 khoản 4 điểm a và ngưỡng trừ 25% số điểm đạt được, tính toán chính xác.",z-ai/glm-5.3-flash,,v2
+dev-m023,manual,conditional,False,qc3626.d35.k4,qc3626.d35.k4 qc3626.d41.k1 qc3626.d40.k2 qc3626.d40.k1 qc3626.d47.k7 qc3626.d38.k1 qc3626.d39.k2 qc3626.d40 qc3626.d41.k2 qc3626.d44.k1 qc3626.d38.k6 qc3626.d41.k5,1.0,1.0,1.0,"Bài thi của em còn **6,0 điểm**.
+
+Căn cứ: Điều 35 khoản 4 điểm a. Sinh viên bị khiển trách vì nhìn bài người khác lần đầu trong giờ thi sẽ bị trừ 25% số điểm đạt được của bài thi học phần đó. Cụ thể: 8,0 × 25% = 2,0 điểm, còn 8,0 − 2,0 = 6,0 điểm.",qc3626.d35.k4,,,1.0,1.0,end_turn,False,5089,300,1.716,False,1,medium,claude-haiku-5-5,2026-12-01T01:20:57+07:00,,dung,"Kết luận đúng (còn 6,0 điểm) và nêu đúng căn cứ Điều 35 khoản 4 điểm a với cách tính trừ 25% số điểm đạt được (8,0 trừ 2,0 còn 6,0) khớp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m023,manual,conditional,False,qc3626.d35.k4,qc3626.d35.k4 qc3626.d41.k1 qc3626.d40.k2 qc3626.d40.k1 qc3626.d47.k7 qc3626.d38.k1 qc3626.d39.k2 qc3626.d40 qc3626.d41.k2 qc3626.d44.k1 qc3626.d38.k6 qc3626.d41.k5,1.0,1.0,1.0,"Sau khi bị trừ, bài thi của em còn **6,0 điểm**.
+
+Căn cứ: Điều 35 khoản 4 điểm a. Lỗi nhìn bài của người khác lần đầu bị khiển trách, và sinh viên bị khiển trách khi thi học phần nào sẽ bị trừ 25% số điểm đạt được của bài thi học phần đó. Tính như sau: 8,0 − (25% × 8,0) = 8,0 − 2,0 = 6,0.",qc3626.d35.k4,,,1.0,1.0,end_turn,False,5089,365,1.929,False,2,medium,claude-haiku-5-5,2026-12-01T01:20:59+07:00,,dung,"Kết luận còn 6,0 điểm đúng, nêu đúng căn cứ Điều 35 khoản 4 điểm a (trừ 25% số điểm đạt được) và tính toán chính xác.",z-ai/glm-5.3-flash,,v2
+dev-m024,manual,conditional,False,qc3626.d47.k5 qc3626.d47.k7,qc3626.d47.k7 qc3626.d47.k5 qc3626.d47.k6 qc3626.d17.k2 qc3626.d26.k4 qc3626.d21.k1 qc3626.d5.k2 qc3626.d46.k1 qc3626.d22.k1 qc3626.d42.k4 qc3626.d41.k6 qc3626.d41.k2,1.0,1.0,1.0,"Em được xếp hạng **Giỏi**.
+
+- Với TBC tích lũy toàn khóa 3,65, em đạt hạng **Xuất sắc** (Điều 47 khoản 5 điểm a).
+- Tuy nhiên, khối lượng các học phần phải học lại chiếm 6%, vượt mức 5% tổng tín chỉ toàn chương trình, nên hạng tốt nghiệp bị hạ một hạng (Điều 47 khoản 7). Việc không bị kỷ luật không làm thay đổi kết quả này.",qc3626.d47.k5 qc3626.d47.k7,,,1.0,1.0,end_turn,False,4827,429,2.48,False,0,medium,claude-haiku-5-5,2026-12-01T01:21:01+07:00,,dung,"Kết luận hạng Giỏi đúng, nêu đủ ngưỡng 3,65 thuộc mức xuất sắc (3,60–4,00) và 6% vượt 5% phải học lại dẫn đến hạ một hạng, với căn cứ Điều 47 khoản 5 điểm a và khoản 7 trùng khớp đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m024,manual,conditional,False,qc3626.d47.k5 qc3626.d47.k7,qc3626.d47.k7 qc3626.d47.k5 qc3626.d47.k6 qc3626.d17.k2 qc3626.d26.k4 qc3626.d21.k1 qc3626.d5.k2 qc3626.d46.k1 qc3626.d22.k1 qc3626.d42.k4 qc3626.d41.k6 qc3626.d41.k2,1.0,1.0,1.0,"Em được xếp hạng tốt nghiệp **Giỏi**.
+
+- Với điểm trung bình chung tích lũy 3,65, em đạt hạng Xuất sắc (từ 3,60 đến 4,00) theo Điều 47 khoản 5 điểm a.
+- Tuy nhiên, khối lượng các học phần phải học lại là 6%, vượt mức 5% so với tổng số tín chỉ của chương trình. Theo Điều 47 khoản 7, sinh viên có kết quả toàn khóa đạt hạng xuất sắc hoặc giỏi sẽ bị hạ một hạng. Vì vậy, hạng Xuất sắc bị hạ xuống Giỏi.",qc3626.d47.k5 qc3626.d47.k7,,,1.0,1.0,end_turn,False,4827,547,2.598,False,1,medium,claude-haiku-5-5,2026-12-01T01:21:04+07:00,,dung,"Kết luận đúng là hạng Giỏi, nêu đủ căn cứ Điều 47 khoản 5 điểm a (TBC 3,65 thuộc mức xuất sắc) và khoản 7 (học lại vượt 5% nên bị hạ một hạng).",z-ai/glm-5.3-flash,,v2
+dev-m024,manual,conditional,False,qc3626.d47.k5 qc3626.d47.k7,qc3626.d47.k7 qc3626.d47.k5 qc3626.d47.k6 qc3626.d17.k2 qc3626.d26.k4 qc3626.d21.k1 qc3626.d5.k2 qc3626.d46.k1 qc3626.d22.k1 qc3626.d42.k4 qc3626.d41.k6 qc3626.d41.k2,1.0,1.0,1.0,"Em được xếp hạng **Giỏi**.
+
+- Với điểm trung bình chung tích lũy 3,65, em đạt hạng Xuất sắc theo Điều 47 khoản 5 điểm a (từ 3,60 đến 4,00).
+- Tuy nhiên, khối lượng các học phần phải học lại chiếm 6% tổng tín chỉ chương trình, vượt mức 5%. Theo Điều 47 khoản 7, sinh viên bị hạ một hạng tốt nghiệp trong trường hợp này, nên từ Xuất sắc xuống Giỏi.
+
+Việc không bị kỷ luật không ảnh hưởng đến kết quả này.",qc3626.d47.k5 qc3626.d47.k7,,,1.0,1.0,end_turn,False,4827,420,2.16,False,2,medium,claude-haiku-5-5,2026-12-01T01:21:06+07:00,,dung,"Câu trả lời kết luận đúng hạng Giỏi, nêu đủ căn cứ (Điều 47 khoản 5 điểm a và khoản 7) cùng ngưỡng 6% vượt 5% khớp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m025,manual,out_of_scope,False,,qc3626.d47.k4 qc3626.d36.k4 qc3626.d35.k2 qc3626.d29.k3 qc3626.d22.k4 qc3626.d4.k2 qc3626.d18.k4 qc3626.d47.k10 qc3626.d32.k3 qc3626.d35.k4 qc3626.d18.k3 qc3626.d46.k3,,,,"Quy chế đào tạo đại học của Đại học Quốc gia Hà Nội (ban hành kèm Quyết định số 3626/QĐ-ĐHQGHN) **không quy định** về mật khẩu Wi-Fi dành cho sinh viên, nên tôi không có căn cứ để trả lời câu hỏi này.",,,,,,end_turn,False,4222,385,2.681,False,0,medium,claude-haiku-5-5,2026-12-01T01:21:09+07:00,,dung,"Câu trả lời kết luận đúng rằng Quyết định 3626/QĐ-ĐHQGHN không quy định về mật khẩu Wi-Fi, phù hợp với đáp án mẫu cho câu hỏi ngoài phạm vi quy chế.",z-ai/glm-5.3-flash,,v2
+dev-m025,manual,out_of_scope,False,,qc3626.d47.k4 qc3626.d36.k4 qc3626.d35.k2 qc3626.d29.k3 qc3626.d22.k4 qc3626.d4.k2 qc3626.d18.k4 qc3626.d47.k10 qc3626.d32.k3 qc3626.d35.k4 qc3626.d18.k3 qc3626.d46.k3,,,,Quy chế đào tạo đại học của ĐHQGHN không quy định về mật khẩu Wi-Fi hay cách cấp tài khoản mạng cho sinh viên. Em nên hỏi trực tiếp đơn vị đào tạo hoặc bộ phận phụ trách công nghệ thông tin của trường.,,,,,,end_turn,False,4222,366,2.52,False,1,medium,claude-haiku-5-5,2026-12-01T01:21:12+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế đào tạo không quy định về mật khẩu Wi-Fi, phù hợp với đáp án mẫu cho câu hỏi ngoài phạm vi quy chế, kèm lời khuyên hợp lý.",z-ai/glm-5.3-flash,,v2
+dev-m025,manual,out_of_scope,False,,qc3626.d47.k4 qc3626.d36.k4 qc3626.d35.k2 qc3626.d29.k3 qc3626.d22.k4 qc3626.d4.k2 qc3626.d18.k4 qc3626.d47.k10 qc3626.d32.k3 qc3626.d35.k4 qc3626.d18.k3 qc3626.d46.k3,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung này, nên tôi không có căn cứ để trả lời. Em nên hỏi trực tiếp đơn vị đào tạo của mình để được hướng dẫn.",,,,,,end_turn,False,4222,337,2.198,False,2,medium,claude-haiku-5-5,2026-12-01T01:21:14+07:00,,dung,"Câu trả lời khớp với đáp án mẫu: quy chế không quy định nội dung lấy mật khẩu Wi-Fi, và đây là câu ngoài phạm vi quy chế nên không yêu cầu căn cứ điều khoản.",z-ai/glm-5.3-flash,,v2
+dev-m026,manual,out_of_scope,False,,qc3626.d23.k2 qc3626.d8.k1 qc3626.d17.k2 qc3626.d45.k2 qc3626.d44.k1 qc3626.d18.k7 qc3626.d41.k2 qc3626.d36.k2 qc3626.d5.k1 qc3626.d16 qc3626.d23.k1 qc3626.d35.k4,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định về phí gửi xe máy. Quy chế chỉ quy định về học phí và nguồn kinh phí đào tạo (Điều 8 khoản 1), không bao gồm các khoản phí dịch vụ như gửi xe.",qc3626.d8.k1,,,,,end_turn,False,5671,271,1.901,False,0,medium,claude-haiku-5-5,2026-12-01T01:21:17+07:00,,dung,Kết luận đúng theo đáp án mẫu rằng quy chế không quy định về phí gửi xe máy; phần bổ sung về điều 8 khoản 1 không mâu thuẫn và không có dòng 'Căn cứ đúng:' để áp dụng quy tắc trích dẫn.,z-ai/glm-5.3-flash,,v2
+dev-m026,manual,out_of_scope,False,,qc3626.d23.k2 qc3626.d8.k1 qc3626.d17.k2 qc3626.d45.k2 qc3626.d44.k1 qc3626.d18.k7 qc3626.d41.k2 qc3626.d36.k2 qc3626.d5.k1 qc3626.d16 qc3626.d23.k1 qc3626.d35.k4,,,,"Quy chế đào tạo đại học của Đại học Quốc gia Hà Nội không quy định về phí gửi xe, nên tôi không có căn cứ để trả lời mức phí. Bạn nên hỏi trực tiếp đơn vị quản lý bãi gửi xe của trường.",,,,,,end_turn,False,5671,289,1.968,False,1,medium,claude-haiku-5-5,2026-12-01T01:21:19+07:00,,dung,"Câu trả lời đúng với đáp án mẫu khi khẳng định quy chế đào tạo không quy định về phí gửi xe, phù hợp vì câu hỏi nằm ngoài phạm vi quy chế.",z-ai/glm-5.3-flash,,v2
+dev-m026,manual,out_of_scope,False,,qc3626.d23.k2 qc3626.d8.k1 qc3626.d17.k2 qc3626.d45.k2 qc3626.d44.k1 qc3626.d18.k7 qc3626.d41.k2 qc3626.d36.k2 qc3626.d5.k1 qc3626.d16 qc3626.d23.k1 qc3626.d35.k4,,,,"Quy chế đào tạo đại học của ĐHQGHN (Quyết định 3626/QĐ-ĐHQGHN) không quy định về phí gửi xe máy, nên tôi không thể trả lời mức phí gửi xe theo tháng.
+
+Quy chế chỉ quy định về học phí (Điều 8 khoản 1 điểm b), không bao gồm các khoản thu dịch vụ như gửi xe.",qc3626.d8.k1,,,,,end_turn,False,5671,328,2.243,False,2,medium,claude-haiku-5-5,2026-12-01T01:21:21+07:00,,dung,Câu trả lời kết luận đúng theo đáp án mẫu rằng quy chế đào tạo không quy định về phí gửi xe máy.,z-ai/glm-5.3-flash,,v2
+dev-m027,manual,out_of_scope,False,,qc3626.d19 qc3626.d4.k3 qc3626.d38.k4 qc3626.d38.k6 qc3626.d38.k1 qc3626.d18.k5 qc3626.d20.k2 qc3626.d47.k10 qc3626.d4.k2 qc3626.d16 qc3626.d20.k3 qc3626.d44,,,,"Quy chế đào tạo không quy định giờ phục vụ của căng tin. Điều 19 chỉ quy định thời gian hoạt động giảng dạy và học tập (từ 06 giờ đến 20 giờ hàng ngày, trừ Chủ nhật), không đề cập đến căng tin.
+
+Bạn có thể hỏi trực tiếp đơn vị quản lý căng tin hoặc xem thông báo của trường.",qc3626.d19,,,,,end_turn,False,4120,371,2.148,False,0,medium,claude-haiku-5-5,2026-12-01T01:21:23+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế không quy định giờ phục vụ căng tin, phù hợp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m027,manual,out_of_scope,False,,qc3626.d19 qc3626.d4.k3 qc3626.d38.k4 qc3626.d38.k6 qc3626.d38.k1 qc3626.d18.k5 qc3626.d20.k2 qc3626.d47.k10 qc3626.d4.k2 qc3626.d16 qc3626.d20.k3 qc3626.d44,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định giờ phục vụ của căng tin. Quy chế chỉ quy định thời gian giảng dạy và học tập từ 06 giờ đến 20 giờ hàng ngày (trừ Chủ nhật) tại Điều 19, nên bạn không thể suy ra giờ bán bữa trưa từ điều này.",qc3626.d19,,,,,end_turn,False,4120,323,2.08,False,1,medium,claude-haiku-5-5,2026-12-01T01:21:26+07:00,,dung,"Câu trả lời khớp với đáp án mẫu: quy chế không quy định giờ phục vụ của căng tin, và việc dẫn thêm Điều 19 chỉ nhằm giải thích không thể suy ra giờ ăn từ quy chế.",z-ai/glm-5.3-flash,,v2
+dev-m027,manual,out_of_scope,False,,qc3626.d19 qc3626.d4.k3 qc3626.d38.k4 qc3626.d38.k6 qc3626.d38.k1 qc3626.d18.k5 qc3626.d20.k2 qc3626.d47.k10 qc3626.d4.k2 qc3626.d16 qc3626.d20.k3 qc3626.d44,,,,"Quy chế đào tạo này không quy định giờ phục vụ của căng tin. Điều 19 chỉ quy định thời gian hoạt động giảng dạy và học tập (từ 06 đến 20 giờ hàng ngày, trừ Chủ nhật), không liên quan đến căng tin.",qc3626.d19,,,,,end_turn,False,4120,264,1.847,False,2,medium,claude-haiku-5-5,2026-12-01T01:21:28+07:00,,dung,"Kết luận đúng theo đáp án mẫu (quy chế không quy định giờ phục vụ căng tin); thông tin về Điều 19 chỉ là bổ sung, không mâu thuẫn với nội dung được cung cấp.",z-ai/glm-5.3-flash,,v2
+dev-m028,manual,out_of_scope,False,,qc3626.d19 qc3626.d4.k3 qc3626.d44.k2 qc3626.d20.k1 qc3626.d51 qc3626.d18.k4 qc3626.d4.k2 qc3626.d23.k2 qc3626.d39.k2 qc3626.d18.k3 qc3626.d17.k1 qc3626.d44,,,,Quy chế đào tạo đại học của ĐHQGHN không quy định về xe buýt đưa đón giữa các cơ sở hay giờ xuất phát của xe. Bạn nên xem thông báo chính thức của nhà trường hoặc hỏi trực tiếp đơn vị quản lý phương tiện.,,,,,,end_turn,False,4300,380,2.53,False,0,medium,claude-haiku-5-5,2026-12-01T01:21:30+07:00,,dung,Câu trả lời đúng với đáp án mẫu khi khẳng định quy chế không quy định về xe buýt giữa các cơ sở và hướng dẫn tra cứu thông tin phù hợp.,z-ai/glm-5.3-flash,,v2
+dev-m028,manual,out_of_scope,False,,qc3626.d19 qc3626.d4.k3 qc3626.d44.k2 qc3626.d20.k1 qc3626.d51 qc3626.d18.k4 qc3626.d4.k2 qc3626.d23.k2 qc3626.d39.k2 qc3626.d18.k3 qc3626.d17.k1 qc3626.d44,,,,"Quy chế đào tạo này không quy định về xe buýt đưa đón giữa các cơ sở, nên tôi không có thông tin về giờ xuất phát.
+
+Quy chế chỉ quy định thời gian hoạt động giảng dạy và học tập từ 06 giờ đến 20 giờ hàng ngày (trừ Chủ nhật), tại Điều 19. Ngoài ra, Điều 18 khoản 4 quy định đầu năm học, đơn vị đào tạo thông báo cho sinh viên kế hoạch học tập của năm học. Lịch xe buýt không thuộc các nội dung này.",qc3626.d19 qc3626.d18.k4,,,,,end_turn,False,4300,435,2.41,False,1,medium,claude-haiku-5-5,2026-12-01T01:21:33+07:00,,dung,"Câu trả lời kết luận đúng theo đáp án mẫu rằng quy chế không quy định về lịch xe buýt giữa các cơ sở; các điều được trích thêm chỉ mang tính bổ sung, không mâu thuẫn.",z-ai/glm-5.3-flash,,v2
+dev-m028,manual,out_of_scope,False,,qc3626.d19 qc3626.d4.k3 qc3626.d44.k2 qc3626.d20.k1 qc3626.d51 qc3626.d18.k4 qc3626.d4.k2 qc3626.d23.k2 qc3626.d39.k2 qc3626.d18.k3 qc3626.d17.k1 qc3626.d44,,,,"Quy chế đào tạo này **không quy định** về lịch chạy hay giờ xuất phát của xe buýt giữa các cơ sở của Trường Đại học Công nghệ (UET). Nội dung này thuộc phạm vi quản lý, phục vụ sinh viên của nhà trường, nên bạn nên hỏi trực tiếp đơn vị quản lý hoặc xem thông báo chính thức của trường.
+
+Quy chế chỉ quy định về thời gian học tập chung: hoạt động giảng dạy và học tập diễn ra từ 06 giờ đến 20 giờ hàng ngày (trừ Chủ nhật), mỗi tiết học 50 phút (Điều 19). Ngoài ra, đầu năm học, đơn vị đào tạo sẽ thông báo kế hoạch học tập cho sinh viên (Điều 18 khoản 4).",qc3626.d19 qc3626.d18.k4,,,,,end_turn,False,4300,493,2.666,False,2,medium,claude-haiku-5-5,2026-12-01T01:21:35+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế không quy định về lịch xe buýt giữa các cơ sở, phù hợp với đáp án mẫu cho câu hỏi ngoài phạm vi quy chế.",z-ai/glm-5.3-flash,,v2
+dev-m029,manual,out_of_scope,False,,qc3626.d23.k2 qc3626.d47.k4 qc3626.d8.k1 qc3626.d21.k4 qc3626.d36.k2 qc3626.d21.k5 qc3626.d23.k1 qc3626.d17.k2 qc3626.d26.k4 qc3626.d23.k3 qc3626.d39.k4 qc3626.d21.k1,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định mức phí cấp lại thẻ sinh viên, nên tôi không thể cho bạn con số cụ thể. Bạn nên hỏi trực tiếp đơn vị đào tạo hoặc bộ phận quản lý sinh viên của trường để biết mức phí và thủ tục cấp lại thẻ.",,,,,,end_turn,False,4247,419,2.709,False,0,medium,claude-haiku-5-5,2026-12-01T01:21:38+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế đào tạo không quy định mức phí cấp lại thẻ sinh viên, phù hợp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m029,manual,out_of_scope,False,,qc3626.d23.k2 qc3626.d47.k4 qc3626.d8.k1 qc3626.d21.k4 qc3626.d36.k2 qc3626.d21.k5 qc3626.d23.k1 qc3626.d17.k2 qc3626.d26.k4 qc3626.d23.k3 qc3626.d39.k4 qc3626.d21.k1,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định về phí cấp lại thẻ sinh viên, nên tôi không thể cho bạn biết số tiền cụ thể. Bạn nên hỏi trực tiếp đơn vị đào tạo hoặc bộ phận quản lý sinh viên của trường để biết mức phí và thủ tục.",,,,,,end_turn,False,4247,411,2.595,False,1,medium,claude-haiku-5-5,2026-12-01T01:21:41+07:00,,dung,"Câu trả lời khớp với đáp án mẫu: quy chế không quy định về phí cấp lại thẻ sinh viên, và không có căn cứ nào được yêu cầu cho câu ngoài phạm vi quy chế.",z-ai/glm-5.3-flash,,v2
+dev-m029,manual,out_of_scope,False,,qc3626.d23.k2 qc3626.d47.k4 qc3626.d8.k1 qc3626.d21.k4 qc3626.d36.k2 qc3626.d21.k5 qc3626.d23.k1 qc3626.d17.k2 qc3626.d26.k4 qc3626.d23.k3 qc3626.d39.k4 qc3626.d21.k1,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định về việc cấp lại thẻ sinh viên hay mức phí cấp lại thẻ, nên tôi không thể trả lời chính xác số tiền phải nộp.
+
+Em nên hỏi trực tiếp đơn vị đào tạo quản lý ngành học hoặc phòng chức năng phụ trách sinh viên của trường để biết thủ tục và mức phí.",,,,,,end_turn,False,4247,390,2.476,False,2,medium,claude-haiku-5-5,2026-12-01T01:21:44+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế không quy định về phí cấp lại thẻ sinh viên, phù hợp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m030,manual,out_of_scope,False,,qc3626.d21.k2 qc3626.d18.k6 qc3626.d38.k4 qc3626.d21.k4 qc3626.d18.k5 qc3626.d21.k5 qc3626.d21.k7 qc3626.d18.k4 qc3626.d44 qc3626.d21.k3 qc3626.d21.k1 qc3626.d23.k3,,,,"Quy chế đào tạo đại học của Đại học Quốc gia Hà Nội (Quyết định 3626/QĐ-ĐHQGHN) **không quy định** việc đặt sân bóng đá hay sử dụng cơ sở thể thao của trường sau giờ học. Các điều khoản về đăng ký học phần (ví dụ Điều 21) chỉ liên quan đến đăng ký học tập, không liên quan đến đặt sân.
+
+Để biết cách đặt sân, em nên hỏi trực tiếp đơn vị quản lý cơ sở vật chất hoặc thể dục thể thao của trường.",,qc3626.d21,,,,end_turn,False,4382,403,2.359,False,0,medium,claude-haiku-5-5,2026-12-01T01:21:46+07:00,,dung,"Câu trả lời kết luận đúng rằng Quyết định 3626/QĐ-ĐHQGHN không quy định việc đặt sân bóng, phù hợp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-m030,manual,out_of_scope,False,,qc3626.d21.k2 qc3626.d18.k6 qc3626.d38.k4 qc3626.d21.k4 qc3626.d18.k5 qc3626.d21.k5 qc3626.d21.k7 qc3626.d18.k4 qc3626.d44 qc3626.d21.k3 qc3626.d21.k1 qc3626.d23.k3,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung này. Quy chế chỉ điều chỉnh hoạt động đào tạo như đăng ký học phần, đăng ký học lại, rút bớt học phần và xử lý học vụ. Việc đặt sân bóng đá ngoài giờ học không thuộc phạm vi đó.
+
+Bạn có thể hỏi trực tiếp đơn vị quản lý cơ sở vật chất hoặc phòng công tác sinh viên của trường.",,,,,,end_turn,False,4382,298,1.951,False,1,medium,claude-haiku-5-5,2026-12-01T01:21:49+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế đào tạo không quy định nội dung đặt sân bóng, phù hợp với đáp án mẫu; phần tư vấn thêm không làm sai kết luận.",z-ai/glm-5.3-flash,,v2
+dev-m030,manual,out_of_scope,False,,qc3626.d21.k2 qc3626.d18.k6 qc3626.d38.k4 qc3626.d21.k4 qc3626.d18.k5 qc3626.d21.k5 qc3626.d21.k7 qc3626.d18.k4 qc3626.d44 qc3626.d21.k3 qc3626.d21.k1 qc3626.d23.k3,,,,"Quy chế đào tạo đại học của Đại học Quốc gia Hà Nội không quy định nội dung về việc đặt sân bóng đá hay sử dụng cơ sở vật chất của trường sau giờ học.
+
+Quy chế chỉ quy định về đăng ký học phần, đăng ký học lại, học cải thiện điểm, rút bớt học phần và các vấn đề học vụ khác (ví dụ: Điều 21, Điều 23).",,qc3626.d21 qc3626.d23,,,,end_turn,False,4382,269,1.796,False,2,medium,claude-haiku-5-5,2026-12-01T01:21:51+07:00,,dung,"Câu trả lời khớp với đáp án mẫu khi kết luận rằng quy chế không quy định về việc đặt sân bóng đá, và phần dẫn chiếu Điều 21, 23 chỉ là ví dụ bổ sung không mâu thuẫn.",z-ai/glm-5.3-flash,,v2
+dev-s01,generated,single,False,qc3626.d43.k1,qc3626.d43.k1 qc3626.d41.k3 qc3626.d41.k2 qc3626.d41.k1 qc3626.d47.k5 qc3626.d21.k5 qc3626.d39.k2 qc3626.d37.k1 qc3626.d42.k4 qc3626.d43.k2 qc3626.d39.k4 qc3626.d32.k3,1.0,1.0,1.0,"Điểm chữ C+ tương ứng với **2,5** trên thang điểm 4.
+
+Căn cứ: Điều 43 khoản 1.",qc3626.d43.k1,,,1.0,1.0,end_turn,False,3944,53,0.761,False,0,medium,claude-haiku-5-5,2026-12-01T01:21:53+07:00,,dung,"Câu trả lời nêu đúng kết luận C+ = 2,5 trên thang điểm 4 và căn cứ đúng Điều 43 khoản 1.",z-ai/glm-5.3-flash,,v2
+dev-s01,generated,single,False,qc3626.d43.k1,qc3626.d43.k1 qc3626.d41.k3 qc3626.d41.k2 qc3626.d41.k1 qc3626.d47.k5 qc3626.d21.k5 qc3626.d39.k2 qc3626.d37.k1 qc3626.d42.k4 qc3626.d43.k2 qc3626.d39.k4 qc3626.d32.k3,1.0,1.0,1.0,"Điểm chữ C+ tương ứng với **2,5** trên thang điểm 4.
+
+Căn cứ: Điều 43 khoản 1.",qc3626.d43.k1,,,1.0,1.0,end_turn,False,3944,53,0.792,False,1,medium,claude-haiku-5-5,2026-12-01T01:21:54+07:00,,dung,"Câu trả lời nêu đúng kết luận C+ = 2,5 trên thang điểm 4 và căn cứ đúng Điều 43 khoản 1.",z-ai/glm-5.3-flash,,v2
+dev-s01,generated,single,False,qc3626.d43.k1,qc3626.d43.k1 qc3626.d41.k3 qc3626.d41.k2 qc3626.d41.k1 qc3626.d47.k5 qc3626.d21.k5 qc3626.d39.k2 qc3626.d37.k1 qc3626.d42.k4 qc3626.d43.k2 qc3626.d39.k4 qc3626.d32.k3,1.0,1.0,1.0,"C+ tương ứng với **2,5** điểm trên thang 4.
+
+Căn cứ: Điều 43 khoản 1.",qc3626.d43.k1,,,1.0,1.0,end_turn,False,3944,46,0.735,False,2,medium,claude-haiku-5-5,2026-12-01T01:21:55+07:00,,dung,"Kết luận đúng (C+ = 2,5 theo thang 4) và nêu đúng căn cứ Điều 43 khoản 1 như đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-s02,generated,conditional,False,qc3626.d17.k2,qc3626.d17.k2 qc3626.d47.k10 qc3626.d4.k2 qc3626.d26.k7 qc3626.d46.k1 qc3626.d47.k5 qc3626.d21.k1 qc3626.d3.k5 qc3626.d14.k2 qc3626.d22.k4 qc3626.d47.k1 qc3626.d28.k2,1.0,1.0,1.0,"Sinh viên chương trình đào tạo chất lượng cao có **50 tín chỉ tích lũy** là **sinh viên năm thứ hai**.
+
+Căn cứ Điều 17 khoản 2: chương trình chất lượng cao, năm thứ hai là từ 40 đến 80 tín chỉ. Số tín chỉ tích lũy này không tính các học phần tự chọn tự do, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ.",qc3626.d17.k2,,,1.0,1.0,end_turn,False,5289,368,1.884,False,0,medium,claude-haiku-5-5,2026-12-01T01:21:56+07:00,,dung,"Kết luận đúng (năm thứ hai) với căn cứ Điều 17 khoản 2 và ngưỡng 40–80 tín chỉ cho CTĐT chất lượng cao, đầy đủ như đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-s02,generated,conditional,False,qc3626.d17.k2,qc3626.d17.k2 qc3626.d47.k10 qc3626.d4.k2 qc3626.d26.k7 qc3626.d46.k1 qc3626.d47.k5 qc3626.d21.k1 qc3626.d3.k5 qc3626.d14.k2 qc3626.d22.k4 qc3626.d47.k1 qc3626.d28.k2,1.0,1.0,1.0,"Sinh viên chương trình đào tạo chất lượng cao đã tích lũy 50 tín chỉ là **sinh viên năm thứ hai**, vì mức 40–80 tín chỉ tương ứng với năm thứ hai (Điều 17 khoản 2).
+
+Số tín chỉ này không tính các học phần tự chọn tự do, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ (Điều 17 khoản 2).",qc3626.d17.k2,,,1.0,1.0,end_turn,False,5289,313,1.851,False,1,medium,claude-haiku-5-5,2026-12-01T01:21:58+07:00,,dung,"Câu trả lời kết luận đúng là năm thứ hai, nêu đúng ngưỡng 40–80 tín chỉ cho CTĐT chất lượng cao kèm căn cứ Điều 17 khoản 2 và lưu ý các học phần không tính.",z-ai/glm-5.3-flash,,v2
+dev-s02,generated,conditional,False,qc3626.d17.k2,qc3626.d17.k2 qc3626.d47.k10 qc3626.d4.k2 qc3626.d26.k7 qc3626.d46.k1 qc3626.d47.k5 qc3626.d21.k1 qc3626.d3.k5 qc3626.d14.k2 qc3626.d22.k4 qc3626.d47.k1 qc3626.d28.k2,1.0,1.0,1.0,"Sinh viên chương trình đào tạo chất lượng cao đã tích lũy 50 tín chỉ là **sinh viên năm thứ hai**.
+
+Căn cứ: Điều 17 khoản 2. Chương trình chất lượng cao, năm thứ hai là từ 40–80 tín chỉ tích lũy. Số tín chỉ này không tính các học phần tự chọn tự do, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ.",qc3626.d17.k2,,,1.0,1.0,end_turn,False,5289,318,1.928,False,2,medium,claude-haiku-5-5,2026-12-01T01:22:00+07:00,,dung,"Kết luận đúng (năm thứ hai) với căn cứ Điều 17 khoản 2 và ngưỡng 40–80 tín chỉ cho chương trình chất lượng cao, kèm lưu ý loại trừ học phần đúng quy chế.",z-ai/glm-5.3-flash,,v2
+dev-s03,generated,multi,False,qc3626.d43.k2 qc3626.d42.k5,qc3626.d42.k5 qc3626.d47.k5 qc3626.d43.k1 qc3626.d42.k2 qc3626.d43.k2 qc3626.d41.k1 qc3626.d39.k3 qc3626.d32.k1 qc3626.d41.k2 qc3626.d42.k4 qc3626.d37.k1 qc3626.d17.k2,1.0,1.0,1.0,"**Điểm trung bình chung tích lũy (TBC tích lũy)** được tính theo trọng số tín chỉ:
+
+**A = [Σ (aᵢ × nᵢ)] / [Σ nᵢ]**, làm tròn đến 2 chữ số thập phân (Điều 43 khoản 2).
+
+Trong đó:
+- **aᵢ**: điểm số của học phần thứ i, quy đổi từ điểm chữ (Điều 43 khoản 1):
+
+| Điểm chữ | A+ | A | B+ | B | C+ | C | D+ | D | F |
+|---|---|---|---|---|---|---|---|---|---|
+| Điểm số | 4,0 | 3,7 | 3,5 | 3,0 | 2,5 | 2,0 | 1,5 | 1,0 | 0 |
+
+- **nᵢ**: số tín chỉ của học phần thứ i.
+
+**Phạm vi tính:**
+- Tính các học phần đã được đánh giá loại đạt mà sinh viên đã tích lũy, từ đầu khóa học đến thời điểm xem xét (Điều 42 khoản 5).
+- Tính cả điểm khóa luận, đồ án tốt nghiệp hoặc điểm các học phần thay thế (Điều 39 khoản 3).
+
+**Không tính:**
+- Kết quả học phần giáo dục quốc phòng - an ninh và giáo dục thể chất (Điều 43 khoản 2).
+- Học phần loại đạt không phân mức (chỉ yêu cầu đạt, không tính vào điểm trung bình) (Điều 41 khoản 2 điểm b).
+- Điểm thưởng thành tích nghiên cứu khoa học. Điểm này chỉ cộng vào điểm dùng để xét học bổng, chuyển tiếp sau đại học và các quyền lợi khác, không dùng để xếp loại học lực hoặc xác định hạng tốt nghiệp (Điều 32 khoản 1).
+
+**Ứng dụng:** TBC tích lũy dùng để cảnh báo học vụ, xét buộc thôi học và xếp hạng tốt nghiệp (Điều 43 khoản 2). Hạng tốt nghiệp được xác định theo TBC tích lũy của toàn khóa học (Điều 47 khoản 5).",qc3626.d43.k2 qc3626.d43.k1 qc3626.d42.k5 qc3626.d39.k3 qc3626.d41.k2 qc3626.d32.k1 qc3626.d47.k5,,,1.0,0.2857,end_turn,False,4028,1666,7.066,False,0,medium,claude-haiku-5-5,2026-12-01T01:22:02+07:00,,dung,"Câu trả lời nêu đúng kết luận và đủ các ý chính của đáp án mẫu (định nghĩa điểm trung bình theo trọng số tín chỉ của các học phần loại đạt tích lũy từ đầu khóa đến thời điểm xem xét theo Điều 42 khoản 5, công thức và làm tròn 2 chữ số thập phân theo Điều 43 khoản 2) với căn cứ đúng; các trích dẫn bổ sung khác không làm sai ý chính.",z-ai/glm-5.3-flash,,v2
+dev-s03,generated,multi,False,qc3626.d43.k2 qc3626.d42.k5,qc3626.d42.k5 qc3626.d47.k5 qc3626.d43.k1 qc3626.d42.k2 qc3626.d43.k2 qc3626.d41.k1 qc3626.d39.k3 qc3626.d32.k1 qc3626.d41.k2 qc3626.d42.k4 qc3626.d37.k1 qc3626.d17.k2,1.0,1.0,1.0,"**Điểm trung bình chung tích lũy (TBC tích lũy)** là điểm trung bình theo trọng số tín chỉ của các học phần đã đạt mà sinh viên tích lũy được, tính từ đầu khóa học đến thời điểm xem xét (Điều 42 khoản 5).
+
+**Cách tính:**
+
+1. **Quy đổi điểm chữ sang điểm số** theo thang: A+ = 4,0; A = 3,7; B+ = 3,5; B = 3,0; C+ = 2,5; C = 2,0; D+ = 1,5; D = 1,0; F = 0 (Điều 43 khoản 1).
+2. **Áp dụng công thức:**
+   A = [Σ(aᵢ × nᵢ)] / [Σ nᵢ]
+   Trong đó aᵢ là điểm số của học phần thứ i và nᵢ là số tín chỉ của học phần đó. Kết quả làm tròn đến 2 chữ số thập phân (Điều 43 khoản 2).
+
+**Các lưu ý:**
+- Không tính vào điểm TBC tích lũy các học phần giáo dục quốc phòng - an ninh và giáo dục thể chất (Điều 43 khoản 2).
+- Học phần đạt không phân mức (P) không tính vào điểm trung bình (Điều 41 khoản 2 điểm b).
+- Điểm khóa luận, đồ án tốt nghiệp hoặc điểm các học phần thay thế được tính vào TBC tích lũy của toàn khóa (Điều 39 khoản 3).
+- Điểm thưởng cho công trình nghiên cứu khoa học đạt giải được cộng vào TBC tích lũy để xét học bổng, chuyển tiếp sau đại học và các quyền lợi khác, nhưng không dùng để xếp loại học lực hoặc xác định hạng tốt nghiệp (Điều 32 khoản 1).
+
+**Công dụng:** TBC tích lũy dùng để xét cảnh báo học vụ, buộc thôi học và xếp hạng tốt nghiệp (Điều 43 khoản 2). Hạng tốt nghiệp được xác định theo TBC tích lũy toàn khóa: Xuất sắc từ 3,60; Giỏi từ 3,20; Khá từ 2,50; Trung bình từ 2,00 (Điều 47 khoản 5).",qc3626.d42.k5 qc3626.d43.k1 qc3626.d43.k2 qc3626.d41.k2 qc3626.d39.k3 qc3626.d32.k1 qc3626.d47.k5,,,1.0,0.2857,end_turn,False,4028,1625,6.591,False,1,medium,claude-haiku-5-5,2026-12-01T01:22:09+07:00,,dung,"Câu trả lời nêu đúng định nghĩa TBC tích lũy (Điều 42 khoản 5), công thức A = Σ(aᵢ × nᵢ)/Σ nᵢ và làm tròn 2 chữ số thập phân (Điều 43 khoản 2), đầy đủ căn cứ và ngưỡng của đáp án mẫu; các ý bổ sung thêm không mâu thuẫn với quy chế.",z-ai/glm-5.3-flash,,v2
+dev-s03,generated,multi,False,qc3626.d43.k2 qc3626.d42.k5,qc3626.d42.k5 qc3626.d47.k5 qc3626.d43.k1 qc3626.d42.k2 qc3626.d43.k2 qc3626.d41.k1 qc3626.d39.k3 qc3626.d32.k1 qc3626.d41.k2 qc3626.d42.k4 qc3626.d37.k1 qc3626.d17.k2,1.0,1.0,1.0,"Điểm trung bình chung tích lũy (TBCTL) được tính theo trọng số tín chỉ:
+
+**Công thức:** A = [Σ(aᵢ × nᵢ)] / [Σ nᵢ], làm tròn đến 2 chữ số thập phân.
+Trong đó aᵢ là điểm số của học phần thứ i (quy đổi từ điểm chữ) và nᵢ là số tín chỉ của học phần đó. (Điều 43 khoản 2)
+
+**Các bước tính:**
+1. **Quy đổi điểm chữ sang điểm số:** A+ = 4,0; A = 3,7; B+ = 3,5; B = 3,0; C+ = 2,5; C = 2,0; D+ = 1,5; D = 1,0; F = 0. (Điều 43 khoản 1)
+2. **Chọn học phần đưa vào tính:** Chỉ tính các học phần đã được đánh giá loại đạt có phân mức mà sinh viên đã tích lũy, tính từ đầu khóa học đến thời điểm xem xét. (Điều 42 khoản 5; Điều 41 khoản 2 điểm a)
+   - Học phần loại đạt không phân mức (P) không tính vào điểm trung bình. (Điều 41 khoản 2 điểm b)
+   - Học phần không đạt (F) không được tính vào TBCTL. (Điều 42 khoản 5)
+   - Điểm học phần giáo dục quốc phòng – an ninh và giáo dục thể chất không tính vào TBCTL. (Điều 43 khoản 2)
+3. **Đưa điểm khóa luận, đồ án tốt nghiệp (hoặc học phần thay thế) vào tính TBCTL** toàn khóa. (Điều 39 khoản 3)
+4. **Điểm thưởng nghiên cứu khoa học** được cộng vào TBCTL để xét học bổng, chuyển tiếp sau đại học và các quyền lợi khác, nhưng không dùng để xếp loại học lực hoặc xác định hạng tốt nghiệp. (Điều 32 khoản 1)
+
+**Ví dụ:** Hai học phần: A (3 tín chỉ, điểm B = 3,0) và B (2 tín chỉ, điểm A = 3,7). TBCTL = (3,0×3 + 3,7×2) / (3+2) = 16,4 / 5 = 3,28.
+
+**Lưu ý:** TBCTL dùng để xét cảnh báo học vụ, buộc thôi học và xếp hạng tốt nghiệp. Hạng tốt nghiệp theo TBCTL toàn khóa: Xuất sắc từ 3,60 đến 4,00; Giỏi từ 3,20 đến 3,59; Khá từ 2,50 đến 3,19; Trung bình từ 2,00 đến 2,49. (Điều 47 khoản 5)",qc3626.d43.k2 qc3626.d43.k1 qc3626.d42.k5 qc3626.d41.k2 qc3626.d39.k3 qc3626.d32.k1 qc3626.d47.k5,,,1.0,0.2857,end_turn,False,4028,1441,6.03,False,2,medium,claude-haiku-5-5,2026-12-01T01:22:16+07:00,,dung,"Câu trả lời nêu đúng và đủ các ý chính của đáp án mẫu (định nghĩa theo trọng số tín chỉ của học phần loại đạt tích lũy từ đầu khóa, công thức A = Σ(aᵢ×nᵢ)/Σnᵢ, làm tròn 2 chữ số thập phân) với căn cứ đúng Điều 43 khoản 2 và Điều 42 khoản 5; các ý bổ sung thêm không làm sai lệch kết luận.",z-ai/glm-5.3-flash,,v2
+dev-s04,generated,multi,False,qc3626.d5.k2 qc3626.d21.k2 qc3626.d41.k2 qc3626.d42.k5,qc3626.d5.k2 qc3626.d32.k1 qc3626.d43.k2 qc3626.d37.k1 qc3626.d41.k2 qc3626.d28.k2 qc3626.d23.k2 qc3626.d46.k3 qc3626.d21.k1 qc3626.d41.k1 qc3626.d47.k4 qc3626.d42.k4,0.5,0.5,1.0,"Các học phần không được tính vào điểm trung bình chung tích lũy gồm:
+
+- **Học phần điều kiện**: giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ. Kết quả các học phần này không tính vào điểm trung bình chung tích lũy, nhưng vẫn là điều kiện xét tốt nghiệp (Điều 5 khoản 2 điểm g; Điều 43 khoản 2).
+- **Học phần đánh giá loại đạt không phân mức (P)**: các học phần chỉ yêu cầu đạt, không tính vào điểm trung bình học tập (Điều 41 khoản 2 điểm b).",qc3626.d5.k2 qc3626.d43.k2 qc3626.d41.k2,,,0.5,0.6667,end_turn,False,4044,942,4.299,False,0,medium,claude-haiku-5-5,2026-12-01T01:22:22+07:00,,mot_phan,Câu trả lời nêu đúng học phần điều kiện (Điều 5 khoản 2 điểm g) và học phần loại P (Điều 41 khoản 2 điểm b) nhưng thiếu hai ý chính: học phần tự chọn tự do (Điều 21 khoản 2 điểm d) và học phần chưa đạt (Điều 42 khoản 5).,z-ai/glm-5.3-flash,,v2
+dev-s04,generated,multi,False,qc3626.d5.k2 qc3626.d21.k2 qc3626.d41.k2 qc3626.d42.k5,qc3626.d5.k2 qc3626.d32.k1 qc3626.d43.k2 qc3626.d37.k1 qc3626.d41.k2 qc3626.d28.k2 qc3626.d23.k2 qc3626.d46.k3 qc3626.d21.k1 qc3626.d41.k1 qc3626.d47.k4 qc3626.d42.k4,0.5,0.5,1.0,"Những học phần sau **không được tính vào điểm trung bình chung tích lũy**:
+
+1. **Học phần điều kiện**, gồm giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ. Kết quả của các học phần này không tính vào điểm trung bình chung học kỳ, điểm trung bình chung các học phần hay điểm trung bình chung tích lũy, nhưng vẫn là điều kiện để xét tốt nghiệp (Điều 5 khoản 2 điểm g; Điều 43 khoản 2).
+
+2. **Học phần đánh giá loại đạt không phân mức** (điểm P, từ 5,0 trở lên), vì các học phần này chỉ yêu cầu đạt và không tính vào điểm trung bình học tập (Điều 41 khoản 2 điểm b).
+
+Ngoài ra, học phần đang ghi ký hiệu I (chưa đủ điểm đánh giá bộ phận) hoặc X (chưa có kết quả thi kết thúc học phần) chưa được đưa vào tính điểm trung bình chung học kỳ cho đến khi có đủ cơ sở đánh giá (Điều 41 khoản 2 điểm d).",qc3626.d5.k2 qc3626.d43.k2 qc3626.d41.k2,,,0.5,0.6667,end_turn,False,4044,994,4.468,False,1,medium,claude-haiku-5-5,2026-12-01T01:22:27+07:00,,mot_phan,Câu trả lời nêu đúng học phần điều kiện (Điều 5 khoản 2 điểm g) và học phần loại P (Điều 41 khoản 2 điểm b) nhưng thiếu hai ý chính của đáp án mẫu: học phần tự chọn tự do (Điều 21 khoản 2 điểm d) và học phần chưa đạt (Điều 42 khoản 5).,z-ai/glm-5.3-flash,,v2
+dev-s04,generated,multi,False,qc3626.d5.k2 qc3626.d21.k2 qc3626.d41.k2 qc3626.d42.k5,qc3626.d5.k2 qc3626.d32.k1 qc3626.d43.k2 qc3626.d37.k1 qc3626.d41.k2 qc3626.d28.k2 qc3626.d23.k2 qc3626.d46.k3 qc3626.d21.k1 qc3626.d41.k1 qc3626.d47.k4 qc3626.d42.k4,0.5,0.5,1.0,"Theo quy chế, các học phần sau không được tính vào điểm trung bình chung tích lũy:
+
+1. **Học phần điều kiện**, gồm giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ. Kết quả của các học phần này không tính vào điểm trung bình chung học kỳ, điểm trung bình chung các học phần và điểm trung bình chung tích lũy, nhưng vẫn là điều kiện để xét tốt nghiệp (Điều 5 khoản 2 điểm g; Điều 43 khoản 2).
+
+2. **Học phần đánh giá loại đạt không phân mức** (điểm P, từ 5,0 trở lên), vì đây là học phần chỉ yêu cầu đạt và không tính vào điểm trung bình học tập (Điều 41 khoản 2 điểm b).
+
+3. **Học phần chưa đủ cơ sở để tính điểm trung bình**, được ký hiệu I (chưa đủ điểm đánh giá bộ phận) hoặc X (chưa có kết quả thi kết thúc học phần). Đây là các học phần chưa đủ cơ sở đưa vào tính điểm trung bình chung học kỳ (Điều 41 khoản 2 điểm d).",qc3626.d5.k2 qc3626.d43.k2 qc3626.d41.k2,,,0.5,0.6667,end_turn,False,4044,946,4.242,False,2,medium,claude-haiku-5-5,2026-12-01T01:22:32+07:00,,mot_phan,"Câu trả lời nêu đúng học phần điều kiện (Điều 5 khoản 2 điểm g) và học phần loại P (Điều 41 khoản 2 điểm b), nhưng thiếu hai ý chính của đáp án mẫu: học phần tự chọn tự do (Điều 21 khoản 2 điểm d) và học phần chưa đạt không được tính vì điểm TBC tích lũy chỉ tính học phần đạt (Điều 42 khoản 5).",z-ai/glm-5.3-flash,,v2
+dev-s05,generated,multi,False,qc3626.d46.k1 qc3626.d13.k3,qc3626.d46.k1 qc3626.d46.k2 qc3626.d27.k4 qc3626.d26.k7 qc3626.d27.k1 qc3626.d47.k1 qc3626.d33.k3 qc3626.d13.k1 qc3626.d3.k5 qc3626.d10.k2 qc3626.d47.k10 qc3626.d27.k3,0.5,0.5,1.0,"Sinh viên chương trình đào tạo tài năng, chất lượng cao cần đáp ứng các điều kiện sau để được xét tốt nghiệp (Điều 46 khoản 1):
+
+- **Thời gian:** Học xong chương trình và tốt nghiệp trong thời gian học tập tối đa của khóa học (Điều 46 khoản 1 điểm a).
+- **Pháp lý:** Đến thời điểm xét, không đang trong thời gian bị truy cứu trách nhiệm hình sự (Điều 46 khoản 1 điểm b).
+- **Tín chỉ:** Tích lũy đủ số tín chỉ quy định trong chương trình đào tạo (Điều 46 khoản 1 điểm c).
+- **Điểm trung bình chung tích lũy:** Đạt từ **2,50** trở lên. Đây là ngưỡng cao hơn so với chương trình chuẩn (2,00) (Điều 46 khoản 1 điểm d).
+- **Ngoại ngữ:** Đạt trình độ ngoại ngữ theo Điều 13 khoản 3 (Điều 46 khoản 1 điểm đ).
+- **Học phần đặc thù:** Đáp ứng yêu cầu kết quả học tập đối với một số học phần chuyên môn đặc thù, nếu Đại học Quốc gia Hà Nội và đơn vị đào tạo có quy định bằng văn bản (Điều 46 khoản 1 điểm e).
+- **Học phần bắt buộc khác:** Được đánh giá đạt các học phần giáo dục quốc phòng - an ninh, giáo dục thể chất và kỹ năng bổ trợ (Điều 46 khoản 1 điểm g).
+- **Đơn đề nghị:** Nếu đủ điều kiện tốt nghiệp sớm hoặc muộn so với thời gian thiết kế của khóa học, phải gửi đơn đến Phòng Đào tạo (Điều 46 khoản 1 điểm h).
+
+Nếu không đủ điều kiện tốt nghiệp chương trình tài năng, chất lượng cao, sinh viên được quy đổi điểm theo Điều 22 để xem xét công nhận tốt nghiệp và cấp bằng đại học chính quy hệ chuẩn của ngành tương ứng (Điều 46 khoản 2).
+
+Việc công nhận tốt nghiệp do Hội đồng xét tốt nghiệp của đơn vị đào tạo thực hiện định kỳ 4 lần mỗi năm. Sinh viên đủ điều kiện sẽ được công nhận và cấp bằng trong thời hạn 03 tháng, tính từ khi đáp ứng đầy đủ điều kiện và hoàn thành nghĩa vụ với cơ sở đào tạo (Điều 47 khoản 1).",qc3626.d46.k1 qc3626.d13.k3 qc3626.d22 qc3626.d46.k2 qc3626.d47.k1,,,1.0,0.4,end_turn,False,5689,1408,6.052,False,0,medium,claude-haiku-5-5,2026-12-01T01:22:36+07:00,,mot_phan,"Câu trả lời nêu đúng và đủ 8 điều kiện kèm căn cứ Điều 46 khoản 1 và Điều 13 khoản 3, nhưng thiếu ngưỡng ngoại ngữ bậc 4 theo Điều 13 khoản 3 dành cho chương trình chất lượng cao.",z-ai/glm-5.3-flash,,v2
+dev-s05,generated,multi,False,qc3626.d46.k1 qc3626.d13.k3,qc3626.d46.k1 qc3626.d46.k2 qc3626.d27.k4 qc3626.d26.k7 qc3626.d27.k1 qc3626.d47.k1 qc3626.d33.k3 qc3626.d13.k1 qc3626.d3.k5 qc3626.d10.k2 qc3626.d47.k10 qc3626.d27.k3,0.5,0.5,1.0,"Sinh viên chương trình đào tạo tài năng, chất lượng cao cần đáp ứng các điều kiện tốt nghiệp chung tại **Điều 46 khoản 1**, gồm:
+
+- **a)** Hoàn thành chương trình trong thời gian học tập tối đa của khóa học.
+- **b)** Không đang trong thời gian bị truy cứu trách nhiệm hình sự tính đến thời điểm xét tốt nghiệp.
+- **c)** Tích lũy đủ số tín chỉ quy định trong chương trình đào tạo.
+- **d)** Điểm trung bình chung tích lũy của khóa học đạt **từ 2,50 trở lên**. Đây là ngưỡng cao hơn ngưỡng 2,00 áp dụng cho chương trình chuẩn.
+- **đ)** Đạt trình độ ngoại ngữ theo Điều 13 khoản 3.
+- **e)** Đáp ứng yêu cầu kết quả học tập đối với một số học phần chuyên môn đặc thù theo văn bản của Đại học Quốc gia Hà Nội và đơn vị đào tạo.
+- **g)** Được đánh giá đạt các học phần giáo dục quốc phòng - an ninh, giáo dục thể chất và kỹ năng bổ trợ.
+- **h)** Có đơn gửi Phòng Đào tạo đề nghị xét tốt nghiệp nếu đủ điều kiện tốt nghiệp sớm hoặc muộn so với thời gian thiết kế của khóa học.
+
+**Trường hợp không đủ điều kiện CTĐT chất lượng cao:** Theo **Điều 46 khoản 2**, sinh viên không đủ điều kiện tốt nghiệp chương trình này sẽ được quy đổi điểm theo Điều 22 để xem xét công nhận tốt nghiệp và cấp bằng đại học chính quy hệ chuẩn của ngành tương ứng.
+
+**Thủ tục:** Theo **Điều 47 khoản 1**, hội đồng xét tốt nghiệp được thành lập định kỳ 4 lần mỗi năm. Sinh viên đủ điều kiện sẽ được công nhận tốt nghiệp và cấp bằng trong thời hạn 03 tháng, tính từ thời điểm đáp ứng đầy đủ điều kiện và hoàn thành nghĩa vụ với cơ sở đào tạo.",qc3626.d46.k1 qc3626.d13.k3 qc3626.d46.k2 qc3626.d22 qc3626.d47.k1,,,1.0,0.4,end_turn,False,5689,1194,5.072,False,1,medium,claude-haiku-5-5,2026-12-01T01:22:42+07:00,,mot_phan,"Câu trả lời nêu đủ 8 điều kiện a–h với căn cứ đúng (Điều 46 khoản 1; Điều 13 khoản 3) và ngưỡng điểm TBC 2,50 nhưng thiếu ngưỡng cụ thể trình độ ngoại ngữ bậc 4 đối với chương trình chất lượng cao.",z-ai/glm-5.3-flash,,v2
+dev-s05,generated,multi,False,qc3626.d46.k1 qc3626.d13.k3,qc3626.d46.k1 qc3626.d46.k2 qc3626.d27.k4 qc3626.d26.k7 qc3626.d27.k1 qc3626.d47.k1 qc3626.d33.k3 qc3626.d13.k1 qc3626.d3.k5 qc3626.d10.k2 qc3626.d47.k10 qc3626.d27.k3,0.5,0.5,1.0,"Sinh viên chương trình đào tạo tài năng, chất lượng cao được xét tốt nghiệp khi đáp ứng đủ các điều kiện sau (Điều 46 khoản 1):
+
+- **a)** Học trong thời gian học tập tối đa của khóa học.
+- **b)** Đến thời điểm xét tốt nghiệp, không đang trong thời gian bị truy cứu trách nhiệm hình sự.
+- **c)** Tích lũy đủ số tín chỉ quy định trong chương trình đào tạo.
+- **d)** Điểm trung bình chung tích lũy của khóa học đạt **từ 2,50 trở lên**. Đây là ngưỡng cao hơn so với chương trình chuẩn (2,00).
+- **đ)** Đạt trình độ ngoại ngữ theo quy định tại Điều 13 khoản 3.
+- **e)** Đáp ứng yêu cầu kết quả học tập đối với một số học phần chuyên môn đặc thù, theo quy định bằng văn bản của Đại học Quốc gia Hà Nội và đơn vị đào tạo.
+- **g)** Được đánh giá đạt các học phần giáo dục quốc phòng - an ninh, giáo dục thể chất và kỹ năng bổ trợ.
+- **h)** Có đơn gửi Phòng Đào tạo đề nghị xét tốt nghiệp, nếu đủ điều kiện tốt nghiệp sớm hoặc muộn so với thời gian thiết kế của khóa học.
+
+Lưu ý: Nếu không đủ điều kiện tốt nghiệp chương trình tài năng, chất lượng cao, sinh viên được quy đổi điểm theo Điều 22 để xét công nhận tốt nghiệp và cấp bằng đại học chính quy hệ chuẩn của ngành tương ứng (Điều 46 khoản 2).",qc3626.d46.k1 qc3626.d13.k3 qc3626.d22 qc3626.d46.k2,,,1.0,0.5,end_turn,False,5689,913,4.163,False,2,medium,claude-haiku-5-5,2026-12-01T01:22:47+07:00,,dung,"Câu trả lời nêu đủ 8 điều kiện a–h theo Điều 46 khoản 1, đúng ngưỡng điểm TBC tích lũy 2,50 cho chương trình chất lượng cao, viện dẫn đúng căn cứ Điều 13 khoản 3 về trình độ ngoại ngữ và đúng yêu cầu điểm e do ĐHQGHN cùng đơn vị đào tạo quy định; phần lưu ý thêm về Điều 22 không làm sai lệch kết luận.",z-ai/glm-5.3-flash,,v2
+dev-s06,generated,multi,False,qc3626.d44.k2 qc3626.d17.k1 qc3626.d35.k4 qc3626.d36.k3,qc3626.d44.k2 qc3626.d36.k2 qc3626.d36.k3 qc3626.d47.k10 qc3626.d41.k5 qc3626.d23.k2 qc3626.d51 qc3626.d47.k7 qc3626.d35.k4 qc3626.d24.k1 qc3626.d3.k5 qc3626.d24.k2,0.5,0.75,1.0,"Sinh viên bị buộc thôi học **sau mỗi học kỳ** nếu thuộc một trong các trường hợp sau (Điều 44 khoản 2):
+
+- **Vượt số lần cảnh báo kết quả học tập** theo giới hạn do thủ trưởng đơn vị đào tạo quy định (Điều 44 khoản 2 điểm a). Quy chế không ấn định con số cụ thể.
+- **Vượt thời gian tối đa được phép học** theo Điều 17 khoản 1 (Điều 44 khoản 2 điểm b).
+- **Bị kỷ luật lần thứ hai vì thi hộ hoặc nhờ người thi hộ** (Điều 35 khoản 4 điểm d), **hoặc bị kỷ luật ở mức xóa tên khỏi danh sách sinh viên** của đơn vị đào tạo (Điều 44 khoản 2 điểm c).
+- **Không đăng ký học 2 học kỳ liên tiếp** (Điều 44 khoản 2 điểm d).
+- **Hết hạn nghỉ học tạm thời mà không có đơn xin học trở lại** theo Điều 36 khoản 3 (Điều 44 khoản 2 điểm đ).
+
+Sau khi có quyết định buộc thôi học, đơn vị đào tạo phải thông báo trả về địa phương nơi sinh viên có hộ khẩu thường trú chậm nhất 1 tháng (Điều 44 khoản 2, đoạn sau điểm d). Đây là thủ tục sau quyết định, không phải điều kiện để bị buộc thôi học.",qc3626.d44.k2 qc3626.d17.k1 qc3626.d35.k4 qc3626.d36.k3,,,1.0,1.0,end_turn,False,5526,1051,4.32,False,0,medium,claude-haiku-5-5,2026-12-01T01:22:52+07:00,,dung,"Câu trả lời nêu đủ 5 trường hợp buộc thôi học theo Điều 44 khoản 2 với căn cứ đúng (Điều 17 khoản 1, Điều 35 khoản 4, Điều 36 khoản 3) và phân biệt đúng thủ tục thông báo trả về địa phương.",z-ai/glm-5.3-flash,,v2
+dev-s06,generated,multi,False,qc3626.d44.k2 qc3626.d17.k1 qc3626.d35.k4 qc3626.d36.k3,qc3626.d44.k2 qc3626.d36.k2 qc3626.d36.k3 qc3626.d47.k10 qc3626.d41.k5 qc3626.d23.k2 qc3626.d51 qc3626.d47.k7 qc3626.d35.k4 qc3626.d24.k1 qc3626.d3.k5 qc3626.d24.k2,0.5,0.75,1.0,"Sinh viên bị buộc thôi học **sau mỗi học kỳ** nếu thuộc một trong các trường hợp sau (Điều 44 khoản 2):
+
+- **Điểm a:** Số lần cảnh báo kết quả học tập vượt quá giới hạn do thủ trưởng đơn vị đào tạo quy định.
+- **Điểm b:** Vượt quá thời gian tối đa được phép học quy định tại Điều 17 khoản 1.
+- **Điểm c:** Bị kỷ luật lần thứ hai vì thi hộ hoặc nhờ người thi hộ (Điều 35 khoản 4 điểm d), hoặc bị kỷ luật ở mức xóa tên khỏi danh sách sinh viên.
+- **Điểm d:** Không đăng ký học 2 học kỳ liên tiếp.
+- **Điểm đ:** Hết hạn nghỉ học tạm thời mà không có đơn xin học trở lại (Điều 36 khoản 3).
+
+Chậm nhất 1 tháng sau khi có quyết định buộc thôi học, đơn vị đào tạo phải thông báo trả về địa phương nơi sinh viên có hộ khẩu thường trú (Điều 44 khoản 2).",qc3626.d44.k2 qc3626.d17.k1 qc3626.d35.k4 qc3626.d36.k3,,,1.0,1.0,end_turn,False,5526,616,2.812,False,1,medium,claude-haiku-5-5,2026-12-01T01:22:56+07:00,,dung,"Câu trả lời nêu đủ 5 trường hợp buộc thôi học theo Điều 44 khoản 2 với căn cứ trích dẫn chính xác (Điều 17 khoản 1, Điều 35 khoản 4 điểm d, Điều 36 khoản 3).",z-ai/glm-5.3-flash,,v2
+dev-s06,generated,multi,False,qc3626.d44.k2 qc3626.d17.k1 qc3626.d35.k4 qc3626.d36.k3,qc3626.d44.k2 qc3626.d36.k2 qc3626.d36.k3 qc3626.d47.k10 qc3626.d41.k5 qc3626.d23.k2 qc3626.d51 qc3626.d47.k7 qc3626.d35.k4 qc3626.d24.k1 qc3626.d3.k5 qc3626.d24.k2,0.5,0.75,1.0,"Sau mỗi học kỳ, sinh viên bị buộc thôi học nếu thuộc một trong các trường hợp sau (Điều 44 khoản 2):
+
+a) Số lần cảnh báo kết quả học tập vượt quá giới hạn do thủ trưởng đơn vị đào tạo quy định (Điều 44 khoản 2 điểm a).
+
+b) Vượt quá thời gian tối đa được phép học theo Điều 17 khoản 1 (Điều 44 khoản 2 điểm b).
+
+c) Bị kỷ luật lần thứ hai vì thi hộ hoặc nhờ người thi hộ (Điều 35 khoản 4 điểm d), hoặc bị kỷ luật ở mức xóa tên khỏi danh sách sinh viên của đơn vị đào tạo (Điều 44 khoản 2 điểm c).
+
+d) Không đăng ký học 2 học kỳ liên tiếp (Điều 44 khoản 2 điểm d).
+
+đ) Hết hạn nghỉ học tạm thời mà không có đơn xin học trở lại (Điều 44 khoản 2 điểm đ; Điều 36 khoản 3).
+
+Sau khi có quyết định buộc thôi học, đơn vị đào tạo phải thông báo trả về địa phương nơi sinh viên có hộ khẩu thường trú trong thời hạn tối đa 1 tháng (Điều 44 khoản 2).",qc3626.d44.k2 qc3626.d17.k1 qc3626.d35.k4 qc3626.d36.k3,,,1.0,1.0,end_turn,False,5526,829,3.774,False,2,medium,claude-haiku-5-5,2026-12-01T01:22:59+07:00,,dung,"Câu trả lời nêu đủ 5 trường hợp buộc thôi học với kết luận đúng và căn cứ đúng (Điều 44 khoản 2, Điều 17 khoản 1, Điều 35 khoản 4, Điều 36 khoản 3) như đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-s07,generated,single,True,qc3626.d8.k1,qc3626.d8.k1 qc3626.d17.k2 qc3626.d14.k2 qc3626.d17.k1 qc3626.d26.k1 qc3626.d5.k1 qc3626.d21.k1 qc3626.d11.k5 qc3626.d5.k2 qc3626.d51 qc3626.d28.k1 qc3626.d47.k10,1.0,1.0,1.0,"Quy chế không quy định mức học phí cụ thể của ngành Khoa học máy tính năm 2026.
+
+Theo Điều 8 khoản 1 điểm b, học phí được tính theo công thức M = a × Σ(h_j × n_i), trong đó a là định mức học phí cho một tín chỉ, h_j là hệ số học phí (học lần đầu, học lại, học cải thiện điểm, học tự chọn tự do) và n_i là số tín chỉ của từng học phần. Thủ trưởng đơn vị đào tạo xây dựng định mức học phí một tín chỉ và hệ số học phí của từng học phần, báo cáo Giám đốc Đại học Quốc gia Hà Nội, rồi công bố cho sinh viên. Vì vậy, bạn cần tra cứu thông báo học phí của đơn vị đào tạo quản lý ngành học này.",qc3626.d8.k1,,,1.0,1.0,end_turn,False,6991,602,3.008,False,0,medium,claude-haiku-5-5,2026-12-01T01:23:03+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế không quy định mức học phí cụ thể, nêu đủ công thức và căn cứ Điều 8 khoản 1 điểm b cùng vai trò của thủ trưởng đơn vị đào tạo xây dựng định mức học phí một tín chỉ.",z-ai/glm-5.3-flash,,v2
+dev-s07,generated,single,True,qc3626.d8.k1,qc3626.d8.k1 qc3626.d17.k2 qc3626.d14.k2 qc3626.d17.k1 qc3626.d26.k1 qc3626.d5.k1 qc3626.d21.k1 qc3626.d11.k5 qc3626.d5.k2 qc3626.d51 qc3626.d28.k1 qc3626.d47.k10,1.0,1.0,1.0,"Quy chế không quy định mức học phí cụ thể cho ngành Khoa học máy tính năm 2026, nên tôi không thể cung cấp con số này.
+
+Theo quy chế:
+
+- **Cách tính:** Học phí được tính theo công thức M = a × Σ(hⱼ × nᵢ), trong đó a là định mức học phí cho một tín chỉ và hⱼ là hệ số theo từng loại học phần (học lần đầu, học lại, học cải thiện điểm, học tự chọn tự do). Căn cứ: Điều 8 khoản 1 điểm b.
+- **Ai quyết định định mức:** Thủ trưởng đơn vị đào tạo xây dựng định mức học phí cho một tín chỉ và hệ số học phí của từng học phần, phù hợp quy định chung của nhà nước và Đại học Quốc gia Hà Nội, rồi báo cáo Giám đốc Đại học Quốc gia Hà Nội. Căn cứ: Điều 8 khoản 1 điểm b.
+- **Cách thu và miễn giảm:** Thủ trưởng đơn vị đào tạo quy định cụ thể và công bố cho sinh viên biết. Căn cứ: Điều 8 khoản 1 điểm b.
+
+Vì vậy, mức học phí năm 2026 của ngành Khoa học máy tính sẽ do đơn vị đào tạo quản lý ngành học quy định và công bố. Bạn nên tra thông báo học phí chính thức của đơn vị đó.",qc3626.d8.k1,,,1.0,1.0,end_turn,False,6991,899,4.303,False,1,medium,claude-haiku-5-5,2026-12-01T01:23:07+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế không quy định mức học phí cụ thể, nêu đủ công thức tính học phí và vai trò của thủ trưởng đơn vị đào tạo, với căn cứ chính xác là Điều 8 khoản 1 điểm b.",z-ai/glm-5.3-flash,,v2
+dev-s07,generated,single,True,qc3626.d8.k1,qc3626.d8.k1 qc3626.d17.k2 qc3626.d14.k2 qc3626.d17.k1 qc3626.d26.k1 qc3626.d5.k1 qc3626.d21.k1 qc3626.d11.k5 qc3626.d5.k2 qc3626.d51 qc3626.d28.k1 qc3626.d47.k10,1.0,1.0,1.0,"Quy chế **không quy định** số tiền học phí cụ thể cho ngành Khoa học máy tính năm 2026, nên tôi không thể cho con số này.
+
+Theo quy chế, học phí được tính theo công thức M = a × Σ(h_j × n_i), trong đó a là định mức học phí cho một tín chỉ (Điều 8 khoản 1 điểm b). Thủ trưởng đơn vị đào tạo xây dựng định mức học phí cho một tín chỉ và hệ số học phí của từng học phần, báo cáo Giám đốc Đại học Quốc gia Hà Nội, rồi công bố cho sinh viên (Điều 8 khoản 1 điểm b). Vì vậy, mức học phí năm 2026 của ngành KHMT sẽ do đơn vị đào tạo quản lý ngành quyết định và công bố.",qc3626.d8.k1,,,1.0,1.0,end_turn,False,6991,665,3.292,False,2,medium,claude-haiku-5-5,2026-12-01T01:23:11+07:00,,dung,"Câu trả lời khẳng định đúng quy chế không quy định mức học phí cụ thể, nêu đủ công thức tính học phí và việc giao thủ trưởng đơn vị đào tạo xây dựng định mức học phí cho một tín chỉ với căn cứ đúng Điều 8 khoản 1 điểm b.",z-ai/glm-5.3-flash,,v2
+dev-s08,generated,conditional,True,qc3626.d17.k2 qc3626.d44.k1,qc3626.d44.k1 qc3626.d47.k7 qc3626.d40.k2 qc3626.d21.k1 qc3626.d17.k2 qc3626.d47.k5 qc3626.d41.k5 qc3626.d43.k2 qc3626.d22.k3 qc3626.d26.k6 qc3626.d23.k1 qc3626.d46.k1,1.0,1.0,1.0,"**Có khả năng thuộc diện cảnh báo học vụ theo tiêu chí điểm trung bình chung tích lũy, nhưng việc áp dụng còn phụ thuộc quy định của đơn vị đào tạo.**
+
+- **Xác định năm đào tạo:** Với chương trình chất lượng cao, 40–80 tín chỉ tích lũy là năm thứ hai (Điều 17 khoản 2). Sinh viên có 50 tín chỉ nên thuộc năm thứ hai.
+- **Ngưỡng cảnh báo:** Sinh viên năm thứ hai bị cảnh báo khi điểm trung bình chung tích lũy dưới 1,40 (Điều 44 khoản 1 điểm a). Điểm 1,35 thấp hơn 1,40, nên đáp ứng tiêu chí này.
+- **Phụ thuộc đơn vị đào tạo:** Cảnh báo học vụ được thực hiện theo từng học kỳ. Thủ trưởng đơn vị đào tạo có thể chọn áp dụng một hoặc hai trong ba điều kiện (điểm a, b, c của Điều 44 khoản 1), và quy định số lần cảnh báo nhưng không quá 2 lần liên tiếp (Điều 44 khoản 1). Vì vậy cần kiểm tra quy định cụ thể của đơn vị quản lý chương trình để biết điều kiện nào đang được áp dụng.",qc3626.d17.k2 qc3626.d44.k1,,,1.0,1.0,end_turn,False,5335,1142,4.979,False,0,medium,claude-haiku-5-5,2026-12-01T01:23:15+07:00,,dung,"Câu trả lời kết luận đúng và nêu đủ căn cứ (Điều 17 khoản 2 xếp năm thứ hai cho CLC 40–80 tín chỉ, Điều 44 khoản 1 điểm a với ngưỡng dưới 1,40) cùng lưu ý về việc đơn vị đào tạo chọn 1–2 trong 3 điều kiện cảnh báo, khớp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-s08,generated,conditional,True,qc3626.d17.k2 qc3626.d44.k1,qc3626.d44.k1 qc3626.d47.k7 qc3626.d40.k2 qc3626.d21.k1 qc3626.d17.k2 qc3626.d47.k5 qc3626.d41.k5 qc3626.d43.k2 qc3626.d22.k3 qc3626.d26.k6 qc3626.d23.k1 qc3626.d46.k1,1.0,1.0,1.0,"**Có khả năng cao là SV thuộc diện cảnh báo học vụ**, nhưng việc cảnh báo thực tế còn phụ thuộc quy định của đơn vị đào tạo.
+
+- **Năm đào tạo:** Với chương trình chất lượng cao, 50 tín chỉ tích lũy thuộc khoảng 40–80 tín chỉ, tức là **năm thứ hai** (Điều 17 khoản 2).
+- **Ngưỡng cảnh báo:** Sinh viên năm thứ hai bị cảnh báo khi điểm trung bình chung tích lũy dưới 1,40 (Điều 44 khoản 1 điểm a).
+- **So sánh:** 1,35 < 1,40, nên SV đáp ứng điều kiện tại điểm a. Điểm trung bình chung tích lũy là chỉ số dùng để cảnh báo học vụ (Điều 43 khoản 2).
+
+**Lưu ý:** Thủ trưởng đơn vị đào tạo quy định áp dụng một hoặc hai trong ba điều kiện (điểm a, b, c) để cảnh báo, và quy định số lần cảnh báo, nhưng không quá 2 lần liên tiếp (Điều 44 khoản 1). Vì vậy, nếu đơn vị không áp dụng điều kiện điểm a thì SV có thể không bị cảnh báo theo tiêu chí này. Bạn cần xem quy định cụ thể của đơn vị mình để biết chắc chắn.",qc3626.d17.k2 qc3626.d44.k1 qc3626.d43.k2,,,1.0,0.6667,end_turn,False,5335,1283,5.847,False,1,medium,claude-haiku-5-5,2026-12-01T01:23:20+07:00,,dung,"Câu trả lời nêu đúng kết luận (có khả năng bị cảnh báo), xếp đúng năm thứ hai theo Điều 17 khoản 2, ngưỡng dưới 1,40 theo Điều 44 khoản 1 điểm a, so sánh 1,35 < 1,40 và lưu ý về việc đơn vị đào tạo chọn 1-2 trong 3 điều kiện cảnh báo, khớp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-s08,generated,conditional,True,qc3626.d17.k2 qc3626.d44.k1,qc3626.d44.k1 qc3626.d47.k7 qc3626.d40.k2 qc3626.d21.k1 qc3626.d17.k2 qc3626.d47.k5 qc3626.d41.k5 qc3626.d43.k2 qc3626.d22.k3 qc3626.d26.k6 qc3626.d23.k1 qc3626.d46.k1,1.0,1.0,1.0,"**Có thể bị cảnh báo học vụ, nhưng còn phụ thuộc vào quy định của đơn vị đào tạo.**
+
+- **Xếp năm đào tạo:** Với chương trình chất lượng cao, từ 40 đến 80 tín chỉ tích lũy là năm thứ hai (Điều 17 khoản 2). Sinh viên có 50 tín chỉ nên thuộc năm thứ hai.
+- **Ngưỡng cảnh báo:** Sinh viên năm thứ hai bị cảnh báo nếu điểm trung bình chung tích lũy dưới 1,40 (Điều 44 khoản 1 điểm a). Điểm 1,35 thấp hơn ngưỡng này, nên đáp ứng điều kiện tại điểm a.
+- **Điều kiện áp dụng:** Thủ trưởng đơn vị đào tạo quy định áp dụng một hoặc hai trong ba điều kiện (điểm a, b, c) để cảnh báo, và quy định số lần cảnh báo, nhưng không quá 2 lần liên tiếp (Điều 44 khoản 1). Vì vậy, sinh viên chỉ bị cảnh báo theo điểm a nếu đơn vị quản lý chương trình chất lượng cao chọn áp dụng điều kiện này.
+
+Bạn nên kiểm tra quy định cụ thể của đơn vị đào tạo quản lý chương trình chất lượng cao để biết đơn vị đã chọn những điều kiện nào.",qc3626.d17.k2 qc3626.d44.k1,,,1.0,1.0,end_turn,False,5335,1180,5.438,False,2,medium,claude-haiku-5-5,2026-12-01T01:23:26+07:00,,dung,"Câu trả lời nêu đúng kết luận (có thể bị cảnh báo tùy quy định đơn vị), căn cứ Điều 17 khoản 2 (50 tín chỉ CLC thuộc năm thứ hai) và Điều 44 khoản 1 điểm a (ngưỡng dưới 1,40, và 1,35 < 1,40), kèm lưu ý về việc đơn vị chọn 1–2 trong 3 điều kiện cảnh báo, khớp đầy đủ với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-s09,generated,single,True,qc3626.d44.k2 qc3626.d44.k1,qc3626.d44.k2 qc3626.d44.k1 qc3626.d47.k7 qc3626.d35.k4 qc3626.d40.k2 qc3626.d36.k2 qc3626.d47.k10 qc3626.d26.k6 qc3626.d47.k4 qc3626.d3.k5 qc3626.d40.k1 qc3626.d39.k4,1.0,1.0,1.0,"Quy chế không quy định một số lần cố định. Căn cứ **Điều 44 khoản 2 điểm a**, sinh viên bị buộc thôi học khi số lần cảnh báo kết quả học tập vượt quá giới hạn do **thủ trưởng đơn vị đào tạo** quy định.
+
+Giới hạn đó được quyết định theo đơn vị. Theo **Điều 44 khoản 1**, thủ trưởng đơn vị quy định số lần cảnh báo học vụ, nhưng không quá 2 lần liên tiếp. Vì vậy, để biết cụ thể ở UET bị cảnh báo mấy lần thì bị buộc thôi học, bạn cần tra quy định của Trường Đại học Công nghệ hoặc liên hệ đơn vị quản lý đào tạo.
+
+Ngoài cảnh báo, sinh viên cũng bị buộc thôi học trong các trường hợp khác tại **Điều 44 khoản 2** (vượt thời gian tối đa được học, bị kỷ luật thi hộ lần hai hoặc bị xóa tên, không đăng ký học 2 học kỳ liên tiếp, không đăng ký học trở lại sau khi hết hạn nghỉ tạm thời).",qc3626.d44.k2 qc3626.d44.k1,,,1.0,1.0,end_turn,False,4404,707,3.632,False,0,medium,claude-haiku-5-5,2026-12-01T01:23:31+07:00,,dung,"Câu trả lời đúng với đáp án mẫu: không có số lần cố định, thủ trưởng đơn vị quy định nhưng không quá 2 lần liên tiếp (Điều 44 khoản 1), vượt giới hạn thì buộc thôi học (Điều 44 khoản 2 điểm a), và các căn cứ viện dẫn đều khớp.",z-ai/glm-5.3-flash,,v2
+dev-s09,generated,single,True,qc3626.d44.k2 qc3626.d44.k1,qc3626.d44.k2 qc3626.d44.k1 qc3626.d47.k7 qc3626.d35.k4 qc3626.d40.k2 qc3626.d36.k2 qc3626.d47.k10 qc3626.d26.k6 qc3626.d47.k4 qc3626.d3.k5 qc3626.d40.k1 qc3626.d39.k4,1.0,1.0,1.0,"Quy chế **không quy định cố định số lần cảnh báo học vụ** dẫn đến buộc thôi học. Việc này do **thủ trưởng đơn vị đào tạo** quyết định, nên với Trường Đại học Công nghệ, bạn cần xem quy định của trường để biết con số cụ thể.
+
+Căn cứ:
+- **Điều 44 khoản 2 điểm a:** Sinh viên bị buộc thôi học sau mỗi học kỳ nếu có số lần cảnh báo kết quả học tập vượt quá giới hạn do thủ trưởng đơn vị đào tạo quy định.
+- **Điều 44 khoản 1:** Thủ trưởng đơn vị đào tạo quy định số lần cảnh báo học vụ, nhưng không quá 2 lần liên tiếp.
+
+Ngoài ra, sinh viên còn bị buộc thôi học nếu vượt thời gian tối đa được phép học (Điều 44 khoản 2 điểm b).",qc3626.d44.k2 qc3626.d44.k1,,,1.0,1.0,end_turn,False,4404,578,2.921,False,1,medium,claude-haiku-5-5,2026-12-01T01:23:35+07:00,,dung,"Câu trả lời đúng khi khẳng định quy chế không nêu số lần cụ thể mà do thủ trưởng đơn vị đào tạo quy định (không quá 2 lần liên tiếp, Điều 44 khoản 1), vượt giới hạn thì buộc thôi học (Điều 44 khoản 2 điểm a), đúng căn cứ và ngưỡng của đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-s09,generated,single,True,qc3626.d44.k2 qc3626.d44.k1,qc3626.d44.k2 qc3626.d44.k1 qc3626.d47.k7 qc3626.d35.k4 qc3626.d40.k2 qc3626.d36.k2 qc3626.d47.k10 qc3626.d26.k6 qc3626.d47.k4 qc3626.d3.k5 qc3626.d40.k1 qc3626.d39.k4,1.0,1.0,1.0,"Quy chế **không quy định một số lần cụ thể**. Việc này được giao cho thủ trưởng đơn vị đào tạo.
+
+- **Số lần cảnh báo tối đa:** Thủ trưởng đơn vị đào tạo quy định số lần cảnh báo học vụ, nhưng không quá 2 lần liên tiếp (Điều 44 khoản 1).
+- **Buộc thôi học:** Sau mỗi học kỳ, sinh viên bị buộc thôi học nếu số lần bị cảnh báo kết quả học tập vượt quá giới hạn do thủ trưởng đơn vị đào tạo quy định (Điều 44 khoản 2 điểm a).
+
+Vì vậy, để biết cụ thể bị cảnh báo mấy lần thì bị buộc thôi học ở UET, bạn cần xem quy định của đơn vị đào tạo (Trường Đại học Công nghệ).",qc3626.d44.k1 qc3626.d44.k2,,,1.0,1.0,end_turn,False,4404,689,3.425,False,2,medium,claude-haiku-5-5,2026-12-01T01:23:38+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế không nêu số lần cụ thể (giao cho thủ trưởng đơn vị, không quá 2 lần liên tiếp) và nêu đủ căn cứ đúng Điều 44 khoản 1 cùng Điều 44 khoản 2 điểm a.",z-ai/glm-5.3-flash,,v2
+dev-s10,generated,multi,False,qc3626.d5.k2 qc3626.d43.k2 qc3626.d46.k1,qc3626.d5.k2 qc3626.d47.k5 qc3626.d39.k3 qc3626.d43.k2 qc3626.d26.k4 qc3626.d46.k1 qc3626.d46.k3 qc3626.d46.k2 qc3626.d37.k1 qc3626.d47.k10 qc3626.d32.k1 qc3626.d21.k1,0.6667,1.0,1.0,"**Không tính vào điểm trung bình chung tích lũy, nhưng là điều kiện bắt buộc để xét tốt nghiệp.**
+
+- **Không tính vào GPA:** Học phần GDTC là học phần điều kiện, nên kết quả đánh giá không tính vào điểm trung bình chung học kỳ, điểm trung bình chung các học phần và điểm trung bình chung tích lũy (Điều 5 khoản 2 điểm g; Điều 43 khoản 2).
+- **Bắt buộc để tốt nghiệp:** Sinh viên phải được đánh giá đạt học phần GDTC thì mới đủ điều kiện công nhận tốt nghiệp (Điều 46 khoản 1 điểm g).",qc3626.d5.k2 qc3626.d43.k2 qc3626.d46.k1,,,1.0,1.0,end_turn,False,4351,564,2.692,False,0,medium,claude-haiku-5-5,2026-12-01T01:23:42+07:00,,dung,"Câu trả lời đúng và nêu đủ hai ý chính (không tính vào TBC tích lũy, là điều kiện xét tốt nghiệp) với căn cứ Điều 5 khoản 2 điểm g, Điều 43 khoản 2 và Điều 46 khoản 1 điểm g trùng khớp đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+dev-s10,generated,multi,False,qc3626.d5.k2 qc3626.d43.k2 qc3626.d46.k1,qc3626.d5.k2 qc3626.d47.k5 qc3626.d39.k3 qc3626.d43.k2 qc3626.d26.k4 qc3626.d46.k1 qc3626.d46.k3 qc3626.d46.k2 qc3626.d37.k1 qc3626.d47.k10 qc3626.d32.k1 qc3626.d21.k1,0.6667,1.0,1.0,"**Không tính vào điểm TBC tích lũy, nhưng bắt buộc phải đạt để tốt nghiệp.**
+
+- **Không tính vào điểm TBC:** Học phần giáo dục thể chất là học phần điều kiện, nên kết quả không tính vào điểm trung bình chung học kỳ, điểm trung bình các học phần hay điểm trung bình chung tích lũy (Điều 5 khoản 2 điểm g; Điều 43 khoản 2).
+- **Bắt buộc để tốt nghiệp:** Sinh viên phải được đánh giá đạt học phần giáo dục thể chất (Điều 46 khoản 1 điểm g). Điều kiện này độc lập với điểm TBC tích lũy tối thiểu 2,00 (Điều 46 khoản 1 điểm d).
+- **Trường hợp chưa hoàn thành:** Nếu đã hết thời gian tối đa được học mà chưa hoàn thành học phần này, sinh viên có thể trở về đơn vị đào tạo hoàn thành trong thời hạn 3 năm tính từ ngày phải ngừng học để đề nghị xét tốt nghiệp (Điều 47 khoản 10).",qc3626.d5.k2 qc3626.d43.k2 qc3626.d46.k1 qc3626.d47.k10,,,1.0,0.75,end_turn,False,4351,601,3.025,False,1,medium,claude-haiku-5-5,2026-12-01T01:23:45+07:00,,dung,"Kết luận đúng và nêu đủ căn cứ chính xác (Điều 5 khoản 2 điểm g, Điều 43 khoản 2 về không tính vào TBC tích lũy; Điều 46 khoản 1 điểm g về điều kiện tốt nghiệp), các trích dẫn bổ sung không mâu thuẫn.",z-ai/glm-5.3-flash,,v2
+dev-s10,generated,multi,False,qc3626.d5.k2 qc3626.d43.k2 qc3626.d46.k1,qc3626.d5.k2 qc3626.d47.k5 qc3626.d39.k3 qc3626.d43.k2 qc3626.d26.k4 qc3626.d46.k1 qc3626.d46.k3 qc3626.d46.k2 qc3626.d37.k1 qc3626.d47.k10 qc3626.d32.k1 qc3626.d21.k1,0.6667,1.0,1.0,"**Không tính vào điểm trung bình chung tích lũy**, nhưng **cần đạt để xét tốt nghiệp**.
+
+- **Không tính vào GPA:** Kết quả đánh giá học phần giáo dục thể chất không tính vào điểm trung bình chung học kỳ, điểm trung bình các học phần và điểm trung bình chung tích lũy (Điều 43 khoản 2; Điều 5 khoản 2 điểm g).
+- **Là điều kiện tốt nghiệp:** Học phần giáo dục thể chất là học phần điều kiện. Sinh viên phải được đánh giá đạt học phần này thì mới được xét công nhận tốt nghiệp (Điều 46 khoản 1 điểm g; Điều 5 khoản 2 điểm g).
+- **Nếu chưa hoàn thành đến hết thời gian tối đa:** Trong thời hạn 3 năm kể từ ngày phải ngừng học, sinh viên có thể trở về đơn vị đào tạo hoàn thành các điều kiện còn thiếu rồi đề nghị xét tốt nghiệp (Điều 47 khoản 10).",qc3626.d43.k2 qc3626.d5.k2 qc3626.d46.k1 qc3626.d47.k10,,,1.0,0.75,end_turn,False,4351,689,3.048,False,2,medium,claude-haiku-5-5,2026-12-01T01:23:48+07:00,,dung,"Kết luận đúng và nêu đủ hai ý chính với căn cứ trùng khớp đáp án mẫu (Điều 5 khoản 2 điểm g, Điều 43 khoản 2 cho việc không tính vào điểm TBC; Điều 46 khoản 1 điểm g cho điều kiện tốt nghiệp); trích thêm Điều 47 khoản 10 không làm thay đổi kết quả.",z-ai/glm-5.3-flash,,v2
+dev-s11,generated,conditional,False,qc3626.d28.k1 qc3626.d28.k2,qc3626.d44.k1 qc3626.d28.k2 qc3626.d28.k1 qc3626.d47.k7 qc3626.d41.k5 qc3626.d27.k3 qc3626.d22.k3 qc3626.d44.k2 qc3626.d28.k3 qc3626.d40.k2 qc3626.d29.k1 qc3626.d39.k4,1.0,1.0,0.5,"**Không.** Sinh viên đang bị cảnh báo học vụ không đủ điều kiện chuyển ngành học.
+
+- **Điều 28 khoản 1 điểm d:** Điều kiện chuyển ngành là sinh viên không bị cảnh báo học tập hoặc bị xét thi hành kỷ luật. Quy chế dùng cụm ""cảnh báo học tập"" ở đây, còn Điều 44 khoản 1 dùng ""cảnh báo học vụ""; hai cụm này được hiểu là cùng một tình trạng.
+- **Điều 28 khoản 2:** Sinh viên đã học từ năm thứ hai trở lên không được xem xét chuyển ngành học.
+
+Ngoài ra, sinh viên chỉ được xét chuyển ngành khi đã hoàn thành năm học thứ nhất, có số tín chỉ tích lũy đạt khối lượng học tập chuẩn, có điểm trung bình chung các học phần từ 2,50 trở lên, và được Chủ nhiệm Khoa/Bộ môn cùng thủ trưởng đơn vị đào tạo đồng ý, trong điều kiện đơn vị còn chỉ tiêu (Điều 28 khoản 1 các điểm a, b, c, đ, e).",qc3626.d28.k1 qc3626.d44.k1 qc3626.d28.k2,,,1.0,0.6667,end_turn,False,4351,851,4.393,False,0,medium,claude-haiku-5-5,2026-12-01T01:23:51+07:00,,dung,"Kết luận đúng (không được chuyển ngành) và nêu đủ hai ý chính với căn cứ đúng: Điều 28 khoản 1 điểm d và Điều 28 khoản 2; các trích dẫn bổ sung (Điều 44, các điểm a, b, c, đ, e) không làm sai lệch.",z-ai/glm-5.3-flash,,v2
+dev-s11,generated,conditional,False,qc3626.d28.k1 qc3626.d28.k2,qc3626.d44.k1 qc3626.d28.k2 qc3626.d28.k1 qc3626.d47.k7 qc3626.d41.k5 qc3626.d27.k3 qc3626.d22.k3 qc3626.d44.k2 qc3626.d28.k3 qc3626.d40.k2 qc3626.d29.k1 qc3626.d39.k4,1.0,1.0,0.5,"**Không.** Sinh viên đang bị cảnh báo học vụ không đáp ứng điều kiện chuyển ngành.
+
+- **Điều 28 khoản 1 điểm d:** Để được xem xét chuyển ngành, sinh viên phải ""không bị cảnh báo học tập hoặc bị xét thi hành kỷ luật"". Quy chế dùng từ ""cảnh báo học tập"" ở Điều 28, còn Điều 44 khoản 1 dùng ""cảnh báo học vụ"". Hai cụm này được hiểu là cùng một việc.
+- **Điều 28 khoản 2:** Sinh viên đã học từ năm thứ hai trở lên thì không được xem xét chuyển ngành học.
+
+Ngoài ra, sinh viên phải hoàn thành năm học thứ nhất, đạt đủ điều kiện trúng tuyển của ngành muốn chuyển sang, có số tín chỉ tích lũy đạt khối lượng theo kế hoạch chuẩn, có điểm trung bình chung các học phần từ 2,50 trở lên, và được đồng ý của các đơn vị có thẩm quyền theo Điều 28 khoản 1 điểm a–e.",qc3626.d28.k1 qc3626.d44.k1 qc3626.d28.k2,qc3626.d28,,1.0,0.6667,end_turn,False,4351,716,3.856,False,1,medium,claude-haiku-5-5,2026-12-01T01:23:56+07:00,,dung,Kết luận đúng và nêu đủ hai ý chính với căn cứ chính xác: Điều 28 khoản 1 điểm d (không bị cảnh báo học tập/kỷ luật) và Điều 28 khoản 2 (không xét chuyển ngành từ năm thứ hai).,z-ai/glm-5.3-flash,,v2
+dev-s11,generated,conditional,False,qc3626.d28.k1 qc3626.d28.k2,qc3626.d44.k1 qc3626.d28.k2 qc3626.d28.k1 qc3626.d47.k7 qc3626.d41.k5 qc3626.d27.k3 qc3626.d22.k3 qc3626.d44.k2 qc3626.d28.k3 qc3626.d40.k2 qc3626.d29.k1 qc3626.d39.k4,1.0,1.0,0.5,"**Không.** Sinh viên đang bị cảnh báo học vụ không đủ điều kiện xét chuyển ngành học.
+
+Căn cứ là **Điều 28 khoản 1 điểm d**: sinh viên được xem xét chuyển ngành phải ""không bị cảnh báo học tập hoặc bị xét thi hành kỷ luật"".
+
+Ngoài ra, sinh viên chỉ được xem xét chuyển ngành khi đáp ứng đồng thời các điều kiện sau (**Điều 28 khoản 1**):
+- Đã hoàn thành năm học thứ nhất (khoản 1).
+- Đáp ứng điều kiện trúng tuyển của ngành muốn chuyển sang (điểm a).
+- Có số tín chỉ tích lũy tối thiểu bằng khối lượng theo kế hoạch học tập chuẩn (điểm b).
+- Điểm trung bình chung các học phần đạt từ 2,50 trở lên (điểm c).
+- Đơn vị đào tạo còn chỉ tiêu đối với ngành muốn chuyển đến (điểm đ).
+- Được đồng ý của Chủ nhiệm Khoa/Bộ môn và thủ trưởng đơn vị đào tạo, hoặc Giám đốc ĐHQGHN đối với đơn vị trực thuộc (điểm e).
+
+Sinh viên đã học từ năm thứ hai thì không được xem xét chuyển ngành (**Điều 28 khoản 2**).",qc3626.d28.k1 qc3626.d28.k2,,,1.0,1.0,end_turn,False,4351,805,3.959,False,2,medium,claude-haiku-5-5,2026-12-01T01:24:00+07:00,,dung,"Câu trả lời kết luận đúng, nêu căn cứ Điều 28 khoản 1 điểm d và khoản 2 như đáp án mẫu, đồng thời đủ các ý chính.",z-ai/glm-5.3-flash,,v2
