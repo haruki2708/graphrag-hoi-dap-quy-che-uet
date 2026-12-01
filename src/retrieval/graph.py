@@ -19,6 +19,8 @@ Steps (parameters in the [graph] table of configs/retrieval.toml, approved by th
    :DonViNoiDung level (a point goes to its clause). hits[u] = number of distinct edges walked whose nguon is u.
 6. Ranking: the entry units first, in vector order; then the other units by cosine + touch_weight * ln(1 + hits).
    Cut at max_units units and max_chars characters of unit text (the entry units are always kept).
+   With fill_vector (graphrag_fill only, off in [graph]) the slots left free are filled with vector rank 6.. units,
+   in vector order, stopping at the first unit that does not fit in max_chars.
 A group with no DAN_DEN at any level (53 groups, docs/weekly/w4.md 7.4) still gives its source unit: the entry
 units are always in the result, and a group reached by the walk adds its unit through the edges walked around it
 (GOM to its conditions, YEU_CAU from its procedure).
@@ -29,6 +31,8 @@ import tomllib
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+
+import numpy as np
 
 from src.kg import queries as q
 from src.kg import semantic_schema as ss
@@ -58,6 +62,7 @@ class GraphConfig:
     max_chars: int | None = 6000  # None: no character cap (graphrag_c12)
     touch_weight: float = 0.02
     triples_in_context: bool = False
+    fill_vector: bool = False  # True: free slots filled with vector-ranked units (graphrag_fill); not in [graph]
 
     @classmethod
     def from_config(cls, path: Path = RETRIEVAL_CONFIG) -> "GraphConfig":
@@ -179,9 +184,14 @@ def expand(session, entry_ids: list[str], unit_ids: set[str], cfg: GraphConfig) 
 
 
 def rank_units(entry_ids: list[str], hits: Counter, cosine: dict[str, float], lengths: dict[str, int],
-               cfg: GraphConfig) -> list[dict]:
+               cfg: GraphConfig, vector_order: list[str] | None = None) -> list[dict]:
     """Final ordered list: entry units first (vector order, always kept), then the expansion units by
-    cosine + touch_weight * ln(1 + hits), within max_units and max_chars. Each item: unit, origin, score, hits."""
+    cosine + touch_weight * ln(1 + hits), within max_units and max_chars. Each item: unit, origin, score, hits.
+    cfg.fill_vector (graphrag_fill): the slots still free are then filled with the units of vector_order (all units,
+    dense ranking) not yet in the list, in that order, under the same max_units and max_chars. A unit already in the
+    list is passed over; the fill stops at the first unit that does not fit in max_chars (unlike the expansion loop,
+    which skips it: skipping over all 192 units would pick short, unrelated units from the bottom of the ranking).
+    origin = "vector"."""
     final = [{"unit": u, "origin": "entry", "score": round(cosine.get(u, 0.0), 6), "hits": hits.get(u, 0)}
              for u in entry_ids]
     chars = sum(lengths[u] for u in entry_ids)
@@ -197,6 +207,20 @@ def rank_units(entry_ids: list[str], hits: Counter, cosine: dict[str, float], le
             continue
         final.append({"unit": u, "origin": "graph", "score": round(fused(u), 6), "hits": hits[u]})
         chars += lengths[u]
+    if cfg.fill_vector:
+        if vector_order is None:
+            raise ValueError("fill_vector needs vector_order")
+        present = {item["unit"] for item in final}
+        for u in vector_order:
+            if len(final) >= cfg.max_units:
+                break
+            if u in present:
+                continue
+            if cfg.max_chars is not None and chars + lengths[u] > cfg.max_chars:
+                break  # the fill is a contiguous run of the dense list, not a search for short units
+            final.append({"unit": u, "origin": "vector", "score": round(cosine.get(u, 0.0), 6), "hits": hits.get(u, 0)})
+            present.add(u)
+            chars += lengths[u]
     return final
 
 
@@ -240,7 +264,9 @@ class GraphRetriever:
         cosine = {uid: float(s) for uid, s in zip(self.index.unit_ids, scores)}
         entry_ids = [u for u, _ in entry]
         expansion = expand(self.session, entry_ids, self.unit_ids, cfg)
-        ranked = rank_units(entry_ids, expansion.hits, cosine, self.lengths, cfg)
+        # Same ordering as DenseIndex.search (stable argsort), so vector rank 6.. continues the entry list
+        vector_order = [self.index.unit_ids[i] for i in np.argsort(-scores, kind="stable")] if cfg.fill_vector else None
+        ranked = rank_units(entry_ids, expansion.hits, cosine, self.lengths, cfg, vector_order)
         return GraphRetrieval(question, entry, ranked, expansion, cfg)
 
     def context_units(self, result: GraphRetrieval) -> list[dict]:

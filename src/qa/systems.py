@@ -6,7 +6,9 @@ in the units put into the context:
 - rag_baseline_k12: the same with 12 units, to separate "longer context" from "graph" (owner decision 1/12/2026);
 - graphrag: the final list of src/retrieval/graph.py ([graph] table, up to 12 units; T5 PR 2);
 - graphrag_t2c: graphrag plus up to 5 units found by Text2Cypher for counting/listing questions (T5 PR 3);
-- graphrag_c12: graphrag with C12_OVERRIDES (12 units, no character cap), the fair counterpart of rag_baseline_k12.
+- graphrag_c12: graphrag with C12_OVERRIDES (12 units, no character cap), the fair counterpart of rag_baseline_k12;
+- graphrag_fill: graphrag with FILL_OVERRIDES: the slots left under 12 units / 6,000 characters are filled with
+  vector rank 6.. units, in vector order, up to the first one that does not fit.
 """
 
 from src.llm import LLMResult, complete
@@ -15,6 +17,12 @@ from src.qa.answer import SYSTEM_PROMPT, context_message, question_message
 # graphrag_c12 (T6, owner decision 1/12/2026): graphrag with the [graph] settings except these, i.e. 12 units and
 # no character cap, like rag_baseline_k12; the [graph] table itself is not changed.
 C12_OVERRIDES = {"max_units": 12, "max_chars": None}
+# graphrag_fill (T7, owner decision 1/12/2026): graphrag with the [graph] settings (12 units, 6,000 characters) whose
+# free slots are filled with dense units from rank 6 on, in vector order (units already in the list passed over),
+# stopping at the first unit that does not fit in 6,000 characters. A context with room left is not left empty
+# (design gap seen at dev-g022); the rule was fixed offline, before any answer or score.
+FILL_OVERRIDES = {"fill_vector": True}
+SYSTEM_OVERRIDES = {"graphrag_c12": C12_OVERRIDES, "graphrag_fill": FILL_OVERRIDES}
 
 RETRIEVE_FOR_METRICS = 10  # Recall@10 / MRR are computed on the top-10; the prompt gets top_k of them
 K12 = 12  # units in the context of rag_baseline_k12 (the [graph] max_units)
