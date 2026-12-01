@@ -2958,6 +2958,502 @@
         "valid_rate": 0.9979,
         "existing_rate": 1.0
       }
+    },
+    "graphrag_fill": {
+      "rows": 189,
+      "failed_rows": 0,
+      "runs": [
+        0,
+        1,
+        2
+      ],
+      "groups": {
+        "total": {
+          "n_questions": 63,
+          "judge_score": {
+            "mean": 0.9312,
+            "min": 0.9286,
+            "max": 0.9365
+          },
+          "labels": {
+            "dung": {
+              "mean": 57.0,
+              "min": 56,
+              "max": 58
+            },
+            "mot_phan": {
+              "mean": 3.3333,
+              "min": 2,
+              "max": 5
+            },
+            "sai": {
+              "mean": 2.6667,
+              "min": 2,
+              "max": 3
+            }
+          },
+          "citation_recall": {
+            "mean": 0.9503,
+            "min": 0.9474,
+            "max": 0.9518
+          },
+          "citation_precision": {
+            "mean": 0.8058,
+            "min": 0.786,
+            "max": 0.8193
+          },
+          "retrieval": {
+            "recall@5": 0.8874,
+            "recall@10": 0.9357,
+            "mrr": 0.8573,
+            "n": 57
+          }
+        },
+        "origin": {
+          "generated": {
+            "n_questions": 33,
+            "judge_score": {
+              "mean": 0.8687,
+              "min": 0.8636,
+              "max": 0.8788
+            },
+            "labels": {
+              "dung": {
+                "mean": 27.0,
+                "min": 26,
+                "max": 28
+              },
+              "mot_phan": {
+                "mean": 3.3333,
+                "min": 2,
+                "max": 5
+              },
+              "sai": {
+                "mean": 2.6667,
+                "min": 2,
+                "max": 3
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9142,
+              "min": 0.9091,
+              "max": 0.9167
+            },
+            "citation_precision": {
+              "mean": 0.7848,
+              "min": 0.754,
+              "max": 0.8091
+            },
+            "retrieval": {
+              "recall@5": 0.8056,
+              "recall@10": 0.8889,
+              "mrr": 0.8697,
+              "n": 33
+            }
+          },
+          "manual": {
+            "n_questions": 30,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 30.0,
+                "min": 30,
+                "max": 30
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.8345,
+              "min": 0.8299,
+              "max": 0.8403
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.8403,
+              "n": 24
+            }
+          }
+        },
+        "type": {
+          "conditional": {
+            "n_questions": 23,
+            "judge_score": {
+              "mean": 0.942,
+              "min": 0.9348,
+              "max": 0.9565
+            },
+            "labels": {
+              "dung": {
+                "mean": 21.0,
+                "min": 20,
+                "max": 22
+              },
+              "mot_phan": {
+                "mean": 1.3333,
+                "min": 0,
+                "max": 3
+              },
+              "sai": {
+                "mean": 0.6667,
+                "min": 0,
+                "max": 1
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9276,
+              "min": 0.9203,
+              "max": 0.9312
+            },
+            "citation_precision": {
+              "mean": 0.8408,
+              "min": 0.8181,
+              "max": 0.8609
+            },
+            "retrieval": {
+              "recall@5": 0.9239,
+              "recall@10": 0.9457,
+              "mrr": 0.8333,
+              "n": 23
+            }
+          },
+          "multi": {
+            "n_questions": 22,
+            "judge_score": {
+              "mean": 0.8636,
+              "min": 0.8636,
+              "max": 0.8636
+            },
+            "labels": {
+              "dung": {
+                "mean": 18.0,
+                "min": 18,
+                "max": 18
+              },
+              "mot_phan": {
+                "mean": 2.0,
+                "min": 2,
+                "max": 2
+              },
+              "sai": {
+                "mean": 2.0,
+                "min": 2,
+                "max": 2
+              }
+            },
+            "citation_recall": {
+              "mean": 0.947,
+              "min": 0.947,
+              "max": 0.947
+            },
+            "citation_precision": {
+              "mean": 0.7288,
+              "min": 0.7038,
+              "max": 0.7523
+            },
+            "retrieval": {
+              "recall@5": 0.803,
+              "recall@10": 0.8902,
+              "mrr": 0.8273,
+              "n": 22
+            }
+          },
+          "out_of_scope": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "citation_precision": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "retrieval": {
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null,
+              "n": 0
+            }
+          },
+          "single": {
+            "n_questions": 12,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 12.0,
+                "min": 12,
+                "max": 12
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.8796,
+              "min": 0.8611,
+              "max": 0.9028
+            },
+            "retrieval": {
+              "recall@5": 0.9722,
+              "recall@10": 1.0,
+              "mrr": 0.9583,
+              "n": 12
+            }
+          }
+        },
+        "delegated": {
+          "false": {
+            "n_questions": 52,
+            "judge_score": {
+              "mean": 0.9423,
+              "min": 0.9423,
+              "max": 0.9423
+            },
+            "labels": {
+              "dung": {
+                "mean": 47.6667,
+                "min": 47,
+                "max": 48
+              },
+              "mot_phan": {
+                "mean": 2.6667,
+                "min": 2,
+                "max": 4
+              },
+              "sai": {
+                "mean": 1.6667,
+                "min": 1,
+                "max": 2
+              }
+            },
+            "citation_recall": {
+              "mean": 0.962,
+              "min": 0.9583,
+              "max": 0.9638
+            },
+            "citation_precision": {
+              "mean": 0.7975,
+              "min": 0.7768,
+              "max": 0.8178
+            },
+            "retrieval": {
+              "recall@5": 0.8841,
+              "recall@10": 0.9438,
+              "mrr": 0.8485,
+              "n": 46
+            }
+          },
+          "true": {
+            "n_questions": 11,
+            "judge_score": {
+              "mean": 0.8788,
+              "min": 0.8636,
+              "max": 0.9091
+            },
+            "labels": {
+              "dung": {
+                "mean": 9.3333,
+                "min": 9,
+                "max": 10
+              },
+              "mot_phan": {
+                "mean": 0.6667,
+                "min": 0,
+                "max": 1
+              },
+              "sai": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9015,
+              "min": 0.9015,
+              "max": 0.9015
+            },
+            "citation_precision": {
+              "mean": 0.8404,
+              "min": 0.7879,
+              "max": 0.9091
+            },
+            "retrieval": {
+              "recall@5": 0.9015,
+              "recall@10": 0.9015,
+              "mrr": 0.8939,
+              "n": 11
+            }
+          }
+        },
+        "nhom": {
+          "v1": {
+            "n_questions": 41,
+            "judge_score": {
+              "mean": 0.9756,
+              "min": 0.9756,
+              "max": 0.9756
+            },
+            "labels": {
+              "dung": {
+                "mean": 39.0,
+                "min": 39,
+                "max": 39
+              },
+              "mot_phan": {
+                "mean": 2.0,
+                "min": 2,
+                "max": 2
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9857,
+              "min": 0.9857,
+              "max": 0.9857
+            },
+            "citation_precision": {
+              "mean": 0.8326,
+              "min": 0.8229,
+              "max": 0.8467
+            },
+            "retrieval": {
+              "recall@5": 0.9476,
+              "recall@10": 0.9643,
+              "mrr": 0.8762,
+              "n": 35
+            }
+          },
+          "v2_moi": {
+            "n_questions": 22,
+            "judge_score": {
+              "mean": 0.8485,
+              "min": 0.8409,
+              "max": 0.8636
+            },
+            "labels": {
+              "dung": {
+                "mean": 18.0,
+                "min": 17,
+                "max": 19
+              },
+              "mot_phan": {
+                "mean": 1.3333,
+                "min": 0,
+                "max": 3
+              },
+              "sai": {
+                "mean": 2.6667,
+                "min": 2,
+                "max": 3
+              }
+            },
+            "citation_recall": {
+              "mean": 0.8939,
+              "min": 0.8864,
+              "max": 0.8977
+            },
+            "citation_precision": {
+              "mean": 0.7631,
+              "min": 0.7273,
+              "max": 0.8053
+            },
+            "retrieval": {
+              "recall@5": 0.7917,
+              "recall@10": 0.8902,
+              "mrr": 0.8273,
+              "n": 22
+            }
+          }
+        }
+      },
+      "out_of_scope_dung_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_coarse_citations": 3,
+      "n_invalid_citations": 0,
+      "unstable_questions": [
+        "dev-g004",
+        "dev-g006",
+        "dev-g009"
+      ],
+      "tokens": {
+        "input": 835608,
+        "output": 165690
+      },
+      "cost_usd": 0.166406,
+      "latency_median_s": 3.834,
+      "citation_validity": {
+        "valid": 467,
+        "coarse": 3,
+        "invalid": 0,
+        "total": 470,
+        "valid_rate": 0.9936,
+        "existing_rate": 1.0
+      }
     }
   },
   "lowest": {
@@ -3779,6 +4275,151 @@
         ],
         "answer_run0": "**Em chưa đủ điều kiện về điểm.**\n\nTheo Điều 27 khoản 4 điểm a, để được xét bổ sung từ chương trình chuẩn vào chương trình chất lượng cao, sinh viên phải có **điểm trung bình chung các học phần tính đến thời điểm xét đạt tối thiểu 3,0**. Điểm TBC các học phần của em là 2,95, thấp hơn ngưỡng này. Môn F chưa học lại cũng là lý do điểm này chưa đạt.\n\nCác điều kiện khác, theo thông tin em cung cấp:\n- **Năm học:** Năm thứ hai không thuộc năm thứ nhất hoặc năm cuối, nên đáp ứng (Điều 27 khoản 4 điểm a).\n- **Tiếng Anh:** Bậc 3 đáp ứng yêu cầu \"bậc 3 trở lên\" (Điều 27 khoản 4 điểm a).\n- **Điểm các học phần tương ứng:** Điểm 7,5 tương ứng mức B (Điều 41 khoản 2 điểm a), đáp ứng yêu cầu \"từ B trở lên\". Lưu ý môn F chưa học lại phải không thuộc nhóm học phần tương ứng với chương trình chất lượng cao.\n\nNgoài ra, em còn phải đáp ứng các điều kiện khác: có tố chất, đam mê và năng lực nghiên cứu khoa học; ngành học phù hợp; hoàn thành bài kiểm tra đánh giá xét chuyển do đơn vị đào tạo quy định; tư cách đạo đức tốt. Việc xét tuyển còn phụ thuộc chỉ tiêu đã công bố (Điều 27 khoản 4 điểm a). Thủ trưởng đơn vị đào tạo tổ chức xét tuyển và quy định bài kiểm tra cụ thể, nên em cần hỏi đơn vị đào tạo của mình về nội dung bài kiểm tra và thời điểm xét."
       }
+    ],
+    "graphrag_fill": [
+      {
+        "id": "dev-g012",
+        "type": "multi",
+        "judge_score": 0.0,
+        "labels": [
+          "sai",
+          "sai",
+          "sai"
+        ],
+        "source_ids": [
+          "qc3626.d38.k6",
+          "qc3626.d41.k6",
+          "qc3626.d38.k7"
+        ],
+        "retrieved_ids": [
+          "qc3626.d38.k7",
+          "qc3626.d38.k6",
+          "qc3626.d38.k1",
+          "qc3626.d39.k2",
+          "qc3626.d41.k1",
+          "qc3626.d41.k2",
+          "qc3626.d43.k1",
+          "qc3626.d41.k3",
+          "qc3626.d21.k4",
+          "qc3626.d41.k4",
+          "qc3626.d39.k5",
+          "qc3626.d39.k1"
+        ],
+        "answer_run0": "**1. Thời hạn công bố điểm:** Chậm nhất là **15 ngày làm việc** kể từ ngày tổ chức thi kết thúc học phần (Điều 38 khoản 6).\n\n**2. Ký hiệu X:** X nghĩa là **chưa có kết quả thi kết thúc học phần** (Điều 41 khoản 2 điểm d). Khi bạn có đủ điểm thi, ký hiệu X sẽ được chuyển thành điểm chữ (Điều 41 khoản 3 điểm c).\n\n**3. Thời gian lưu bài thi:** Đề thi, đáp án và các bài thi kết thúc học phần phải được bảo quản và lưu trữ **ít nhất hai năm** kể từ ngày thi (Điều 38 khoản 7). Bảng điểm bộ phận, danh sách thi và bảng tổng hợp điểm học phần (file điện tử) được lưu trữ vĩnh viễn (Điều 38 khoản 7).\n\nQuy chế không quy định thủ tục cụ thể để sinh viên xin xem lại bài thi."
+      },
+      {
+        "id": "dev-g016",
+        "type": "multi",
+        "judge_score": 0.0,
+        "labels": [
+          "sai",
+          "sai",
+          "sai"
+        ],
+        "source_ids": [
+          "qc3626.d25.k3",
+          "qc3626.d25.k4",
+          "qc3626.d17.k1"
+        ],
+        "retrieved_ids": [
+          "qc3626.d25.k2",
+          "qc3626.d47.k6",
+          "qc3626.d17.k1",
+          "qc3626.d26.k7",
+          "qc3626.d25.k4",
+          "qc3626.d26.k5",
+          "qc3626.d25.k1",
+          "qc3626.d26.k6",
+          "qc3626.d26.k1",
+          "qc3626.d47.k5",
+          "qc3626.d27.k3"
+        ],
+        "answer_run0": "**1. Thời gian khóa học**\n- Thời gian thiết kế của khóa học văn bằng thứ hai do **thủ trưởng đơn vị đào tạo quy định cho từng sinh viên**, dựa trên khối lượng kiến thức đã tích lũy và kết quả học tập được bảo lưu. Thời gian này không vượt quá thời gian thiết kế của chương trình chính quy tương ứng (Điều 17 khoản 1 điểm c).\n- Thời gian tối đa để hoàn thành khóa học không vượt quá 2 lần thời gian theo kế hoạch học tập chuẩn toàn khóa (Điều 17 khoản 1 điểm d).\n- Văn bằng thứ hai theo hình thức vừa làm vừa học dành cho người đã có bằng đại học (Điều 25 khoản 1). Với hình thức này, thời gian theo kế hoạch học tập chuẩn toàn khóa dài hơn tối thiểu 20% so với hình thức chính quy (Điều 17 khoản 1 điểm b).\n\n**2. Các học phần được bảo lưu**\nQuy chế xác định nguyên tắc bảo lưu theo mức độ tương đương nội dung với chương trình mới (Điều 25 khoản 2):\n- Từ 80% trở lên tương đương, và điểm đạt từ D trở lên: được bảo lưu kết quả.\n- Từ 50% đến dưới 80% tương đương: không được bảo lưu, nhưng có thể tự học và dự thi để lấy điểm.\n- Dưới 50% tương đương hoặc chưa học: phải dự học mới được dự thi theo quy định chung.\n\nQuy chế không nêu cụ thể cá nhân hay bộ phận nào ra quyết định công nhận từng học phần được bảo lưu. Theo Điều 25 khoản 4, đơn vị đào tạo phải công bố công khai tiêu chí và quy trình công nhận giá trị chuyển đổi kết quả học tập và khối lượng kiến thức được miễn trừ trước khi tổ chức đào tạo.\n\n**3. Nơi xem tiêu chí công nhận**\nTheo Điều 25 khoản 4, tiêu chí và quy trình này được công bố **trên trang thông tin điện tử của đơn vị đào tạo** mà em đăng ký học. Em nên tra cứu tại đó hoặc hỏi trực tiếp đơn vị đào tạo để biết quy trình cụ thể."
+      },
+      {
+        "id": "dev-g006",
+        "type": "conditional",
+        "judge_score": 0.1667,
+        "labels": [
+          "sai",
+          "sai",
+          "mot_phan"
+        ],
+        "source_ids": [
+          "qc3626.d42.k3",
+          "qc3626.d42.k5",
+          "qc3626.d43.k1",
+          "qc3626.d43.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d17.k2",
+          "qc3626.d21.k1",
+          "qc3626.d43.k1",
+          "qc3626.d5.k2",
+          "qc3626.d43.k2",
+          "qc3626.d41.k2",
+          "qc3626.d45.k2",
+          "qc3626.d5.k1",
+          "qc3626.d21.k4"
+        ],
+        "answer_run0": "**TBC học kỳ 1: 2,31**\n\nCách tính (Điều 43 khoản 2): quy đổi điểm chữ sang điểm số (Điều 43 khoản 1), rồi lấy tổng (điểm × số tín chỉ) chia cho tổng số tín chỉ:\n\n| Học phần | Tín chỉ | Điểm chữ | Điểm số | Tích |\n|---|---|---|---|---|\n| Giải tích 3 | 3 | A | 3,7 | 11,1 |\n| Lập trình | 4 | B | 3,0 | 12,0 |\n| Vật lý | 3 | F | 0 | 0 |\n| **Tổng** | **10** | | | **23,1** |\n\nTBC học kỳ = 23,1 / 10 = **2,31**\n\nGiáo dục thể chất (1 tín chỉ, A+) không được tính vào điểm trung bình (Điều 5 khoản 2 điểm g; Điều 43 khoản 2).\n\n**TBC tích lũy: 2,31**, vì đây là học kỳ đầu tiên nên hai chỉ số bằng nhau. Cách tính này giả định học phần F vẫn được đưa vào tổng số học phần từ đầu khóa (Điều 43 khoản 2). Quy chế không nêu rõ trường hợp này, nên nếu cần xác nhận chính xác, bạn nên hỏi đơn vị đào tạo.\n\nLưu ý: Vật lý bị F. Nếu đây là học phần bắt buộc, bạn phải đăng ký học lại (Điều 21 khoản 4 điểm a). Nếu là học phần tự chọn có điều kiện, bạn có thể học lại hoặc chọn học phần khác cùng khối kiến thức để thay thế (Điều 21 khoản 4 điểm b)."
+      },
+      {
+        "id": "dev-s04",
+        "type": "multi",
+        "judge_score": 0.5,
+        "labels": [
+          "mot_phan",
+          "mot_phan",
+          "mot_phan"
+        ],
+        "source_ids": [
+          "qc3626.d5.k2",
+          "qc3626.d21.k2",
+          "qc3626.d41.k2",
+          "qc3626.d42.k5"
+        ],
+        "retrieved_ids": [
+          "qc3626.d5.k2",
+          "qc3626.d32.k1",
+          "qc3626.d43.k2",
+          "qc3626.d37.k1",
+          "qc3626.d41.k2",
+          "qc3626.d21.k1",
+          "qc3626.d46.k3",
+          "qc3626.d47.k5",
+          "qc3626.d21.k5",
+          "qc3626.d23.k1",
+          "qc3626.d43.k1"
+        ],
+        "answer_run0": "Các học phần sau không được tính vào điểm trung bình chung tích lũy:\n\n1. **Học phần điều kiện**: gồm học phần giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ. Kết quả các học phần này không tính vào điểm trung bình chung học kỳ, điểm trung bình chung các học phần và điểm trung bình chung tích lũy, nhưng vẫn là điều kiện để xét tốt nghiệp (Điều 5 khoản 2 điểm g; Điều 43 khoản 2).\n\n2. **Học phần đạt không phân mức (điểm P)**: áp dụng cho các học phần chỉ yêu cầu đạt, không tính vào điểm trung bình học tập (Điều 41 khoản 2 điểm b).\n\nLưu ý: Điều 43 khoản 2 chỉ nêu rõ giáo dục quốc phòng - an ninh và giáo dục thể chất, còn kỹ năng bổ trợ được nêu tại Điều 5 khoản 2 điểm g."
+      },
+      {
+        "id": "dev-s05",
+        "type": "multi",
+        "judge_score": 0.5,
+        "labels": [
+          "mot_phan",
+          "mot_phan",
+          "mot_phan"
+        ],
+        "source_ids": [
+          "qc3626.d46.k1",
+          "qc3626.d13.k3"
+        ],
+        "retrieved_ids": [
+          "qc3626.d46.k1",
+          "qc3626.d46.k2",
+          "qc3626.d27.k4",
+          "qc3626.d26.k7",
+          "qc3626.d27.k1",
+          "qc3626.d47.k1",
+          "qc3626.d47.k10",
+          "qc3626.d27.k3",
+          "qc3626.d47.k2"
+        ],
+        "answer_run0": "Sinh viên chương trình đào tạo chất lượng cao được xét tốt nghiệp khi đáp ứng đủ các điều kiện sau (Điều 46 khoản 1):\n\n- **Thời gian học:** Học trong thời gian học tập tối đa của khóa học (Điều 46 khoản 1 điểm a).\n- **Không bị truy cứu trách nhiệm hình sự:** Đến thời điểm xét tốt nghiệp, sinh viên không đang trong thời gian bị truy cứu trách nhiệm hình sự (Điều 46 khoản 1 điểm b).\n- **Tín chỉ:** Tích lũy đủ số tín chỉ quy định trong chương trình đào tạo (Điều 46 khoản 1 điểm c).\n- **Điểm trung bình chung tích lũy:** Đạt từ **2,50 trở lên**. Đây là ngưỡng cao hơn so với mức 2,00 của chương trình chuẩn (Điều 46 khoản 1 điểm d).\n- **Ngoại ngữ:** Đạt trình độ ngoại ngữ theo Điều 13 khoản 3 (Điều 46 khoản 1 điểm đ).\n- **Học phần chuyên môn đặc thù:** Đáp ứng yêu cầu về kết quả học tập đối với một số học phần chuyên môn đặc thù theo quy định bằng văn bản của Đại học Quốc gia Hà Nội và đơn vị đào tạo (Điều 46 khoản 1 điểm e).\n- **Học phần giáo dục:** Đạt các học phần giáo dục quốc phòng - an ninh, giáo dục thể chất và kỹ năng bổ trợ (Điều 46 khoản 1 điểm g).\n- **Đơn đề nghị (nếu có):** Nếu đủ điều kiện tốt nghiệp sớm hoặc muộn so với thời gian thiết kế của khóa học, sinh viên nộp đơn gửi Phòng Đào tạo (Điều 46 khoản 1 điểm h).\n\n**Trường hợp không đủ điều kiện:** Sinh viên không đủ điều kiện tốt nghiệp chương trình tài năng, chất lượng cao sẽ được quy đổi điểm theo Điều 22 để xem xét công nhận tốt nghiệp và cấp bằng đại học chính quy hệ chuẩn của ngành tương ứng (Điều 46 khoản 2).\n\nQuy chế không quy định chi tiết các học phần chuyên môn đặc thù tại điểm e; nội dung này do Đại học Quốc gia Hà Nội và đơn vị đào tạo quy định bằng văn bản."
+      }
     ]
   },
   "system_dates": {
@@ -3787,7 +4428,8 @@
     "rag_baseline_k12": "2026-12-01",
     "graphrag": "2026-12-01",
     "graphrag_t2c": "2026-12-01",
-    "graphrag_c12": "2026-12-01"
+    "graphrag_c12": "2026-12-01",
+    "graphrag_fill": "2026-12-01"
   },
   "question_set": "v2",
   "questions_file": "data/eval/questions_v2_dev.jsonl"

@@ -1,7 +1,7 @@
 # PLAN — GraphRAG hỏi đáp quy chế đào tạo UET
 
 > Bản kế hoạch dành cho Claude Code. Tiến độ và quyết định được theo dõi chính trên Notion của chủ dự án.
-> Cập nhật lần cuối: 01/12/2026 (mục 5a: lịch thực tế theo phương án A — dự án trễ, bỏ thêm văn bản và LightRAG; mục 2, 3 sửa theo). Trước đó: 10/11/2026 (#2: chốt trích xuất KG bằng Haiku 5.5); 03/11/2026 (T4: tiêu chí "Xong khi" và định nghĩa bộ ba đúng ở mục 5). Trước đó: 27/10/2026 (chốt #10 bộ câu hỏi; schema S1, S2, Q11 = B: vector index trên `:DonViNoiDung`, trường câu hỏi mới; #2: quy tắc căn cứ cho giám khảo, 2 phiên bản prompt; 1/11: giám khảo chính thức = GLM + prompt v2). Khi chủ dự án chốt một quyết định ở mục 4, sửa file này trước rồi mới code theo.
+> Cập nhật lần cuối: 01/12/2026 (T7: hệ `graphrag_fill`, **đóng băng cấu hình truy xuất và 7 hệ**, T9 chạy `test` cho cả 7 hệ — mục 3, 5a, 6). Trước đó cùng ngày: mục 5a lịch thực tế theo phương án A — dự án trễ, bỏ thêm văn bản và LightRAG; mục 2, 3 sửa theo. Trước đó: 10/11/2026 (#2: chốt trích xuất KG bằng Haiku 5.5); 03/11/2026 (T4: tiêu chí "Xong khi" và định nghĩa bộ ba đúng ở mục 5). Trước đó: 27/10/2026 (chốt #10 bộ câu hỏi; schema S1, S2, Q11 = B: vector index trên `:DonViNoiDung`, trường câu hỏi mới; #2: quy tắc căn cứ cho giám khảo, 2 phiên bản prompt; 1/11: giám khảo chính thức = GLM + prompt v2). Khi chủ dự án chốt một quyết định ở mục 4, sửa file này trước rồi mới code theo.
 
 ## 1. Mục tiêu
 
@@ -35,10 +35,14 @@ Luồng B — hỏi đáp (mỗi câu hỏi):
 2. Mở rộng 1–2 bước theo cạnh trên đồ thị; Text2Cypher cho câu hỏi đếm/liệt kê.
 3. `src/qa/`: LLM sinh câu trả lời từ ngữ cảnh đã gom, kèm trích dẫn mã khoản.
 
-Ba hệ để so sánh (cùng LLM, cùng prompt sinh câu trả lời):
+Các hệ để so sánh (cùng LLM, cùng prompt sinh câu trả lời; danh sách chốt và **đóng băng 1/12/2026**, `docs/weekly/w6.md` mục 12):
 - `llm_only`: LLM không có tài liệu.
-- `rag_baseline`: chỉ vector index trên `:DonViNoiDung` → sinh câu trả lời.
-- `graphrag`: luồng B đầy đủ (hybrid vector + đồ thị).
+- `rag_baseline`: chỉ vector index trên `:DonViNoiDung` (top 5) → sinh câu trả lời.
+- `rag_baseline_k12`: như trên với 12 đơn vị, để tách "ngữ cảnh dài hơn" khỏi "đồ thị" (T5).
+- `graphrag`: luồng B đầy đủ (5 đơn vị vào từ vector + mở rộng đồ thị; trần 12 đơn vị, 6.000 ký tự).
+- `graphrag_t2c`: `graphrag` + Text2Cypher cho câu đếm/liệt kê (T5 PR 3).
+- `graphrag_c12`: `graphrag` với 12 đơn vị, không trần ký tự (đối chứng cỡ ngữ cảnh với `rag_baseline_k12`, T6).
+- `graphrag_fill`: `graphrag`, chỗ trống (dưới 12 đơn vị, trong trần 6.000 ký tự) lấp bằng đơn vị vector hạng 6 trở đi theo thứ tự vector, dừng ở đơn vị đầu tiên không vừa (T7).
 - ~~(tùy chọn) `lightrag`: LightRAG đóng gói sẵn.~~ Bỏ (phương án A, 23/11/2026): không chạy LightRAG.
 
 ## 4. Quyết định kỹ thuật
@@ -85,9 +89,9 @@ Bảng trên là lịch gốc, giữ để đối chiếu. Thực tế T4 trễ 
 | T4 Lớp ngữ nghĩa | 7–13/11 | Khép **1/12**; còn chủ dự án chấm 30 bộ ba + chụp ảnh đồ thị con | `docs/weekly/w4.md` |
 | T5 Pipeline GraphRAG | 14–20/11 | Bắt đầu **1/12**, xong càng sớm càng tốt | Giữ nguyên nội dung: điểm vào vector, mở rộng 1–2 bước (dùng quy tắc kế thừa hệ quả qua nhóm cha OR, schema 2.3/2.4), Text2Cypher, hybrid |
 | T6 Số liệu so sánh | 21–27/11 | Bộ câu hỏi v2 trước **~10/12** (câu `test` mới do chủ dự án tự soạn); chạy các hệ trên dev **dời vào T7** | |
-| T7 Phân tích lỗi | 28/11–4/12 | Gộp với số liệu T6; vòng sửa lỗi **rút gọn**; không thêm văn bản, không LightRAG | Nếu T5 trễ tiếp: cắt vòng sửa lỗi, không cắt T8 |
+| T7 Phân tích lỗi | 28/11–4/12 | Gộp với số liệu T6; vòng sửa lỗi **rút gọn**; không thêm văn bản, không LightRAG. **1/12/2026: sau `graphrag_fill`, đóng băng toàn bộ cấu hình truy xuất và các hệ** (`docs/weekly/w6.md` mục 12) | Nếu T5 trễ tiếp: cắt vòng sửa lỗi, không cắt T8 |
 | T8 Demo, đóng băng code | 5–11/12 | **Giữ nguyên** | |
-| T9 Chạy `test` một lần | 12–18/12 | Giữ nguyên | |
+| T9 Chạy `test` một lần | 12–18/12 | Giữ nguyên. Chạy `test` v2 cho **tất cả 7 hệ** (`llm_only`, `rag_baseline`, `rag_baseline_k12`, `graphrag`, `graphrag_t2c`, `graphrag_c12`, `graphrag_fill`), **mỗi hệ đúng một lần**, báo kết quả của **cả 7 hệ**, **không chọn hệ trước** | Cấu hình đóng băng 1/12/2026; "một lần" = một lượt đánh giá với `--runs 3` như trên dev (#2) — chờ chủ dự án xác nhận |
 | T10 Nộp | 19–25/12 | **Giữ nguyên 25/12** | |
 
 Ngày bắt đầu/kết thúc cụ thể của T6–T7 theo lịch mới chưa chốt; chủ dự án cập nhật khi T5 xong. Claude Code: báo ngay khi một việc T5 có nguy cơ kéo quá 3 ngày.
@@ -102,6 +106,7 @@ Ngày bắt đầu/kết thúc cụ thể của T6–T7 theo lịch mới chưa 
 - Nguồn gốc câu và tách dev/test (quyết định #10): `test` do chủ dự án tự soạn (`origin: manual`), khóa từ lúc tách, chỉ chạy ở T9; không dùng LLM sinh câu hỏi; câu `generated` là 11 câu thử ở `docs/schema_v1.md` mục 3, chỉ vào `dev` (nếu sau này có câu LLM sinh cũng chỉ vào `dev`). Kết quả trên `dev` báo tách theo `origin`.
 - Câu trả lời: độ chính xác (so đáp án, có thể LLM-as-judge), faithfulness, trích dẫn đúng, từ chối đúng với `out_of_scope`.
 - Chỉ chỉnh prompt/tham số trên `dev`. `test` chỉ chạy ở T9.
+- **Đóng băng (1/12/2026, sau `graphrag_fill`):** cấu hình truy xuất (`configs/retrieval.toml`, `src/retrieval/`), các hệ (`src/qa/`: `systems.py`, `SYSTEM_PROMPT`, trích dẫn), vai `answer` và `judge` trong `configs/llm.toml`, prompt giám khảo v2 không đổi nữa. Ở T9 chạy `test` cho cả 7 hệ ở mục 3, mỗi hệ đúng một lần, báo hết, không chọn hệ trước. Chi tiết và mã commit tham chiếu: `docs/weekly/w6.md` mục 12.
 - Mọi kết quả lưu `eval/results/<ngày>_<hệ>_<split>.csv` kèm commit hash và cấu hình.
 
 ## 7. Cấu trúc thư mục
