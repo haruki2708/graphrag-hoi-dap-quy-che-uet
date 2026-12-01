@@ -101,6 +101,31 @@ class RecordRuleTests(unittest.TestCase):
         self.assertTrue(any("generated question in test" in e
                             for e in self.errors(split="test", origin="generated")))
 
+    def test_generated_in_test_allowed_from_v2_only(self):
+        from pathlib import Path
+
+        rec = record(split="test", origin="generated")
+        self.assertFalse(val.generated_allowed_in_test(Path("questions_v1_test.jsonl")))
+        self.assertTrue(val.generated_allowed_in_test(Path("questions_v2_test.jsonl")))
+        self.assertFalse(val.generated_allowed_in_test(Path("other.jsonl")))
+        self.assertEqual(val.check_record(rec, "test", UNITS, allow_generated_test=True), [])
+
+
+class QuestionFilesV2Tests(unittest.TestCase):
+    """The v2 files start with the exact bytes of the v1 files and pass validation."""
+
+    def test_v1_prefix_and_validation(self):
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1] / "data" / "eval"
+        for split in ("test", "dev"):
+            v1, v2 = (root / f"questions_v1_{split}.jsonl").read_bytes(), (root / f"questions_v2_{split}.jsonl").read_bytes()
+            self.assertEqual(v2[:len(v1)], v1, split)
+        errors, _, by_split = val.validate([root / "questions_v2_test.jsonl", root / "questions_v2_dev.jsonl"],
+                                           val.load_unit_ids())
+        self.assertEqual(errors, [])
+        self.assertEqual((len(by_split["test"]), len(by_split["dev"])), (28, 63))
+
 
 class CrossCheckTests(unittest.TestCase):
     def test_duplicate_ids_across_files(self):
