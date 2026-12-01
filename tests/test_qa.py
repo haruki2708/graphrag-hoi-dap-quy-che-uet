@@ -378,6 +378,15 @@ class GraphragC12Tests(unittest.TestCase):
         self.assertEqual(seen[0][0], SYSTEM_PROMPT)
         self.assertIn("graphrag_c12", run_eval.SYSTEMS)
 
+    def test_graphrag_fill_uses_the_graphrag_call(self):
+        capture, seen = capturing()
+        retriever = FakeRetriever(ids("d44.k1", "d17.k2"))
+        rows = run_eval.evaluate("graphrag_fill", [question()], 1, None, UNITS, ARTICLES, complete_fn=capture,
+                                 retriever=retriever, graph_records={})
+        self.assertEqual(rows[0]["retrieved_ids"], ids("d44.k1", "d17.k2"))
+        self.assertEqual(seen[0][0], SYSTEM_PROMPT)
+        self.assertIn("graphrag_fill", run_eval.GRAPH_SYSTEMS)
+
 
 if __name__ == "__main__":
     unittest.main()

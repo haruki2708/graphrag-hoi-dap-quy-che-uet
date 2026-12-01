@@ -395,5 +395,70 @@ class NoCharCapTests(unittest.TestCase):
         self.assertEqual(gr.GraphConfig.from_config().max_chars, 6000)  # the [graph] table is unchanged
 
 
+class VectorFillTests(unittest.TestCase):
+    """graphrag_fill: free slots under max_units / max_chars are filled with vector-ranked units, in vector order."""
+    ENTRY = ["e1", "e2"]
+    HITS = Counter({"g1": 2, "g2": 1})
+    COSINE = {"e1": 0.9, "e2": 0.8, "v1": 0.7, "g1": 0.65, "v2": 0.6, "big": 0.55, "v3": 0.5, "g2": 0.4, "v4": 0.3}
+    ORDER = ["e1", "e2", "v1", "g1", "v2", "big", "v3", "g2", "v4"]  # COSINE in decreasing order
+    LENGTHS = {u: 100 for u in COSINE} | {"big": 5000}
+
+    def rank(self, **cfg):
+        return gr.rank_units(self.ENTRY, self.HITS, self.COSINE, self.LENGTHS, gr.GraphConfig(**cfg), self.ORDER)
+
+    def test_graph_list_is_a_prefix_then_vector_order(self):
+        plain = self.rank(max_units=7, max_chars=1000)
+        filled = self.rank(max_units=7, max_chars=1000, fill_vector=True)
+        self.assertEqual([r["unit"] for r in plain], ["e1", "e2", "g1", "g2"])
+        self.assertEqual(filled[:4], plain)
+        # g1 (already in the list) is passed over; big does not fit in max_chars and ends the fill
+        self.assertEqual([r["unit"] for r in filled], ["e1", "e2", "g1", "g2", "v1", "v2"])
+        self.assertEqual([r["origin"] for r in filled[4:]], ["vector"] * 2)
+
+    def test_no_fill_when_full_or_off(self):
+        self.assertEqual(len(self.rank(max_units=4, max_chars=6000, fill_vector=True)), 4)
+        self.assertEqual(self.rank(max_units=12, max_chars=6000), self.rank(max_units=12, max_chars=6000,
+                                                                              fill_vector=False))
+
+    def test_char_cap_holds(self):
+        filled = self.rank(max_units=12, max_chars=550, fill_vector=True)
+        self.assertLessEqual(sum(self.LENGTHS[r["unit"]] for r in filled), 550)
+        self.assertEqual([r["unit"] for r in filled], ["e1", "e2", "g1", "g2", "v1"])
+
+    def test_present_units_passed_over_and_max_units_cut(self):
+        lengths = self.LENGTHS | {"big": 100}
+        filled = gr.rank_units(self.ENTRY, self.HITS, self.COSINE, lengths,
+                               gr.GraphConfig(max_units=8, max_chars=6000, fill_vector=True), self.ORDER)
+        # g1 and g2 are graph units: passed over in the vector order, v4 cut by max_units
+        self.assertEqual([r["unit"] for r in filled], ["e1", "e2", "g1", "g2", "v1", "v2", "big", "v3"])
+
+    def test_fill_needs_vector_order(self):
+        with self.assertRaises(ValueError):
+            gr.rank_units(self.ENTRY, self.HITS, self.COSINE, self.LENGTHS, gr.GraphConfig(fill_vector=True))
+
+    def test_retriever_fills_from_dense_order(self):
+        ids = sorted(UNIT_IDS)
+        units = [{"id": uid, "text": "x" * 100, "heading": uid} for uid in ids]
+        scores = {uid: 0.1 - i / 1000 for i, uid in enumerate(ids)} | {U("d44.k1"): 0.9, U("d28.k1"): 0.8}
+        index = FakeIndex(units, scores)
+        session = FakeGraphSession(FakeGraph(*fixture()))
+        plain = gr.GraphRetriever(index, session, gr.GraphConfig(k_entry=2)).retrieve("q")
+        filled = gr.GraphRetriever(index, session, gr.GraphConfig(k_entry=2, fill_vector=True)).retrieve("q")
+        self.assertEqual(filled.units[:len(plain.units)], plain.units)
+        extra = filled.units[len(plain.units):]
+        dense = [u for u, _ in index.search("q", len(ids)) if u not in plain.units]
+        self.assertEqual(extra, dense[:len(extra)])
+        self.assertEqual(len(filled.units), min(12, len(ids)))
+
+    def test_fill_overrides(self):
+        import dataclasses
+
+        from src.qa import systems
+
+        cfg = dataclasses.replace(gr.GraphConfig.from_config(), **systems.SYSTEM_OVERRIDES["graphrag_fill"])
+        self.assertEqual((cfg.max_units, cfg.max_chars, cfg.fill_vector), (12, 6000, True))
+        self.assertFalse(gr.GraphConfig.from_config().fill_vector)  # graphrag itself does not fill
+
+
 if __name__ == "__main__":
     unittest.main()
