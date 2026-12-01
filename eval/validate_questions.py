@@ -2,11 +2,13 @@
 
 Run from the repo root:
     python eval/validate_questions.py                                  # both v1 files
+    python eval/validate_questions.py data/eval/questions_v2_test.jsonl data/eval/questions_v2_dev.jsonl
     python eval/validate_questions.py data/eval/questions_v1_dev.jsonl  # one file
 
-Checks every record, then cross-file rules (unique ids, no generated question in test, test-dev
-overlap). Prints counts, ids and unit codes only - never question or answer text (test-split rule).
-Exits with code 1 if any error is found.
+Checks every record, then cross-file rules (unique ids, test-dev overlap). The version comes from the file name
+(questions_v<N>_<split>.jsonl). "No generated question in test" holds for v1 only: from v2 on, test may hold
+generated questions (PLAN #10, changed 1/12/2026). Prints counts, ids and unit codes only - never question or
+answer text (test-split rule). Exits with code 1 if any error is found.
 """
 
 import json
@@ -38,12 +40,23 @@ def load_unit_ids(path: Path = PROCESSED_JSON) -> set[str]:
     return {u["id"] for u in json.loads(path.read_text(encoding="utf-8"))["units"]}
 
 
+def file_version(path: Path) -> int | None:
+    match = re.search(r"questions_v(\d+)_", path.name)
+    return int(match.group(1)) if match else None
+
+
+def generated_allowed_in_test(path: Path) -> bool:
+    """PLAN #10: v1 test is manual only; v2 test may hold generated questions."""
+    version = file_version(path)
+    return version is not None and version >= 2
+
+
 def expected_split(path: Path) -> str | None:
     match = re.search(r"_(test|dev)\.jsonl$", path.name)
     return match.group(1) if match else None
 
 
-def check_record(rec: dict, split: str | None, unit_ids: set[str]) -> list[str]:
+def check_record(rec: dict, split: str | None, unit_ids: set[str], allow_generated_test: bool = False) -> list[str]:
     """Errors for one record; messages carry ids and codes only."""
     qid = rec.get("id", "?")
     errors = [f"{qid}: missing key {k!r}" for k in REQUIRED_KEYS if k not in rec]
@@ -61,7 +74,7 @@ def check_record(rec: dict, split: str | None, unit_ids: set[str]) -> list[str]:
         errors.append(f"{qid}: origin {rec['origin']!r} not in {ORIGINS}")
     if not isinstance(rec["delegated"], bool):
         errors.append(f"{qid}: delegated must be a bool")
-    if rec["split"] == "test" and rec["origin"] == "generated":
+    if rec["split"] == "test" and rec["origin"] == "generated" and not allow_generated_test:
         errors.append(f"{qid}: generated question in test")
 
     sources, points = rec["source_ids"], rec["ref_points"]
@@ -150,7 +163,8 @@ def validate(files: list[Path], unit_ids: set[str]) -> tuple[list[str], dict, di
             if not isinstance(rec, dict):
                 errors.append(f"{path.name}:{lineno}: not a JSON object")
                 continue
-            errors += [f"{path.name}: {msg}" for msg in check_record(rec, split, unit_ids)]
+            errors += [f"{path.name}: {msg}" for msg in check_record(rec, split, unit_ids,
+                                                                     generated_allowed_in_test(path))]
             records.append(rec)
         by_split[split or path.stem] = records
     cross_errors, overlap = cross_checks(by_split)

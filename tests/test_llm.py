@@ -233,7 +233,8 @@ class RoleConfigTests(unittest.TestCase):
         for name in ("answer", "extract", "judge"):
             self.assertIsNone(config.role(name).max_retries, name)  # global [retry].max_retries applies
         self.assertEqual(config.retry.max_retries, 6)
-        self.assertEqual((config.role("answer").timeout_s, config.role("judge").timeout_s), (120.0, 90.0))
+        # judge timeout 90 -> 180 s on 1/12/2026 (owner decision, docs/weekly/w5.md)
+        self.assertEqual((config.role("answer").timeout_s, config.role("judge").timeout_s), (120.0, 180.0))
 
     def test_role_max_retries_overrides_global(self):
         cfg = make_config()

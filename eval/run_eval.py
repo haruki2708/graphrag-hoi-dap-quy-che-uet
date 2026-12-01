@@ -30,6 +30,7 @@ from dotenv import load_dotenv  # noqa: E402
 load_dotenv(REPO_ROOT / ".env")  # HF_HOME before any HuggingFace import
 
 import argparse  # noqa: E402
+import hashlib  # noqa: E402
 import csv  # noqa: E402
 import json  # noqa: E402
 import subprocess  # noqa: E402
@@ -236,8 +237,10 @@ def graph_reference_check(records: dict, path: Path) -> dict:
     if not path.exists():
         return {"file": path.name, "exists": False}
     ref = json.loads(path.read_text(encoding="utf-8"))["questions"]
-    same = sum(ref.get(qid, {}).get("units") == rec["units"] for qid, rec in records.items())
-    return {"file": path.name, "exists": True, "same_units": same, "questions": len(records)}
+    common = [qid for qid in records if qid in ref]  # questions added after the reference run are not compared
+    same = sum(ref[qid]["units"] == records[qid]["units"] for qid in common)
+    return {"file": path.name, "exists": True, "same_units": same, "questions": len(common),
+            "not_in_reference": len(records) - len(common)}
 
 
 def t2c_summary(records: dict) -> dict:
@@ -272,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--overwrite", action="store_true", help="replace existing result files")
     parser.add_argument("--max-cost", type=float, default=1.0,
                         help="stop when new answer calls in this invocation cost more than this (USD)")
+    parser.add_argument("--question-set", choices=sorted(rm.QUESTION_SETS), default="v1",
+                        help="dev question set (PLAN #10); v2 result files are named <date>_<system>_dev_qv2.*")
     parser.add_argument("--estimate", action="store_true",
                         help="count prompt tokens (count_tokens endpoint) and estimate the cost; no answer call, no file")
     parser.add_argument("--graph-reference", type=Path,
@@ -288,12 +293,13 @@ def main(argv: list[str] | None = None) -> int:
     effort = args.effort or default_effort
     now = datetime.now(VN_TZ)
     suffix = f"_{effort}" if effort != default_effort else ""
-    stem = f"{now:%Y-%m-%d}_{args.system}{suffix}_dev"
+    stem = f"{now:%Y-%m-%d}_{args.system}{suffix}_dev{rm.question_set_suffix(args.question_set)}"
     existing = [p.name for p in (RESULTS_DIR / f"{stem}.csv", RESULTS_DIR / f"{stem}.json") if p.exists()]
     if existing and not args.overwrite and not args.estimate:
         print(f"LỖI: đã có {existing}; không ghi đè (dùng --overwrite nếu muốn thay).", file=sys.stderr)
         return 2
-    questions = select(rm.load_dev_questions(), args.ids, args.limit)
+    questions_path = rm.QUESTION_SETS[args.question_set]
+    questions = select(rm.load_dev_questions(questions_path), args.ids, args.limit)
     print(f"[{args.system}] effort={effort} | {len(questions)} câu × {args.runs} lượt = "
           f"tối đa {len(questions) * args.runs} lời gọi answer (lời gọi đã có trong cache không tính phí)")
 
@@ -358,7 +364,10 @@ def main(argv: list[str] | None = None) -> int:
     write_csv(RESULTS_DIR / f"{stem}.csv", rows)
     meta = {
         "run_at": now.isoformat(timespec="seconds"), "git_commit": git_commit(), "system": args.system,
-        "split": "dev", "question_ids": [q["id"] for q in questions], "runs": args.runs, "effort": effort,
+        "split": "dev", "question_set": args.question_set,
+        "questions_file": questions_path.relative_to(REPO_ROOT).as_posix(),
+        "questions_sha256": hashlib.sha256(questions_path.read_bytes()).hexdigest(),
+        "question_ids": [q["id"] for q in questions], "runs": args.runs, "effort": effort,
         "answer_role": answer_cfg, "retrieval_config": (tomllib.loads(RETRIEVAL_CONFIG.read_text(encoding="utf-8"))
                                                        if args.system in RETRIEVAL_SYSTEMS else None),
         "context_units": {"rag_baseline": "top_k of [dense]", "rag_baseline_k12": systems.K12,
