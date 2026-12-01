@@ -12,6 +12,8 @@ v2 with --system NAME=DATE (repeatable, T5): adds systems such as rag_baseline_k
 another date, e.g. --system rag_baseline_k12=2026-12-01 --system graphrag=2026-12-01; the summary is written as
 <latest date>_summary_dev_judge_v2.json, adds per-system citation validity and prints a comparison table.
 Judge score: dung = 1, mot_phan = 0.5, sai = 0. Per-run metrics are averaged over the runs, with min-max.
+--split test --question-set v2.1 (T9, PLAN 5b): reads <date>_<system>_test_qv2_1_judged_v2.csv (v2 judge only),
+groups by origin, type and delegated (no v1 / v2 group), writes <date>_summary_test_qv2_1_judge_v2.json.
 """
 
 import argparse
@@ -185,11 +187,11 @@ def read_judged_rows(path: Path, version: str) -> list[dict]:
 
 
 def judge_v2_metadata(results_dir: Path, date: str, agreement_path: Path,
-                      system_dates: dict[str, str] | None = None, set_suffix: str = "") -> dict:
+                      system_dates: dict[str, str] | None = None, set_suffix: str = "", split: str = "dev") -> dict:
     """Prompt version + hash (identical in every system's judged_v2.json) and the calibration read from the agreement file."""
     hashes = {}
     for system, date in (system_dates or {s: date for s in SYSTEMS}).items():
-        meta_path = results_dir / f"{date}_{system}_dev{set_suffix}{judged_suffix('v2')}.json"
+        meta_path = results_dir / f"{date}_{system}_{split}{set_suffix}{judged_suffix('v2')}.json"
         if not meta_path.exists():
             raise MissingInput(f"thiếu file {meta_path.name} (metadata của lượt chấm v2). Tạo bằng: python eval/judge_answers.py "
                                f"eval/results/{date}_{system}_dev.csv --judge-prompt v2")
@@ -232,15 +234,20 @@ def citation_validity(rows: list[dict]) -> dict:
 
 def build_summary(date: str, version: str = "v1", results_dir: Path = RESULTS_DIR,
                   agreement_path: Path = AGREEMENT_V2, system_dates: dict[str, str] | None = None,
-                  question_set: str = "v1") -> dict:
+                  question_set: str = "v1", split: str = "dev") -> dict:
     """system_dates: system -> date of its result files (v2 only); default: SYSTEMS, all at `date`.
     question_set (v2 judge only): "v2" reads <date>_<system>_dev_qv2* files and adds the group "nhom"
     (v1 = question of the v1 dev set, v2_moi = new in v2)."""
+    test = split == "test"
+    if test and (version != "v2" or question_set not in rm.TEST_QUESTION_SETS):
+        raise MissingInput(f"test chỉ tổng hợp với --judge-prompt v2 và --question-set {sorted(rm.TEST_QUESTION_SETS)}")
+    if not test and question_set not in rm.QUESTION_SETS:
+        raise MissingInput(f"bộ câu hỏi {question_set!r} chỉ dùng với --split test")
     if question_set != "v1" and version != "v2":
         raise MissingInput("--question-set chỉ dùng với --judge-prompt v2")
-    set_suffix = rm.question_set_suffix(question_set)
-    group_keys = GROUP_KEYS if question_set == "v1" else GROUP_KEYS_V2
-    v1_ids = {q["id"] for q in rm.load_dev_questions(rm.QUESTION_SETS["v1"])}
+    set_suffix = rm.test_set_suffix(question_set) if test else rm.question_set_suffix(question_set)
+    group_keys = GROUP_KEYS if question_set == "v1" or test else GROUP_KEYS_V2
+    v1_ids = set() if test else {q["id"] for q in rm.load_dev_questions(rm.QUESTION_SETS["v1"])}
     if system_dates and version != "v2":
         raise MissingInput("--system chỉ dùng với --judge-prompt v2 (bản tổng hợp v1 giữ nguyên như T2)")
     if version == "v1":
@@ -249,9 +256,9 @@ def build_summary(date: str, version: str = "v1", results_dir: Path = RESULTS_DI
                    "note": "Giám khảo CHƯA được hiệu chỉnh; nhãn và điểm chỉ để tham khảo.",
                    "systems": {}, "lowest": {}}
     else:
-        meta = judge_v2_metadata(results_dir, date, agreement_path, system_dates, set_suffix)
+        meta = judge_v2_metadata(results_dir, date, agreement_path, system_dates, set_suffix, split)
         cal = meta["calibration"]
-        summary = {"date": date, "split": "dev", "judge_calibrated": True, **meta,
+        summary = {"date": date, "split": split, "judge_calibrated": True, **meta,
                    "judge_score_mapping": LABEL_SCORE,
                    "note": (f"Giám khảo chính thức: GLM-5.3-Flash + prompt v2 (xác nhận 01/11/2026); hiệu chỉnh "
                             f"{cal['agree']}/{cal['n']}, kappa {cal['kappa']}. {cal['note']}"),
@@ -259,17 +266,19 @@ def build_summary(date: str, version: str = "v1", results_dir: Path = RESULTS_DI
     if system_dates:
         summary["system_dates"] = dict(system_dates)
     if question_set != "v1":
-        path = rm.QUESTION_SETS[question_set]
+        path = rm.TEST_QUESTION_SETS[question_set] if test else rm.QUESTION_SETS[question_set]
         summary["question_set"] = question_set
         summary["questions_file"] = path.relative_to(REPO_ROOT).as_posix()
+        if test:
+            summary["questions_sha256"] = rm.TEST_SHA256[question_set]
     for system, sys_date in (system_dates or {s: date for s in SYSTEMS}).items():
-        stem = results_dir / f"{sys_date}_{system}_dev{set_suffix}"
+        stem = results_dir / f"{sys_date}_{system}_{split}{set_suffix}"
         rows = read_judged_rows(Path(f"{stem}{judged_suffix(version)}.csv"), version)
         run_json = Path(f"{stem}.json")
         if not run_json.exists():
             raise MissingInput(f"thiếu file {run_json.name} (kết quả run_eval, dùng cho chi phí)")
         cost = json.loads(run_json.read_text(encoding="utf-8")).get("cost_usd")
-        if question_set != "v1":
+        if question_set != "v1" and not test:
             for r in rows:
                 r["nhom"] = rm.question_group(r["id"], v1_ids)
         summary["systems"][system] = summarise_system(rows, system in RETRIEVAL_SYSTEMS, cost, group_keys)
@@ -321,8 +330,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--judge-prompt", choices=("v1", "v2"), default="v1")
     parser.add_argument("--agreement", type=Path, default=AGREEMENT_V2,
                         help="judge_agreement.py result for prompt v2 (only used with --judge-prompt v2)")
-    parser.add_argument("--question-set", choices=sorted(rm.QUESTION_SETS), default="v1",
-                        help="v2 judge only: read <date>_<system>_dev_qv2* and add the group nhom (v1 / v2_moi)")
+    parser.add_argument("--question-set", choices=sorted(rm.QUESTION_SETS) + sorted(rm.TEST_QUESTION_SETS),
+                        default="v1", help="v2 judge only: read <date>_<system>_dev_qv2* and add the group nhom "
+                                           "(v1 / v2_moi); with --split test: v2.1")
+    parser.add_argument("--split", choices=("dev", "test"), default="dev",
+                        help="test (T9): read <date>_<system>_test_qv2_1_judged_v2.csv")
     parser.add_argument("--system", action="append", metavar="NAME=DATE",
                         help="v2 only: add or move a system, e.g. graphrag=2026-12-01 (repeatable); the summary is "
                              "written under the latest date")
@@ -331,15 +343,18 @@ def main(argv: list[str] | None = None) -> int:
     try:
         system_dates = parse_system_dates(args.system, args.date)
         summary = build_summary(args.date, args.judge_prompt, RESULTS_DIR, args.agreement, system_dates,
-                                args.question_set)
+                                args.question_set, args.split)
     except MissingInput as e:
         print(f"LỖI: {e}", file=sys.stderr)
         return 2
 
     out_date = max(system_dates.values()) if system_dates else args.date
-    set_suffix = rm.question_set_suffix(args.question_set)
-    out = RESULTS_DIR / (f"{out_date}_summary_dev.json" if args.judge_prompt == "v1"
-                         else f"{out_date}_summary_dev{set_suffix}_judge_v2.json")
+    if args.split == "test":
+        out = RESULTS_DIR / f"{out_date}_summary_test{rm.test_set_suffix(args.question_set)}_judge_v2.json"
+    else:
+        set_suffix = rm.question_set_suffix(args.question_set)
+        out = RESULTS_DIR / (f"{out_date}_summary_dev.json" if args.judge_prompt == "v1"
+                             else f"{out_date}_summary_dev{set_suffix}_judge_v2.json")
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.judge_prompt == "v2":
         print(f"Giám khảo: prompt v2, sha256 {summary['judge_prompt_sha256'][:12]}…, hiệu chỉnh "

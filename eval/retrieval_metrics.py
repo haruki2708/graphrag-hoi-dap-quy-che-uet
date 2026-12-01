@@ -4,6 +4,7 @@ source_ids are already at :DonViNoiDung level, and so are the retrieved unit ids
 needed. Questions without source_ids (out_of_scope) are excluded from Recall/Hit/MRR.
 """
 
+import hashlib
 import json
 import re
 from collections import defaultdict
@@ -27,6 +28,51 @@ def question_set_of(name: str) -> str:
     """The question set of a result file name: "<...>_dev_qv2[...]" -> "v2", anything else -> "v1"."""
     match = re.search(r"_dev_q(v\d+)(?:_|\.|$)", name)
     return match.group(1) if match else "v1"
+
+
+# Test (T9, PLAN 5b exception): exactly one test file may be loaded, and only with its locked sha256 (PLAN #10,
+# docs/weekly/w6.md section 4). Test v1 and v2 are refused. Result files: <date>_<system>_test_qv2_1.*
+TEST_QUESTION_SETS = {"v2.1": REPO_ROOT / "data" / "eval" / "questions_v2_1_test.jsonl"}
+TEST_SHA256 = {"v2.1": "f5ced542b061c91612d90ae7b7b2caa4553b3c847bafd75073c9a68aded676dc"}
+
+
+def test_set_suffix(question_set: str) -> str:
+    """"v2.1" -> "_qv2_1" (a dot is not used in result file names)."""
+    return "_q" + question_set.replace(".", "_")
+
+
+def load_test_questions(question_set: str = "v2.1", path: Path | None = None,
+                        expected_sha256: str | None = None) -> list[dict]:
+    """The locked test set: refuses any other set, a file whose sha256 differs from the locked one, and any record
+    whose split is not "test". path/expected_sha256 are for tests only (fake files)."""
+    if question_set not in TEST_QUESTION_SETS:
+        raise ValueError(f"test question set {question_set!r} refused: only {sorted(TEST_QUESTION_SETS)} may run")
+    path = path or TEST_QUESTION_SETS[question_set]
+    expected = expected_sha256 or TEST_SHA256[question_set]
+    if not path.name.endswith("_test.jsonl"):
+        raise ValueError(f"refusing to read {path.name}: not a test file")
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != expected:
+        raise ValueError(f"{path.name}: sha256 {digest} differs from the locked {expected}")
+    questions = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+    for q in questions:
+        if q.get("split") != "test":
+            raise ValueError(f"{q.get('id')}: split is {q.get('split')!r}, expected 'test'")
+    return questions
+
+
+def split_of(name: str) -> str:
+    """"test" for a test result file name (<...>_test_qv2_1[...]), else "dev"."""
+    return "test" if re.search(r"_test_qv\d+(?:_\d+)?(?:_|\.|$)", name) else "dev"
+
+
+def test_set_of(name: str) -> str:
+    """The test question set of a test result file name: "<...>_test_qv2_1[...]" -> "v2.1"."""
+    match = re.search(r"_test_q(v\d+(?:_\d+)?)(?:_judged|\.|$)", name)
+    if not match:
+        raise ValueError(f"{name}: not a test result file name")
+    return match.group(1).replace("_", ".")
 
 
 def question_group(qid: str, v1_ids: set[str]) -> str:
