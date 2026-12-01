@@ -21,6 +21,17 @@ timeout_s = 120
 [roles.answer.params]
 effort = "medium"
 
+# Text2Cypher for counting/listing questions (T5 PR 3, owner decision 1/12/2026): Claude Haiku 5.5, effort medium.
+# Called through the LLMInterface adapter in src/retrieval/text2cypher.py, so the disk cache applies.
+[roles.text2cypher]
+provider = "anthropic"
+model = "claude-haiku-5-5"
+max_tokens = 8192
+timeout_s = 120
+
+[roles.text2cypher.params]
+effort = "medium"
+
 # Semantic-layer KG extraction (T4). Early T4 compares with claude-sonnet-5-5 on 5 articles.
 [roles.extract]
 provider = "anthropic"

@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = REPO_ROOT / "eval" / "results"
 AGREEMENT_V2 = RESULTS_DIR / "2026-11-01_judge_agreement_v2.json"  # calibration of GLM + prompt v2 (owner labels, 30 answers)
 SYSTEMS = ("llm_only", "rag_baseline")  # the default pair (T2); more systems via --system NAME=DATE (v2 only)
-RETRIEVAL_SYSTEMS = ("rag_baseline", "rag_baseline_k12", "graphrag")
+RETRIEVAL_SYSTEMS = ("rag_baseline", "rag_baseline_k12", "graphrag", "graphrag_t2c")
 LABELS = ("dung", "mot_phan", "sai")
 LABEL_SCORE = {"dung": 1.0, "mot_phan": 0.5, "sai": 0.0}
 GROUP_KEYS = ("origin", "type", "delegated")

@@ -1619,6 +1619,414 @@
         "valid_rate": 0.9876,
         "existing_rate": 1.0
       }
+    },
+    "graphrag_t2c": {
+      "rows": 123,
+      "failed_rows": 2,
+      "runs": [
+        0,
+        1,
+        2
+      ],
+      "groups": {
+        "total": {
+          "n_questions": 41,
+          "judge_score": {
+            "mean": 0.9876,
+            "min": 0.9875,
+            "max": 0.9878
+          },
+          "labels": {
+            "dung": {
+              "mean": 39.3333,
+              "min": 39,
+              "max": 40
+            },
+            "mot_phan": {
+              "mean": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "sai": {
+              "mean": 0.0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "citation_recall": {
+            "mean": 0.9927,
+            "min": 0.9926,
+            "max": 0.9929
+          },
+          "citation_precision": {
+            "mean": 0.8449,
+            "min": 0.8279,
+            "max": 0.8578
+          },
+          "retrieval": {
+            "recall@5": 0.9476,
+            "recall@10": 0.9714,
+            "mrr": 0.8762,
+            "n": 35
+          }
+        },
+        "origin": {
+          "generated": {
+            "n_questions": 11,
+            "judge_score": {
+              "mean": 0.9515,
+              "min": 0.95,
+              "max": 0.9545
+            },
+            "labels": {
+              "dung": {
+                "mean": 9.3333,
+                "min": 9,
+                "max": 10
+              },
+              "mot_phan": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9758,
+              "min": 0.975,
+              "max": 0.9773
+            },
+            "citation_precision": {
+              "mean": 0.8639,
+              "min": 0.8567,
+              "max": 0.8682
+            },
+            "retrieval": {
+              "recall@5": 0.8333,
+              "recall@10": 0.9091,
+              "mrr": 0.9545,
+              "n": 11
+            }
+          },
+          "manual": {
+            "n_questions": 30,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 30.0,
+                "min": 30,
+                "max": 30
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.8368,
+              "min": 0.816,
+              "max": 0.8542
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.8403,
+              "n": 24
+            }
+          }
+        },
+        "type": {
+          "conditional": {
+            "n_questions": 11,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 11.0,
+                "min": 11,
+                "max": 11
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.904,
+              "min": 0.8939,
+              "max": 0.9242
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.803,
+              "n": 11
+            }
+          },
+          "multi": {
+            "n_questions": 13,
+            "judge_score": {
+              "mean": 0.9594,
+              "min": 0.9583,
+              "max": 0.9615
+            },
+            "labels": {
+              "dung": {
+                "mean": 11.3333,
+                "min": 11,
+                "max": 12
+              },
+              "mot_phan": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9797,
+              "min": 0.9792,
+              "max": 0.9808
+            },
+            "citation_precision": {
+              "mean": 0.7638,
+              "min": 0.7139,
+              "max": 0.7917
+            },
+            "retrieval": {
+              "recall@5": 0.859,
+              "recall@10": 0.9231,
+              "mrr": 0.8718,
+              "n": 13
+            }
+          },
+          "out_of_scope": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "citation_precision": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "retrieval": {
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null,
+              "n": 0
+            }
+          },
+          "single": {
+            "n_questions": 11,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 11.0,
+                "min": 11,
+                "max": 11
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.8763,
+              "min": 0.8485,
+              "max": 0.8939
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.9545,
+              "n": 11
+            }
+          }
+        },
+        "delegated": {
+          "false": {
+            "n_questions": 34,
+            "judge_score": {
+              "mean": 0.985,
+              "min": 0.9848,
+              "max": 0.9853
+            },
+            "labels": {
+              "dung": {
+                "mean": 32.3333,
+                "min": 32,
+                "max": 33
+              },
+              "mot_phan": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9908,
+              "min": 0.9907,
+              "max": 0.9911
+            },
+            "citation_precision": {
+              "mean": 0.8295,
+              "min": 0.8019,
+              "max": 0.847
+            },
+            "retrieval": {
+              "recall@5": 0.9345,
+              "recall@10": 0.9643,
+              "mrr": 0.8631,
+              "n": 28
+            }
+          },
+          "true": {
+            "n_questions": 7,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 7.0,
+                "min": 7,
+                "max": 7
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.9048,
+              "min": 0.8571,
+              "max": 0.9286
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.9286,
+              "n": 7
+            }
+          }
+        }
+      },
+      "out_of_scope_dung_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_coarse_citations": 3,
+      "n_invalid_citations": 0,
+      "unstable_questions": [],
+      "tokens": {
+        "input": 520670,
+        "output": 79387
+      },
+      "cost_usd": 0.094259,
+      "latency_median_s": 3.121,
+      "citation_validity": {
+        "valid": 231,
+        "coarse": 3,
+        "invalid": 0,
+        "total": 234,
+        "valid_rate": 0.9872,
+        "existing_rate": 1.0
+      }
     }
   },
   "lowest": {
@@ -2101,12 +2509,136 @@
         ],
         "answer_run0": "Quy chế đào tạo không quy định giờ phục vụ của căng tin. Điều 19 chỉ quy định thời gian hoạt động giảng dạy và học tập theo hình thức chính quy (từ 06 giờ đến 20 giờ hàng ngày, trừ Chủ nhật), không liên quan đến giờ phục vụ bữa trưa."
       }
+    ],
+    "graphrag_t2c": [
+      {
+        "id": "dev-s04",
+        "type": "multi",
+        "judge_score": 0.5,
+        "labels": [
+          "mot_phan",
+          "mot_phan",
+          "mot_phan"
+        ],
+        "source_ids": [
+          "qc3626.d5.k2",
+          "qc3626.d21.k2",
+          "qc3626.d41.k2",
+          "qc3626.d42.k5"
+        ],
+        "retrieved_ids": [
+          "qc3626.d5.k2",
+          "qc3626.d32.k1",
+          "qc3626.d43.k2",
+          "qc3626.d37.k1",
+          "qc3626.d41.k2",
+          "qc3626.d21.k2",
+          "qc3626.d21.k1",
+          "qc3626.d46.k3"
+        ],
+        "answer_run0": "Các học phần sau không được tính vào điểm trung bình chung tích lũy:\n\n1. **Học phần điều kiện** gồm giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ. Kết quả của các học phần này không tính vào điểm trung bình chung tích lũy, nhưng là điều kiện để xét tốt nghiệp (Điều 5 khoản 2 điểm g; Điều 43 khoản 2).\n\n2. **Học phần tự chọn tự do** đạt điểm D trở lên. Các học phần này được ghi trong phụ lục văn bằng nhưng không tính vào điểm trung bình chung học kỳ và điểm trung bình chung tích lũy (Điều 21 khoản 2 điểm d).\n\n3. **Học phần đánh giá đạt không phân mức (P)**, vì loại này không tính vào điểm trung bình học tập (Điều 41 khoản 2 điểm b).\n\n4. **Học phần đang ở ký hiệu I hoặc X** (chưa đủ điểm đánh giá bộ phận hoặc chưa có kết quả thi kết thúc học phần) chưa đủ cơ sở để đưa vào tính điểm trung bình chung học kỳ (Điều 41 khoản 2 điểm d). Quy chế không nói rõ việc tính điểm tích lũy trong trường hợp này, nên tôi chỉ nêu việc chưa đưa vào tính điểm trung bình chung học kỳ."
+      },
+      {
+        "id": "dev-m025",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d47.k4",
+          "qc3626.d36.k4",
+          "qc3626.d35.k2",
+          "qc3626.d29.k3",
+          "qc3626.d22.k4",
+          "qc3626.d29.k2",
+          "qc3626.d35",
+          "qc3626.d35.k1"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung này, nên tôi không thể trả lời việc lấy mật khẩu Wi-Fi dành cho sinh viên UET."
+      },
+      {
+        "id": "dev-m026",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d23.k2",
+          "qc3626.d8.k1",
+          "qc3626.d17.k2",
+          "qc3626.d45.k2",
+          "qc3626.d44.k1",
+          "qc3626.d23.k1",
+          "qc3626.d21.k1",
+          "qc3626.d45.k1",
+          "qc3626.d41.k5"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định về phí gửi xe máy, nên tôi không có căn cứ để trả lời mức phí hàng tháng.\n\nQuy chế chỉ đề cập đến học phí (Điều 8 khoản 1 điểm b), không bao gồm các khoản thu dịch vụ khác như gửi xe."
+      },
+      {
+        "id": "dev-m027",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d19",
+          "qc3626.d4.k3",
+          "qc3626.d38.k4",
+          "qc3626.d38.k6",
+          "qc3626.d38.k1",
+          "qc3626.d5.k2",
+          "qc3626.d22.k3",
+          "qc3626.d21.k6",
+          "qc3626.d46.k1",
+          "qc3626.d41.k3",
+          "qc3626.d39.k5"
+        ],
+        "answer_run0": "Quy chế đào tạo không quy định giờ phục vụ của căng tin. Điều 19 chỉ quy định thời gian hoạt động giảng dạy và học tập theo hình thức chính quy (từ 06 giờ đến 20 giờ hàng ngày, trừ Chủ nhật), không liên quan đến giờ phục vụ bữa trưa."
+      },
+      {
+        "id": "dev-m028",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d19",
+          "qc3626.d4.k3",
+          "qc3626.d44.k2",
+          "qc3626.d20.k1",
+          "qc3626.d51",
+          "qc3626.d36.k3",
+          "qc3626.d5.k2",
+          "qc3626.d22.k3",
+          "qc3626.d23.k1",
+          "qc3626.d21.k6"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định về xe buýt đưa đón giữa các cơ sở, nên không có căn cứ trong quy chế để trả lời về giờ xuất phát.\n\nQuy chế chỉ quy định thời gian hoạt động giảng dạy và học tập từ 06 giờ đến 20 giờ hàng ngày (trừ Chủ nhật), theo Điều 19."
+      }
     ]
   },
   "system_dates": {
     "llm_only": "2026-10-27",
     "rag_baseline": "2026-10-27",
     "rag_baseline_k12": "2026-12-01",
-    "graphrag": "2026-12-01"
+    "graphrag": "2026-12-01",
+    "graphrag_t2c": "2026-12-01"
   }
 }
