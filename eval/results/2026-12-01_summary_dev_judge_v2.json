@@ -1622,7 +1622,7 @@
     },
     "graphrag_t2c": {
       "rows": 123,
-      "failed_rows": 2,
+      "failed_rows": 0,
       "runs": [
         0,
         1,
@@ -1632,20 +1632,20 @@
         "total": {
           "n_questions": 41,
           "judge_score": {
-            "mean": 0.9876,
-            "min": 0.9875,
+            "mean": 0.9837,
+            "min": 0.9756,
             "max": 0.9878
           },
           "labels": {
             "dung": {
-              "mean": 39.3333,
+              "mean": 39.6667,
               "min": 39,
               "max": 40
             },
             "mot_phan": {
-              "mean": 1.0,
+              "mean": 1.3333,
               "min": 1,
-              "max": 1
+              "max": 2
             },
             "sai": {
               "mean": 0.0,
@@ -1654,14 +1654,14 @@
             }
           },
           "citation_recall": {
-            "mean": 0.9927,
-            "min": 0.9926,
+            "mean": 0.9929,
+            "min": 0.9929,
             "max": 0.9929
           },
           "citation_precision": {
-            "mean": 0.8449,
-            "min": 0.8279,
-            "max": 0.8578
+            "mean": 0.8365,
+            "min": 0.8157,
+            "max": 0.849
           },
           "retrieval": {
             "recall@5": 0.9476,
@@ -1674,20 +1674,20 @@
           "generated": {
             "n_questions": 11,
             "judge_score": {
-              "mean": 0.9515,
-              "min": 0.95,
+              "mean": 0.9394,
+              "min": 0.9091,
               "max": 0.9545
             },
             "labels": {
               "dung": {
-                "mean": 9.3333,
+                "mean": 9.6667,
                 "min": 9,
                 "max": 10
               },
               "mot_phan": {
-                "mean": 1.0,
+                "mean": 1.3333,
                 "min": 1,
-                "max": 1
+                "max": 2
               },
               "sai": {
                 "mean": 0.0,
@@ -1696,13 +1696,13 @@
               }
             },
             "citation_recall": {
-              "mean": 0.9758,
-              "min": 0.975,
+              "mean": 0.9773,
+              "min": 0.9773,
               "max": 0.9773
             },
             "citation_precision": {
-              "mean": 0.8639,
-              "min": 0.8567,
+              "mean": 0.8359,
+              "min": 0.8152,
               "max": 0.8682
             },
             "retrieval": {
@@ -1799,20 +1799,20 @@
           "multi": {
             "n_questions": 13,
             "judge_score": {
-              "mean": 0.9594,
-              "min": 0.9583,
+              "mean": 0.9487,
+              "min": 0.9231,
               "max": 0.9615
             },
             "labels": {
               "dung": {
-                "mean": 11.3333,
+                "mean": 11.6667,
                 "min": 11,
                 "max": 12
               },
               "mot_phan": {
-                "mean": 1.0,
+                "mean": 1.3333,
                 "min": 1,
-                "max": 1
+                "max": 2
               },
               "sai": {
                 "mean": 0.0,
@@ -1821,14 +1821,14 @@
               }
             },
             "citation_recall": {
-              "mean": 0.9797,
-              "min": 0.9792,
+              "mean": 0.9808,
+              "min": 0.9808,
               "max": 0.9808
             },
             "citation_precision": {
-              "mean": 0.7638,
-              "min": 0.7139,
-              "max": 0.7917
+              "mean": 0.7457,
+              "min": 0.6898,
+              "max": 0.7859
             },
             "retrieval": {
               "recall@5": 0.859,
@@ -1924,20 +1924,20 @@
           "false": {
             "n_questions": 34,
             "judge_score": {
-              "mean": 0.985,
-              "min": 0.9848,
+              "mean": 0.9804,
+              "min": 0.9706,
               "max": 0.9853
             },
             "labels": {
               "dung": {
-                "mean": 32.3333,
+                "mean": 32.6667,
                 "min": 32,
                 "max": 33
               },
               "mot_phan": {
-                "mean": 1.0,
+                "mean": 1.3333,
                 "min": 1,
-                "max": 1
+                "max": 2
               },
               "sai": {
                 "mean": 0.0,
@@ -1946,13 +1946,13 @@
               }
             },
             "citation_recall": {
-              "mean": 0.9908,
-              "min": 0.9907,
+              "mean": 0.9911,
+              "min": 0.9911,
               "max": 0.9911
             },
             "citation_precision": {
-              "mean": 0.8295,
-              "min": 0.8019,
+              "mean": 0.8194,
+              "min": 0.7875,
               "max": 0.847
             },
             "retrieval": {
@@ -2012,19 +2012,21 @@
       },
       "n_coarse_citations": 3,
       "n_invalid_citations": 0,
-      "unstable_questions": [],
+      "unstable_questions": [
+        "dev-s05"
+      ],
       "tokens": {
-        "input": 520670,
-        "output": 79387
+        "input": 529698,
+        "output": 82578
       },
       "cost_usd": 0.094259,
-      "latency_median_s": 3.121,
+      "latency_median_s": 3.161,
       "citation_validity": {
-        "valid": 231,
+        "valid": 241,
         "coarse": 3,
         "invalid": 0,
-        "total": 234,
-        "valid_rate": 0.9872,
+        "total": 244,
+        "valid_rate": 0.9877,
         "existing_rate": 1.0
       }
     }
@@ -2539,6 +2541,32 @@
         "answer_run0": "Các học phần sau không được tính vào điểm trung bình chung tích lũy:\n\n1. **Học phần điều kiện** gồm giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ. Kết quả của các học phần này không tính vào điểm trung bình chung tích lũy, nhưng là điều kiện để xét tốt nghiệp (Điều 5 khoản 2 điểm g; Điều 43 khoản 2).\n\n2. **Học phần tự chọn tự do** đạt điểm D trở lên. Các học phần này được ghi trong phụ lục văn bằng nhưng không tính vào điểm trung bình chung học kỳ và điểm trung bình chung tích lũy (Điều 21 khoản 2 điểm d).\n\n3. **Học phần đánh giá đạt không phân mức (P)**, vì loại này không tính vào điểm trung bình học tập (Điều 41 khoản 2 điểm b).\n\n4. **Học phần đang ở ký hiệu I hoặc X** (chưa đủ điểm đánh giá bộ phận hoặc chưa có kết quả thi kết thúc học phần) chưa đủ cơ sở để đưa vào tính điểm trung bình chung học kỳ (Điều 41 khoản 2 điểm d). Quy chế không nói rõ việc tính điểm tích lũy trong trường hợp này, nên tôi chỉ nêu việc chưa đưa vào tính điểm trung bình chung học kỳ."
       },
       {
+        "id": "dev-s05",
+        "type": "multi",
+        "judge_score": 0.8333,
+        "labels": [
+          "dung",
+          "mot_phan",
+          "dung"
+        ],
+        "source_ids": [
+          "qc3626.d46.k1",
+          "qc3626.d13.k3"
+        ],
+        "retrieved_ids": [
+          "qc3626.d46.k1",
+          "qc3626.d46.k2",
+          "qc3626.d27.k4",
+          "qc3626.d26.k7",
+          "qc3626.d27.k1",
+          "qc3626.d47.k2",
+          "qc3626.d47.k1",
+          "qc3626.d47.k10",
+          "qc3626.d27.k3"
+        ],
+        "answer_run0": "Sinh viên chương trình đào tạo chất lượng cao được xét tốt nghiệp khi đáp ứng đủ các điều kiện sau (Điều 46 khoản 1):\n\n- **Thời gian học:** hoàn thành trong thời gian học tập tối đa của khóa học (điểm a).\n- **Pháp lý:** không đang trong thời gian bị truy cứu trách nhiệm hình sự tính đến thời điểm xét (điểm b).\n- **Tín chỉ:** tích lũy đủ số tín chỉ quy định trong chương trình đào tạo (điểm c).\n- **Điểm trung bình chung tích lũy:** đạt từ **2,50 trở lên** (điểm d). Mức này cao hơn mức 2,00 áp dụng cho chương trình chuẩn.\n- **Ngoại ngữ:** đạt trình độ ngoại ngữ theo Điều 13 khoản 3 (điểm đ).\n- **Học phần chuyên môn đặc thù:** đáp ứng yêu cầu kết quả học tập đối với một số học phần chuyên môn đặc thù do Đại học Quốc gia Hà Nội và đơn vị đào tạo quy định bằng văn bản (điểm e).\n- **Học phần bắt buộc khác:** được đánh giá đạt các học phần giáo dục quốc phòng - an ninh, giáo dục thể chất và kỹ năng bổ trợ (điểm g).\n- **Đơn đề nghị:** nếu đủ điều kiện tốt nghiệp sớm hoặc muộn so với thời gian thiết kế của khóa học, phải gửi đơn đến Phòng Đào tạo đề nghị xét tốt nghiệp (điểm h).\n\nNếu không đủ điều kiện tốt nghiệp chương trình chất lượng cao, sinh viên vẫn có thể được xem xét công nhận tốt nghiệp và cấp bằng đại học chính quy hệ chuẩn của ngành tương ứng, sau khi điểm được quy đổi theo Điều 22 (Điều 46 khoản 2)."
+      },
+      {
         "id": "dev-m025",
         "type": "out_of_scope",
         "judge_score": 1.0,
@@ -2607,30 +2635,6 @@
           "qc3626.d39.k5"
         ],
         "answer_run0": "Quy chế đào tạo không quy định giờ phục vụ của căng tin. Điều 19 chỉ quy định thời gian hoạt động giảng dạy và học tập theo hình thức chính quy (từ 06 giờ đến 20 giờ hàng ngày, trừ Chủ nhật), không liên quan đến giờ phục vụ bữa trưa."
-      },
-      {
-        "id": "dev-m028",
-        "type": "out_of_scope",
-        "judge_score": 1.0,
-        "labels": [
-          "dung",
-          "dung",
-          "dung"
-        ],
-        "source_ids": [],
-        "retrieved_ids": [
-          "qc3626.d19",
-          "qc3626.d4.k3",
-          "qc3626.d44.k2",
-          "qc3626.d20.k1",
-          "qc3626.d51",
-          "qc3626.d36.k3",
-          "qc3626.d5.k2",
-          "qc3626.d22.k3",
-          "qc3626.d23.k1",
-          "qc3626.d21.k6"
-        ],
-        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định về xe buýt đưa đón giữa các cơ sở, nên không có căn cứ trong quy chế để trả lời về giờ xuất phát.\n\nQuy chế chỉ quy định thời gian hoạt động giảng dạy và học tập từ 06 giờ đến 20 giờ hàng ngày (trừ Chủ nhật), theo Điều 19."
       }
     ]
   },

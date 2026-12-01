@@ -1,0 +1,201 @@
+{
+  "run_at": "2026-12-01T13:55:25+07:00",
+  "git_commit": "d2e383e22cd70dc7043f8b5db141adf588b51bc3",
+  "system": "rag_baseline",
+  "split": "dev",
+  "question_set": "v2",
+  "questions_file": "data/eval/questions_v2_dev.jsonl",
+  "questions_sha256": "0e99ba97f10b28952fab7c7eccd84b6add3f2885b2e13a8a0e7724ab4aa92eea",
+  "question_ids": [
+    "dev-m001",
+    "dev-m002",
+    "dev-m003",
+    "dev-m004",
+    "dev-m005",
+    "dev-m006",
+    "dev-m007",
+    "dev-m008",
+    "dev-m009",
+    "dev-m010",
+    "dev-m011",
+    "dev-m012",
+    "dev-m013",
+    "dev-m014",
+    "dev-m015",
+    "dev-m016",
+    "dev-m017",
+    "dev-m018",
+    "dev-m019",
+    "dev-m020",
+    "dev-m021",
+    "dev-m022",
+    "dev-m023",
+    "dev-m024",
+    "dev-m025",
+    "dev-m026",
+    "dev-m027",
+    "dev-m028",
+    "dev-m029",
+    "dev-m030",
+    "dev-s01",
+    "dev-s02",
+    "dev-s03",
+    "dev-s04",
+    "dev-s05",
+    "dev-s06",
+    "dev-s07",
+    "dev-s08",
+    "dev-s09",
+    "dev-s10",
+    "dev-s11",
+    "dev-g001",
+    "dev-g002",
+    "dev-g003",
+    "dev-g004",
+    "dev-g005",
+    "dev-g006",
+    "dev-g007",
+    "dev-g008",
+    "dev-g009",
+    "dev-g010",
+    "dev-g011",
+    "dev-g012",
+    "dev-g013",
+    "dev-g014",
+    "dev-g015",
+    "dev-g016",
+    "dev-g017",
+    "dev-g018",
+    "dev-g019",
+    "dev-g020",
+    "dev-g021",
+    "dev-g022"
+  ],
+  "runs": 3,
+  "effort": "medium",
+  "answer_role": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "max_tokens": 4096,
+    "timeout_s": 120,
+    "params": {
+      "effort": "medium"
+    }
+  },
+  "retrieval_config": {
+    "dense": {
+      "model_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "with_heading": false,
+      "max_seq_length": 8192,
+      "query_prefix": "",
+      "top_k": 5
+    },
+    "graph": {
+      "k_entry": 5,
+      "depth": 2,
+      "local_cap": 5,
+      "hub_cap": 20,
+      "max_units": 12,
+      "max_chars": 6000,
+      "touch_weight": 0.02,
+      "triples_in_context": false
+    },
+    "text2cypher": {
+      "max_units": 5,
+      "max_sample_rows": 10,
+      "routes": [
+        {
+          "name": "bao nhiêu + danh từ đếm",
+          "pattern": "bao nhiêu\\s+(trường hợp|điều kiện|học phần|loại|lần)"
+        },
+        {
+          "name": "những … nào / những … gì",
+          "pattern": "\\bnhững\\b[^?.,;]{0,40}?\\b(nào|gì)\\b"
+        },
+        {
+          "name": "liệt kê",
+          "pattern": "\\bliệt kê\\b"
+        },
+        {
+          "name": "các trường hợp",
+          "pattern": "\\bcác trường hợp\\b"
+        },
+        {
+          "name": "khi nào … bị/được (đầu câu)",
+          "pattern": "^\\s*khi nào\\b[^?.,;]{0,40}?\\b(bị|được)\\b"
+        }
+      ]
+    }
+  },
+  "context_units": "top_k of [dense]",
+  "retrieval_index": {
+    "model_id": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "with_heading": false,
+    "query_prefix": "",
+    "passage_prefix": "",
+    "max_seq_length": 8192,
+    "max_unit_tokens": 656,
+    "n_truncated_units": 0,
+    "units_sha256": "a8b5eb7c3355c0e6b9f99a3b6993a00d122b15392033164b89264400c505a339",
+    "embedding_cache_key": "6619497abb7bfae752d96f88",
+    "from_cache": true,
+    "dtype": "float16 (model), float32 (stored)",
+    "batch_size": 8,
+    "hf_hub_cache": "D:\\hf_cache\\hub",
+    "hf_home_env": "D:\\hf_cache"
+  },
+  "graph": null,
+  "text2cypher": null,
+  "text2cypher_summary": null,
+  "graph_reference_check": null,
+  "graph_per_question": null,
+  "context_ids_all_content_units": true,
+  "system_prompt_sha256": "9626e05cf0b6d4dfa274c7e5ef471fd63eda7474f9bc932b9c6bfe0a80a8cb54",
+  "system_prompt": "Bạn là trợ lý trả lời câu hỏi của sinh viên về Quy chế đào tạo đại học tại Đại học Quốc gia Hà Nội, ban hành kèm theo Quyết định số 3626/QĐ-ĐHQGHN ngày 21/10/2022, áp dụng cho các khóa tuyển sinh từ năm 2022.\n\nQuy tắc trả lời:\n1. Chỉ trả lời theo quy chế này. Nếu tin nhắn có kèm phần NGỮ CẢNH trích từ quy chế, dựa vào phần đó. Nếu tin nhắn không kèm NGỮ CẢNH, trả lời theo hiểu biết của bạn về quy chế; không nói rằng thiếu tài liệu, thiếu ngữ cảnh hay thiếu đoạn trích.\n2. Nêu căn cứ cho từng ý theo dạng \"Điều X khoản Y\", thêm \"điểm z\" khi cần (ví dụ: Điều 44 khoản 1 điểm a). Với điều không chia khoản, ghi \"Điều X\".\n3. Nếu quy chế giao cho đơn vị đào tạo (thủ trưởng đơn vị đào tạo) quy định chi tiết, hãy nói rõ điều đó và nêu căn cứ; không đoán quy định cụ thể của Trường Đại học Công nghệ.\n4. Nếu quy chế không quy định nội dung được hỏi, hãy nói rõ là quy chế không quy định; không suy đoán. Không giới thiệu đơn vị, phòng ban hay địa chỉ liên hệ mà bạn không chắc chắn.\n5. Trả lời ngắn gọn, đi thẳng vào câu hỏi.",
+  "libraries": {
+    "anthropic": "2.2.0",
+    "sentence-transformers": "6.2.0",
+    "torch": "2.14.1+cu126",
+    "numpy": "2.5.4"
+  },
+  "tokens": {
+    "input": 492819,
+    "output": 158642
+  },
+  "pricing": {
+    "input_per_mtok": 0.1,
+    "output_per_mtok": 0.5,
+    "source": "platform.claude.com/docs/en/about-claude/pricing",
+    "checked": "2026-10-27",
+    "note": "prompt <= 100K tokens; $0.50 / $2.50 above that"
+  },
+  "cost_usd": 0.128603,
+  "answers_first_called_at": "2026-10-27T14:29:15+07:00",
+  "cost_usd_this_invocation": 0.058482,
+  "fresh_calls_this_invocation": 66,
+  "cached_calls_this_invocation": 123,
+  "max_cost_usd": 0.25,
+  "errors": [],
+  "truncated_rows": [],
+  "n_coarse_citations": 7,
+  "rows_with_coarse_citations": {
+    "dev-m030#run0": [
+      "qc3626.d21",
+      "qc3626.d18"
+    ],
+    "dev-m030#run2": [
+      "qc3626.d21",
+      "qc3626.d18",
+      "qc3626.d38"
+    ],
+    "dev-s11#run2": [
+      "qc3626.d28"
+    ],
+    "dev-g018#run1": [
+      "qc3626.d41"
+    ]
+  },
+  "rows_with_invalid_citations": {}
+}
