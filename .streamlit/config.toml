@@ -1,0 +1,4 @@
+# Streamlit settings for the demo (T8). Read when `streamlit run` is started from the repo root.
+[client]
+# "viewer": hides the developer toolbar items (the Deploy button) for the demo video; the app itself is unchanged.
+toolbarMode = "viewer"
