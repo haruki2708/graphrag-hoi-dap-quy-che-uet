@@ -1,7 +1,7 @@
 # PLAN — GraphRAG hỏi đáp quy chế đào tạo UET
 
 > Bản kế hoạch dành cho Claude Code. Tiến độ và quyết định được theo dõi chính trên Notion của chủ dự án.
-> Cập nhật lần cuối: 01/12/2026 (T7: `test` v2.1, #10 và 5a; trước đó cùng ngày: hệ `graphrag_fill`, **đóng băng cấu hình truy xuất và 7 hệ**, T9 chạy `test` cho cả 7 hệ — mục 3, 5a, 6). Trước đó cùng ngày: mục 5a lịch thực tế theo phương án A — dự án trễ, bỏ thêm văn bản và LightRAG; mục 2, 3 sửa theo. Trước đó: 10/11/2026 (#2: chốt trích xuất KG bằng Haiku 5.5); 03/11/2026 (T4: tiêu chí "Xong khi" và định nghĩa bộ ba đúng ở mục 5). Trước đó: 27/10/2026 (chốt #10 bộ câu hỏi; schema S1, S2, Q11 = B: vector index trên `:DonViNoiDung`, trường câu hỏi mới; #2: quy tắc căn cứ cho giám khảo, 2 phiên bản prompt; 1/11: giám khảo chính thức = GLM + prompt v2). Khi chủ dự án chốt một quyết định ở mục 4, sửa file này trước rồi mới code theo.
+> Cập nhật lần cuối: 01/12/2026 (T8: demo Streamlit, README, **đóng băng code** — mục 5a, 5b; trước đó cùng ngày: T7: `test` v2.1, #10 và 5a; trước đó cùng ngày: hệ `graphrag_fill`, **đóng băng cấu hình truy xuất và 7 hệ**, T9 chạy `test` cho cả 7 hệ — mục 3, 5a, 6). Trước đó cùng ngày: mục 5a lịch thực tế theo phương án A — dự án trễ, bỏ thêm văn bản và LightRAG; mục 2, 3 sửa theo. Trước đó: 10/11/2026 (#2: chốt trích xuất KG bằng Haiku 5.5); 03/11/2026 (T4: tiêu chí "Xong khi" và định nghĩa bộ ba đúng ở mục 5). Trước đó: 27/10/2026 (chốt #10 bộ câu hỏi; schema S1, S2, Q11 = B: vector index trên `:DonViNoiDung`, trường câu hỏi mới; #2: quy tắc căn cứ cho giám khảo, 2 phiên bản prompt; 1/11: giám khảo chính thức = GLM + prompt v2). Khi chủ dự án chốt một quyết định ở mục 4, sửa file này trước rồi mới code theo.
 
 ## 1. Mục tiêu
 
@@ -90,13 +90,21 @@ Bảng trên là lịch gốc, giữ để đối chiếu. Thực tế T4 trễ 
 | T5 Pipeline GraphRAG | 14–20/11 | Bắt đầu **1/12**, xong càng sớm càng tốt | Giữ nguyên nội dung: điểm vào vector, mở rộng 1–2 bước (dùng quy tắc kế thừa hệ quả qua nhóm cha OR, schema 2.3/2.4), Text2Cypher, hybrid |
 | T6 Số liệu so sánh | 21–27/11 | Bộ câu hỏi v2 trước **~10/12** (câu `test` mới do chủ dự án tự soạn); chạy các hệ trên dev **dời vào T7** | |
 | T7 Phân tích lỗi | 28/11–4/12 | Gộp với số liệu T6; vòng sửa lỗi **rút gọn**; không thêm văn bản, không LightRAG. **1/12/2026: sau `graphrag_fill`, đóng băng toàn bộ cấu hình truy xuất và các hệ** (`docs/weekly/w6.md` mục 13) | Nếu T5 trễ tiếp: cắt vòng sửa lỗi, không cắt T8 |
-| T8 Demo, đóng băng code | 5–11/12 | **Giữ nguyên** | |
+| T8 Demo, đóng băng code | 5–11/12 | Bắt đầu sớm **1/12**. PR #19 (`t8/demo-app`): demo Streamlit trên 7 hệ, ngoại lệ `device` (CPU cho demo); PR `t8/readme-freeze`: README viết lại, **thử cài sạch theo README đạt** (bản clone mới, Neo4j rỗng, demo GPU và CPU), mục 5b | `docs/weekly/w8.md` |
 | T9 Chạy `test` một lần | 12–18/12 | Giữ nguyên. Chạy `test` **v2.1** (#10) cho **tất cả 7 hệ** (`llm_only`, `rag_baseline`, `rag_baseline_k12`, `graphrag`, `graphrag_t2c`, `graphrag_c12`, `graphrag_fill`), **mỗi hệ đúng một lần**, báo kết quả của **cả 7 hệ**, **không chọn hệ trước** | Cấu hình đóng băng 1/12/2026; "một lần" = một lượt đánh giá với `--runs 3` như trên dev (#2; chủ dự án xác nhận 1/12/2026) |
 | T10 Nộp | 19–25/12 | **Giữ nguyên 25/12** | |
 
 Ngày bắt đầu/kết thúc cụ thể của T6–T7 theo lịch mới chưa chốt; chủ dự án cập nhật khi T5 xong. Claude Code: báo ngay khi một việc T5 có nguy cơ kéo quá 3 ngày.
 
 **Định nghĩa bộ ba đúng** (tiêu chí T4; schema `docs/schema_v1.md` mục 2). Mỗi cạnh ngữ nghĩa (nút – cạnh – nút) là một bộ ba. Bộ ba **đúng** khi: cả hai nút đúng loại và đúng tên; cạnh đúng loại; các thuộc tính quan trọng đúng (`min`/`max`/`min_incl`/`max_incl`, `co`, `boi_canh`, `phu_dinh`, và `ket_hop` của nhóm cha); và `nguon` đúng. Sai một thuộc tính số thì cả bộ ba tính là sai.
+
+### 5b. Đóng băng code (T8, từ commit merge PR `t8/readme-freeze`)
+
+- Từ commit merge PR `t8/readme-freeze` vào `main` (commit đóng băng), **chỉ sửa lỗi chặn chạy được** (demo, README, cài đặt không chạy). Mỗi lần sửa cần chủ dự án duyệt trước và ghi vào `docs/weekly/w8.md` hoặc `w9.md` (lỗi, cách sửa, commit).
+- **Ngoại lệ đã biết duy nhất:** thay đổi chọn split / tên file để chạy `test` ở T9 (`docs/weekly/w6.md` mục 13), trỏ `data/eval/questions_v2_1_test.jsonl`; chỉ đụng phần chọn split và tên file của `eval/`, có test, làm trong commit riêng trước khi chạy.
+- Cấu hình truy xuất và 7 hệ đã đóng băng từ `f99b7b6` (w6 mục 13) và giữ nguyên.
+- **T9 chạy `test` trên đúng commit đóng băng** (cộng commit ngoại lệ ở trên nếu có); mã commit ghi trong mọi file kết quả.
+- **Tag** do chủ dự án tự tạo trên commit đóng băng (Claude Code không tạo tag). Đề xuất tên: `code-freeze-t8`. Tag `v1.0` ở T10 như mục 5.
 
 ## 6. Đánh giá
 
