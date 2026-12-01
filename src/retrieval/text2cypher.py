@@ -236,7 +236,7 @@ def units_from_rows(rows: list[dict], unit_ids: set[str], exclude: set[str], lim
 
 
 def merge_units(ranked: list[dict], cypher_units: list[str], lengths: dict[str, int], max_units: int,
-                max_chars: int) -> list[dict]:
+                max_chars: int | None) -> list[dict]:
     """Entry units of the graph list -> Cypher units -> graph expansion units, within max_units and max_chars
     (entry units always kept, as in rank_units)."""
     final = [dict(r) for r in ranked if r["origin"] == "entry"]
@@ -247,7 +247,7 @@ def merge_units(ranked: list[dict], cypher_units: list[str], lengths: dict[str, 
     for item in candidates:
         if len(final) >= max_units:
             break
-        if item["unit"] in present or chars + lengths[item["unit"]] > max_chars:
+        if item["unit"] in present or (max_chars is not None and chars + lengths[item["unit"]] > max_chars):
             continue
         final.append(item)
         present.add(item["unit"])

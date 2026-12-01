@@ -55,7 +55,7 @@ class GraphConfig:
     local_cap: int = 5
     hub_cap: int = 20
     max_units: int = 12
-    max_chars: int = 6000
+    max_chars: int | None = 6000  # None: no character cap (graphrag_c12)
     touch_weight: float = 0.02
     triples_in_context: bool = False
 
@@ -193,7 +193,7 @@ def rank_units(entry_ids: list[str], hits: Counter, cosine: dict[str, float], le
     for u in sorted((u for u in hits if u not in entry and u in lengths), key=lambda u: (-fused(u), u)):
         if len(final) >= cfg.max_units:
             break
-        if chars + lengths[u] > cfg.max_chars:
+        if cfg.max_chars is not None and chars + lengths[u] > cfg.max_chars:
             continue
         final.append({"unit": u, "origin": "graph", "score": round(fused(u), 6), "hits": hits[u]})
         chars += lengths[u]

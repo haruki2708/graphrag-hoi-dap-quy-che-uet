@@ -5,11 +5,16 @@ in the units put into the context:
 - rag_baseline: the top_k units of the dense index from configs/retrieval.toml (bge-m3, decision #4; top_k = 5);
 - rag_baseline_k12: the same with 12 units, to separate "longer context" from "graph" (owner decision 1/12/2026);
 - graphrag: the final list of src/retrieval/graph.py ([graph] table, up to 12 units; T5 PR 2);
-- graphrag_t2c: graphrag plus up to 5 units found by Text2Cypher for counting/listing questions (T5 PR 3).
+- graphrag_t2c: graphrag plus up to 5 units found by Text2Cypher for counting/listing questions (T5 PR 3);
+- graphrag_c12: graphrag with C12_OVERRIDES (12 units, no character cap), the fair counterpart of rag_baseline_k12.
 """
 
 from src.llm import LLMResult, complete
 from src.qa.answer import SYSTEM_PROMPT, context_message, question_message
+
+# graphrag_c12 (T6, owner decision 1/12/2026): graphrag with the [graph] settings except these, i.e. 12 units and
+# no character cap, like rag_baseline_k12; the [graph] table itself is not changed.
+C12_OVERRIDES = {"max_units": 12, "max_chars": None}
 
 RETRIEVE_FOR_METRICS = 10  # Recall@10 / MRR are computed on the top-10; the prompt gets top_k of them
 K12 = 12  # units in the context of rag_baseline_k12 (the [graph] max_units)
