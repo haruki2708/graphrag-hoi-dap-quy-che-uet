@@ -145,8 +145,8 @@ def _utf8_console() -> None:
 
 def judge_file(path: Path, version: str, selection: set | None, overwrite: bool, questions: dict,
                unit_text: dict[str, str], manifest_name: str | None) -> int:
-    if not path.name.endswith("_dev.csv"):
-        print("LỖI: chỉ chấm file kết quả trên dev (*_dev.csv).", file=sys.stderr)
+    if not re.search(r"_dev(_qv\d+)?\.csv$", path.name):  # dev results only: *_dev.csv or *_dev_qv2.csv
+        print("LỖI: chỉ chấm file kết quả trên dev (*_dev.csv hoặc *_dev_qv2.csv).", file=sys.stderr)
         return 2
     outputs = output_paths(path, version, selection is not None)
     existing = [p.name for p in outputs if p.exists()]

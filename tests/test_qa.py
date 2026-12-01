@@ -288,6 +288,26 @@ class NewSystemsTests(unittest.TestCase):
 
 
 
+class JudgeNameTests(unittest.TestCase):
+    def test_judge_accepts_dev_and_dev_qv2_names_only(self):
+        import tempfile
+
+        from eval import judge_answers
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, code in (("2026-01-01_llm_only_test.csv", 2), ("2026-01-01_llm_only_dev_qv2.csv", 2)):
+                (Path(tmp) / name).write_text("id\n", encoding="utf-8")
+            (Path(tmp) / "2026-01-01_llm_only_dev_qv2_judged.csv").write_text("keep", encoding="utf-8")
+            err = io.StringIO()
+            with redirect_stderr(err):
+                self.assertEqual(judge_answers.main([str(Path(tmp) / "2026-01-01_llm_only_test.csv")]), 2)
+            self.assertIn("chỉ chấm file kết quả trên dev", err.getvalue())
+            err = io.StringIO()
+            with redirect_stderr(err):  # a v2 dev name passes the name check and stops at the overwrite check
+                self.assertEqual(judge_answers.main([str(Path(tmp) / "2026-01-01_llm_only_dev_qv2.csv")]), 2)
+            self.assertIn("--overwrite", err.getvalue())
+
+
 class QuestionSetRunEvalTests(unittest.TestCase):
     def test_v2_result_names_carry_qv2(self):
         import tempfile
