@@ -6,7 +6,7 @@ Dự án: chatbot GraphRAG hỏi đáp quy chế đào tạo Trường ĐH Công
 
 ## Tuần hiện tại
 
-**T6–T7 — bộ câu hỏi v2, số liệu so sánh, phân tích lỗi** (gộp theo **phương án A**, lịch thực tế ở `docs/PLAN.md` mục 5a; hạn nộp 25/12 giữ nguyên, T8 đóng băng code 5–11/12). T5 (pipeline GraphRAG, PR #11–#14) xong 1/12 — xem `docs/weekly/w5.md`. Việc T6–T7 ghi ở `docs/weekly/w6.md`: bộ v2 (PLAN #10, sửa 1/12), khóa `test` v2 bằng sha256, chạy 5 hệ trên `dev` v2, báo tách theo `type`, `origin` và nhóm câu (v1 / v2 mới). Luật định tuyến và ví dụ Text2Cypher đã đóng băng (w5.md). Chủ dự án sẽ tự cập nhật dòng này mỗi tuần.
+**T8 — demo Streamlit, README, đóng băng code** (5–11/12, phương án A, `docs/PLAN.md` mục 5a; hạn nộp 25/12). T6–T7 xong (PR #15–#18): 7 hệ và cấu hình truy xuất **đóng băng** từ `f99b7b6` (`docs/weekly/w6.md` mục 13); phân tích lỗi ở `docs/weekly/w7.md`. **T9 chạy `data/eval/questions_v2_1_test.jsonl` (sha256 `f5ced542…76dc`) cho cả 7 hệ, mỗi hệ một lượt `--runs 3`; `dev` giữ v2.** Việc T8 ghi ở `docs/weekly/w8.md`. Chủ dự án sẽ tự cập nhật dòng này mỗi tuần.
 
 ## Đầu mỗi phiên làm việc
 

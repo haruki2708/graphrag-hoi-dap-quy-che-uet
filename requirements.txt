@@ -17,3 +17,5 @@ numpy==2.5.4
 # [anthropic] extra, it requires anthropic<2.0.0 and conflicts with anthropic==2.2.0 above; the LLM is called through
 # src/llm (adapter in src/retrieval/text2cypher.py).
 neo4j-graphrag==1.24.0
+# Demo UI (T8, PLAN #6, owner decision 1/12/2026): latest release at install time; pip check clean with the pins above.
+streamlit==1.67.0

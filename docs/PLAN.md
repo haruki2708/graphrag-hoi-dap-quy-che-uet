@@ -56,7 +56,7 @@ Các hệ để so sánh (cùng LLM, cùng prompt sinh câu trả lời; danh s�
 | 3 | CSDL đồ thị | Neo4j 5.26 Community (LTS) + APOC qua Docker; NetworkX chỉ là dự phòng | **Đã chốt** (17/10/2026) |
 | 4 | Embedding | `BAAI/bge-m3`, revision `5617a9f61b028005a4858fdac845db406aefb181`; nhúng nguyên văn `text` của đơn vị, **không** ghép heading; không tiền tố truy vấn; cấu hình ở `configs/retrieval.toml`. Căn cứ: so 4 cấu hình trên dev v1, `eval/results/2026-10-27_embedding_compare_dev.json` | **Đã chốt** (27/10/2026) |
 | 5 | Phạm vi văn bản | Linh hoạt theo tiến độ: làm QĐ 3626 trước, thêm văn bản khi pipeline đã ổn | **Đã chốt** |
-| 6 | Giao diện | Streamlit | Chưa chốt |
+| 6 | Giao diện | Streamlit (`streamlit==1.67.0`, `src/app/streamlit_app.py`; logic ở `src/app/service.py`). Chọn 1 trong 7 hệ ở thanh bên, mặc định `graphrag`; mỗi câu hỏi trả lời độc lập; bắt buộc `ANTHROPIC_API_KEY`; chế độ CPU chỉ cho demo (w6 mục 13) | **Đã chốt** (1/12/2026, chủ dự án) |
 | 7 | Thời lượng | 10 tuần, 17/10–25/12/2026 | **Đã chốt** |
 | 8 | Ngôn ngữ code, comment, commit | Comment, docstring, commit message tiếng Anh. Tên biến/hàm/file tiếng Anh, trừ thuật ngữ quy chế giữ tiếng Việt không dấu theo `docs/schema_v1.md`. `docs/`, README, báo cáo và trao đổi bằng tiếng Việt. Comment tiếng Việt cũ chỉ dịch khi sửa file đó | **Đã chốt** (18/10/2026) |
 | 9 | Nơi ghi nhật ký | Notion cho theo dõi; trong repo dùng `docs/weekly/wN.md` | Chưa chốt |

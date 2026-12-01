@@ -6,6 +6,10 @@
 
 Unit embeddings are cached in data/cache/embeddings/, keyed by model id, model revision (Hub commit),
 with_heading, sha256 of the units file and max_seq_length, so a rerun does not re-encode.
+
+device (T8 exception, docs/weekly/w6.md section 13): "cuda" (default; CPU is refused when CUDA is missing, as
+before) or "cpu" for the demo on machines without a GPU. The CPU matrix (fp32 model) is cached in its own file
+(key + "-cpu"); the GPU cache key is unchanged, so the evaluation can never read a CPU matrix.
 """
 
 import hashlib
@@ -81,16 +85,31 @@ def model_revision(model_id: str) -> str:
     return HfApi().model_info(model_id).sha
 
 
+DEVICES = ("cuda", "cpu")
+
+
+def cache_key(model_id: str, revision: str, with_heading: bool, units_sha256: str, max_seq_length: int,
+              device: str = "cuda") -> str:
+    """Embedding cache key. The GPU key is the one used since T2 (unchanged); the CPU key gets a "-cpu" suffix."""
+    key_src = json.dumps([model_id, revision, with_heading, units_sha256, max_seq_length])
+    key = hashlib.sha256(key_src.encode("utf-8")).hexdigest()[:24]
+    return key if device == "cuda" else f"{key}-cpu"
+
+
 class DenseIndex:
     def __init__(self, model_id: str, with_heading: bool, units_path: Path = UNITS_PATH,
                  batch_size: int = BATCH_SIZE, revision: str | None = None, max_seq_length: int | None = None,
-                 query_prefix: str | None = None):
-        """revision/max_seq_length/query_prefix default to the Hub head and MODEL_SPECS (model card values)."""
+                 query_prefix: str | None = None, device: str = "cuda"):
+        """revision/max_seq_length/query_prefix default to the Hub head and MODEL_SPECS (model card values).
+        device: "cuda" (CPU refused when CUDA is missing) or "cpu" (demo only, separate cache file)."""
         import torch
         from sentence_transformers import SentenceTransformer
 
-        if not torch.cuda.is_available():
+        if device not in DEVICES:
+            raise ValueError(f"device must be one of {DEVICES}, not {device!r}")
+        if device == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("CUDA is not available; refusing to fall back to CPU")
+        self.device = device
         base = MODEL_SPECS[model_id]
         self.spec = ModelSpec(
             model_id,
@@ -105,9 +124,10 @@ class DenseIndex:
         self.revision = revision or model_revision(model_id)
         self.units_sha256 = file_sha256(units_path)
 
-        # Pin the exact revision; fp16 on the GPU
-        self.model = SentenceTransformer(model_id, revision=self.revision, device="cuda")
-        self.model.half()
+        # Pin the exact revision; fp16 on the GPU, fp32 on the CPU (fp16 matmuls are slow or missing on CPUs)
+        self.model = SentenceTransformer(model_id, revision=self.revision, device=device)
+        if device == "cuda":
+            self.model.half()
         self.model.max_seq_length = self.spec.max_seq_length
 
         texts = [self.spec.passage_prefix + unit_text(u, with_heading) for u in self.units]
@@ -115,19 +135,21 @@ class DenseIndex:
         self.max_unit_tokens = max(lengths)
         self.n_truncated = sum(n > self.spec.max_seq_length for n in lengths)
 
-        key_src = json.dumps([model_id, self.revision, with_heading, self.units_sha256, self.spec.max_seq_length])
-        self.cache_key = hashlib.sha256(key_src.encode("utf-8")).hexdigest()[:24]
+        self.cache_key = cache_key(model_id, self.revision, with_heading, self.units_sha256, self.spec.max_seq_length,
+                                   device)
         cache_file = CACHE_DIR / f"{self.cache_key}.npy"
         if cache_file.exists():
             self.matrix = np.load(cache_file)
             self.from_cache = True
             self.encode_seconds = 0.0
         else:
-            torch.cuda.synchronize()
+            if device == "cuda":
+                torch.cuda.synchronize()
             t0 = time.perf_counter()
             self.matrix = self.model.encode(texts, batch_size=batch_size, normalize_embeddings=True,
                                             convert_to_numpy=True, show_progress_bar=False).astype(np.float32)
-            torch.cuda.synchronize()
+            if device == "cuda":
+                torch.cuda.synchronize()
             self.encode_seconds = time.perf_counter() - t0
             self.from_cache = False
             CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -135,17 +157,18 @@ class DenseIndex:
             (CACHE_DIR / f"{self.cache_key}.json").write_text(json.dumps({
                 "model_id": model_id, "revision": self.revision, "with_heading": with_heading,
                 "units_sha256": self.units_sha256, "max_seq_length": self.spec.max_seq_length,
-                "n_units": len(self.units), "shape": list(self.matrix.shape),
+                "n_units": len(self.units), "shape": list(self.matrix.shape), "device": device,
             }, indent=2), encoding="utf-8")
         if self.matrix.shape[0] != len(self.units):
             raise ValueError(f"cached matrix has {self.matrix.shape[0]} rows, expected {len(self.units)}")
 
     @classmethod
-    def from_config(cls, path: Path = RETRIEVAL_CONFIG) -> "DenseIndex":
-        """The index chosen in decision #4, entirely from configs/retrieval.toml."""
+    def from_config(cls, path: Path = RETRIEVAL_CONFIG, device: str = "cuda") -> "DenseIndex":
+        """The index chosen in decision #4, entirely from configs/retrieval.toml. device: see the module docstring."""
         cfg = load_retrieval_config(path)
         index = cls(cfg["model_id"], bool(cfg["with_heading"]), revision=cfg["revision"],
-                    max_seq_length=int(cfg["max_seq_length"]), query_prefix=cfg.get("query_prefix", ""))
+                    max_seq_length=int(cfg["max_seq_length"]), query_prefix=cfg.get("query_prefix", ""),
+                    device=device)
         index.top_k = int(cfg["top_k"])
         return index
 
