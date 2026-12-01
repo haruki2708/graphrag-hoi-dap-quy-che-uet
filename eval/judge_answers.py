@@ -65,6 +65,7 @@ JUDGE_SYSTEM_V2 = f"{_V1_BODY}\n{GROUNDING_RULES}\n{_V1_FORMAT_LINE}"
 JUDGE_SYSTEMS = {"v1": JUDGE_SYSTEM, "v2": JUDGE_SYSTEM_V2}
 
 MAX_JUDGE_CALLS_PER_MIN = 37.5  # stay under 40 new judge calls per minute on the NIM free tier
+INVALID_VERDICT = "reply is not a valid verdict JSON"  # counted as an error (log, metadata, exit code)
 MAX_CONSECUTIVE_ERRORS = 5      # GLM failing this many times in a row: stop (never switch judge mid-run)
 
 NO_SOURCE_TEXT ="(Không có nguyên văn: câu hỏi nằm ngoài nội dung quy chế; chấm theo đáp án mẫu.)"
@@ -153,7 +154,8 @@ def judge_file(path: Path, version: str, selection: set | None, overwrite: bool,
     if existing and not overwrite:
         print(f"LỖI: đã có {existing}; không ghi đè (dùng --overwrite nếu muốn thay).", file=sys.stderr)
         return 2
-    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    with path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
     if selection is not None:
         try:
             rows = select_rows(rows, system_of(path), selection)
@@ -187,9 +189,18 @@ def judge_file(path: Path, version: str, selection: set | None, overwrite: bool,
                 next_fresh_at = started + 60.0 / MAX_JUDGE_CALLS_PER_MIN
             first_called = min(first_called, result.called_at) if first_called else result.called_at
             verdict = result.parsed or {}
-            out_rows.append({**row, "judge_label": verdict.get("label", ""), "judge_reason": verdict.get("reason", ""),
+            # A reply that is not a valid verdict (no JSON, or a label outside LABELS) is an error like an HTTP
+            # failure: it is listed in errors, printed, and makes the exit code 1 (it is not cached, so a rerun
+            # with --overwrite asks again).
+            invalid = verdict.get("label") not in LABELS
+            if invalid:
+                errors.append({"id": row["id"], "run": row["run"], "http_code": None,
+                               "error": INVALID_VERDICT})
+                print(f"  LỖI judge {row['id']} run {row['run']}: {INVALID_VERDICT}")
+            out_rows.append({**row, "judge_label": "" if invalid else verdict["label"],
+                             "judge_reason": verdict.get("reason", ""),
                              "judge_model": result.model_served or result.model_requested,
-                             "judge_error": "" if result.parsed else "reply is not a valid verdict JSON", **extra})
+                             "judge_error": INVALID_VERDICT if invalid else "", **extra})
         except LLMError as e:
             consecutive_errors += 1
             next_fresh_at = started + 60.0 / MAX_JUDGE_CALLS_PER_MIN
@@ -222,6 +233,7 @@ def judge_file(path: Path, version: str, selection: set | None, overwrite: bool,
         metadata.update({
             "judge_prompt_version": version, "judge_prompt_sha256": prompt_sha256(version),
             "manifest": manifest_name, "n_rows": len(out_rows),
+            "invalid_verdicts": sum(r["judge_error"] == INVALID_VERDICT for r in out_rows),
             "note": ("Prompt v2 (quy tắc căn cứ, chủ dự án chốt 27/10/2026) chưa được kiểm độ trùng với chấm tay; "
                      "nhãn chỉ để tham khảo.") if version == "v2" else metadata["note"],
         })

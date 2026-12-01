@@ -324,5 +324,50 @@ class QuestionSetRunEvalTests(unittest.TestCase):
             self.assertIn(stem, err.getvalue())
 
 
+
+class JudgeInvalidVerdictTests(unittest.TestCase):
+    """A reply that is not a valid verdict counts as an error in the log, the metadata and the exit code."""
+
+    def test_invalid_verdicts_are_errors(self):
+        import csv
+        import tempfile
+        from unittest import mock
+
+        from eval import judge_answers as ja
+        from eval import retrieval_metrics as rm
+
+        replies = {0: {"label": "dung", "reason": "ok"}, 1: None, 2: {"label": "tot", "reason": "?"}}
+
+        def fake_complete(role, system, messages, json_schema=None, run=0, **kwargs):
+            run_no = int(messages[0]["content"].split("RUN=")[1][0])
+            return LLMResult(text="x", parsed=replies[run_no], role=role, provider="fake", model_requested="m",
+                             model_served="m", run=0, finish_reason="stop", input_tokens=1, output_tokens=1,
+                             latency_s=0.0, attempts=1, called_at="2026-12-01T00:00:00+07:00", from_cache=True,
+                             structured_output=True)
+
+        questions = {q["id"]: q for q in rm.load_dev_questions()}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "2026-12-01_graphrag_dev.csv"
+            with path.open("w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=["id", "run", "answer", "error", "source_ids"])
+                writer.writeheader()
+                for run in range(3):
+                    writer.writerow({"id": "dev-m001", "run": run, "answer": f"RUN={run}", "error": "",
+                                     "source_ids": "qc3626.d16"})
+            out = io.StringIO()
+            with mock.patch.object(ja, "complete", fake_complete), redirect_stdout(out):
+                code = ja.judge_file(path, "v2", None, False, questions, {"qc3626.d16": "t"}, None)
+            self.assertEqual(code, 1)
+            self.assertIn("lỗi: 2", out.getvalue())
+            self.assertEqual(out.getvalue().count(ja.INVALID_VERDICT), 2)
+            meta = json.loads((Path(tmp) / "2026-12-01_graphrag_dev_judged_v2.json").read_text(encoding="utf-8"))
+            self.assertEqual(meta["invalid_verdicts"], 2)
+            self.assertEqual([(e["run"], e["http_code"]) for e in meta["errors"]], [("1", None), ("2", None)])
+            with (Path(tmp) / "2026-12-01_graphrag_dev_judged_v2.csv").open(encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual([r["judge_label"] for r in rows], ["dung", "", ""])
+            self.assertEqual([bool(r["judge_error"]) for r in rows], [False, True, True])
+
+
 if __name__ == "__main__":
     unittest.main()
