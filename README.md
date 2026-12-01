@@ -47,7 +47,7 @@ Nếu chưa có mô hình bge-m3 thì cộng thêm thời gian tải ≈ 2,3 GB;
 ## 1. Lấy mã nguồn
 
 ```
-git clone https://github.com/tuaanh666/graphrag-hoi-dap-quy-che-uet.git
+git clone https://github.com/haruki2708/graphrag-hoi-dap-quy-che-uet.git
 cd graphrag-hoi-dap-quy-che-uet
 ```
 
