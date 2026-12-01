@@ -30,6 +30,7 @@ from dotenv import load_dotenv  # noqa: E402
 load_dotenv(REPO_ROOT / ".env")  # HF_HOME before any HuggingFace import
 
 import argparse  # noqa: E402
+import dataclasses  # noqa: E402
 import hashlib  # noqa: E402
 import csv  # noqa: E402
 import json  # noqa: E402
@@ -48,9 +49,9 @@ UNITS_PATH = REPO_ROOT / "data" / "processed" / "qc3626_content_units.jsonl"
 LLM_CONFIG = REPO_ROOT / "configs" / "llm.toml"
 RETRIEVAL_CONFIG = REPO_ROOT / "configs" / "retrieval.toml"
 RESULTS_DIR = REPO_ROOT / "eval" / "results"
-SYSTEMS = ("llm_only", "rag_baseline", "rag_baseline_k12", "graphrag", "graphrag_t2c")
-RETRIEVAL_SYSTEMS = ("rag_baseline", "rag_baseline_k12", "graphrag", "graphrag_t2c")
-GRAPH_SYSTEMS = ("graphrag", "graphrag_t2c")
+SYSTEMS = ("llm_only", "rag_baseline", "rag_baseline_k12", "graphrag", "graphrag_t2c", "graphrag_c12")
+RETRIEVAL_SYSTEMS = ("rag_baseline", "rag_baseline_k12", "graphrag", "graphrag_t2c", "graphrag_c12")
+GRAPH_SYSTEMS = ("graphrag", "graphrag_t2c", "graphrag_c12")
 OUTPUT_REFERENCE = RESULTS_DIR / "2026-10-27_rag_baseline_dev.csv"  # output tokens per call for --estimate
 VN_TZ = timezone(timedelta(hours=7))
 
@@ -127,7 +128,7 @@ def evaluate(system: str, questions: list[dict], runs: int, effort: str | None, 
                     result, retrieved = systems.rag_baseline(q["question"], index, run=run, effort=effort, **kwargs)
                 elif system == "rag_baseline_k12":
                     result, retrieved = systems.rag_baseline_k12(q["question"], index, run=run, effort=effort, **kwargs)
-                elif system == "graphrag":
+                elif system in ("graphrag", "graphrag_c12"):  # same call; graphrag_c12 differs in its retriever config
                     result, retrieved, _ = systems.graphrag(q["question"], retriever, run=run, effort=effort,
                                                             retrieval=retrieval, **kwargs)
                 elif system == "graphrag_t2c":
@@ -311,11 +312,14 @@ def main(argv: list[str] | None = None) -> int:
     t2c = None
     if args.system in GRAPH_SYSTEMS:
         from src.kg.load_neo4j import neo4j_driver
-        from src.retrieval.graph import GraphRetriever
+        from src.retrieval.graph import GraphConfig, GraphRetriever
 
         driver = neo4j_driver()
         session = driver.session()
-        retriever = GraphRetriever(index, session)
+        graph_cfg = GraphConfig.from_config()
+        if args.system == "graphrag_c12":
+            graph_cfg = dataclasses.replace(graph_cfg, **systems.C12_OVERRIDES)
+        retriever = GraphRetriever(index, session, graph_cfg)
         if args.system == "graphrag_t2c":
             from src.retrieval.text2cypher import Text2CypherRoute
 
@@ -372,6 +376,7 @@ def main(argv: list[str] | None = None) -> int:
                                                        if args.system in RETRIEVAL_SYSTEMS else None),
         "context_units": {"rag_baseline": "top_k of [dense]", "rag_baseline_k12": systems.K12,
                           "graphrag": "final list of src/retrieval/graph.py",
+                          "graphrag_c12": "final list of src/retrieval/graph.py with max_units 12, no character cap",
                           "graphrag_t2c": "entry units -> Text2Cypher units (<= 5) -> graph expansion units, "
                                           "within [graph] max_units / max_chars"}.get(args.system),
         "retrieval_index": index.metadata() if index else None,

@@ -368,6 +368,16 @@ class JudgeInvalidVerdictTests(unittest.TestCase):
             self.assertEqual([r["judge_label"] for r in rows], ["dung", "", ""])
             self.assertEqual([bool(r["judge_error"]) for r in rows], [False, True, True])
 
+class GraphragC12Tests(unittest.TestCase):
+    def test_graphrag_c12_uses_the_graphrag_call(self):
+        capture, seen = capturing()
+        retriever = FakeRetriever(ids("d44.k1", "d17.k2"))
+        rows = run_eval.evaluate("graphrag_c12", [question()], 1, None, UNITS, ARTICLES, complete_fn=capture,
+                                 retriever=retriever, graph_records={})
+        self.assertEqual(rows[0]["retrieved_ids"], ids("d44.k1", "d17.k2"))
+        self.assertEqual(seen[0][0], SYSTEM_PROMPT)
+        self.assertIn("graphrag_c12", run_eval.SYSTEMS)
+
 
 if __name__ == "__main__":
     unittest.main()

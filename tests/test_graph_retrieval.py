@@ -375,6 +375,25 @@ class GraphRetrievalNeo4jTests(unittest.TestCase):
         self.assertIn(("sem.NhomDieuKien.qc3626.d44.k1.g1", "DAN_DEN", 2), got)
         self.assertIn(("sem.NhomDieuKien.qc3626.d44.k1.g1", "GIAO_QUY_DINH", 2), got)
 
+class NoCharCapTests(unittest.TestCase):
+    def test_max_chars_none_fills_to_max_units(self):
+        hits = Counter({f"u{i}": 1 for i in range(20)})
+        cosine = {f"u{i}": 0.5 - i / 100 for i in range(20)} | {"e1": 0.9}
+        lengths = {f"u{i}": 5000 for i in range(20)} | {"e1": 100}
+        capped = gr.rank_units(["e1"], hits, cosine, lengths, gr.GraphConfig(max_units=12, max_chars=6000))
+        uncapped = gr.rank_units(["e1"], hits, cosine, lengths, gr.GraphConfig(max_units=12, max_chars=None))
+        self.assertEqual(len(capped), 2)
+        self.assertEqual([r["unit"] for r in uncapped], ["e1"] + [f"u{i}" for i in range(11)])
+
+    def test_c12_overrides(self):
+        import dataclasses
+
+        from src.qa import systems
+
+        cfg = dataclasses.replace(gr.GraphConfig.from_config(), **systems.C12_OVERRIDES)
+        self.assertEqual((cfg.max_units, cfg.max_chars), (12, None))
+        self.assertEqual(gr.GraphConfig.from_config().max_chars, 6000)  # the [graph] table is unchanged
+
 
 if __name__ == "__main__":
     unittest.main()
