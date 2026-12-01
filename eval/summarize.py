@@ -23,6 +23,10 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+
+from eval import retrieval_metrics as rm  # noqa: E402
+
 RESULTS_DIR = REPO_ROOT / "eval" / "results"
 AGREEMENT_V2 = RESULTS_DIR / "2026-11-01_judge_agreement_v2.json"  # calibration of GLM + prompt v2 (owner labels, 30 answers)
 SYSTEMS = ("llm_only", "rag_baseline")  # the default pair (T2); more systems via --system NAME=DATE (v2 only)
@@ -30,6 +34,7 @@ RETRIEVAL_SYSTEMS = ("rag_baseline", "rag_baseline_k12", "graphrag", "graphrag_t
 LABELS = ("dung", "mot_phan", "sai")
 LABEL_SCORE = {"dung": 1.0, "mot_phan": 0.5, "sai": 0.0}
 GROUP_KEYS = ("origin", "type", "delegated")
+GROUP_KEYS_V2 = GROUP_KEYS + ("nhom",)  # --question-set v2: also v1 questions vs questions new in v2
 FLOAT_FIELDS = ("recall@5", "recall@10", "mrr", "citation_recall", "citation_precision", "latency_s")
 INT_FIELDS = ("input_tokens", "output_tokens", "run")
 LIST_FIELDS = ("source_ids", "retrieved_ids", "cited_ids", "coarse_citations", "invalid_citations")
@@ -115,13 +120,14 @@ def group_summary(rows: list[dict], with_retrieval: bool) -> dict:
     return out
 
 
-def summarise_system(rows: list[dict], with_retrieval: bool, cost_usd: float | None) -> dict:
+def summarise_system(rows: list[dict], with_retrieval: bool, cost_usd: float | None,
+                     group_keys: tuple[str, ...] = GROUP_KEYS) -> dict:
     ok = [r for r in rows if not r["failed"]]
     if with_retrieval:
         check_retrieval_consistent(ok)
     out_of_scope = [r for r in ok if r["type"] == "out_of_scope"]
     groups = {"total": group_summary(ok, with_retrieval)}
-    for key in GROUP_KEYS:
+    for key in group_keys:
         values = sorted({str(r[key]).lower() for r in ok})
         groups[key] = {v: group_summary([r for r in ok if str(r[key]).lower() == v], with_retrieval) for v in values}
     return {
@@ -179,11 +185,11 @@ def read_judged_rows(path: Path, version: str) -> list[dict]:
 
 
 def judge_v2_metadata(results_dir: Path, date: str, agreement_path: Path,
-                      system_dates: dict[str, str] | None = None) -> dict:
+                      system_dates: dict[str, str] | None = None, set_suffix: str = "") -> dict:
     """Prompt version + hash (identical in every system's judged_v2.json) and the calibration read from the agreement file."""
     hashes = {}
     for system, date in (system_dates or {s: date for s in SYSTEMS}).items():
-        meta_path = results_dir / f"{date}_{system}_dev{judged_suffix('v2')}.json"
+        meta_path = results_dir / f"{date}_{system}_dev{set_suffix}{judged_suffix('v2')}.json"
         if not meta_path.exists():
             raise MissingInput(f"thiếu file {meta_path.name} (metadata của lượt chấm v2). Tạo bằng: python eval/judge_answers.py "
                                f"eval/results/{date}_{system}_dev.csv --judge-prompt v2")
@@ -225,8 +231,16 @@ def citation_validity(rows: list[dict]) -> dict:
 
 
 def build_summary(date: str, version: str = "v1", results_dir: Path = RESULTS_DIR,
-                  agreement_path: Path = AGREEMENT_V2, system_dates: dict[str, str] | None = None) -> dict:
-    """system_dates: system -> date of its result files (v2 only); default: SYSTEMS, all at `date`."""
+                  agreement_path: Path = AGREEMENT_V2, system_dates: dict[str, str] | None = None,
+                  question_set: str = "v1") -> dict:
+    """system_dates: system -> date of its result files (v2 only); default: SYSTEMS, all at `date`.
+    question_set (v2 judge only): "v2" reads <date>_<system>_dev_qv2* files and adds the group "nhom"
+    (v1 = question of the v1 dev set, v2_moi = new in v2)."""
+    if question_set != "v1" and version != "v2":
+        raise MissingInput("--question-set chỉ dùng với --judge-prompt v2")
+    set_suffix = rm.question_set_suffix(question_set)
+    group_keys = GROUP_KEYS if question_set == "v1" else GROUP_KEYS_V2
+    v1_ids = {q["id"] for q in rm.load_dev_questions(rm.QUESTION_SETS["v1"])}
     if system_dates and version != "v2":
         raise MissingInput("--system chỉ dùng với --judge-prompt v2 (bản tổng hợp v1 giữ nguyên như T2)")
     if version == "v1":
@@ -235,7 +249,7 @@ def build_summary(date: str, version: str = "v1", results_dir: Path = RESULTS_DI
                    "note": "Giám khảo CHƯA được hiệu chỉnh; nhãn và điểm chỉ để tham khảo.",
                    "systems": {}, "lowest": {}}
     else:
-        meta = judge_v2_metadata(results_dir, date, agreement_path, system_dates)
+        meta = judge_v2_metadata(results_dir, date, agreement_path, system_dates, set_suffix)
         cal = meta["calibration"]
         summary = {"date": date, "split": "dev", "judge_calibrated": True, **meta,
                    "judge_score_mapping": LABEL_SCORE,
@@ -244,14 +258,21 @@ def build_summary(date: str, version: str = "v1", results_dir: Path = RESULTS_DI
                    "systems": {}, "lowest": {}}
     if system_dates:
         summary["system_dates"] = dict(system_dates)
+    if question_set != "v1":
+        path = rm.QUESTION_SETS[question_set]
+        summary["question_set"] = question_set
+        summary["questions_file"] = path.relative_to(REPO_ROOT).as_posix()
     for system, sys_date in (system_dates or {s: date for s in SYSTEMS}).items():
-        stem = results_dir / f"{sys_date}_{system}_dev"
+        stem = results_dir / f"{sys_date}_{system}_dev{set_suffix}"
         rows = read_judged_rows(Path(f"{stem}{judged_suffix(version)}.csv"), version)
         run_json = Path(f"{stem}.json")
         if not run_json.exists():
             raise MissingInput(f"thiếu file {run_json.name} (kết quả run_eval, dùng cho chi phí)")
         cost = json.loads(run_json.read_text(encoding="utf-8")).get("cost_usd")
-        summary["systems"][system] = summarise_system(rows, system in RETRIEVAL_SYSTEMS, cost)
+        if question_set != "v1":
+            for r in rows:
+                r["nhom"] = rm.question_group(r["id"], v1_ids)
+        summary["systems"][system] = summarise_system(rows, system in RETRIEVAL_SYSTEMS, cost, group_keys)
         if version == "v2":
             summary["systems"][system]["citation_validity"] = citation_validity([r for r in rows if not r["failed"]])
         summary["lowest"][system] = lowest(rows)
@@ -282,7 +303,7 @@ def print_comparison(summary: dict) -> None:
         print(f"  {name:<17} điểm {fmt(g['judge_score'])} | cit R {fmt(g['citation_recall'])} P "
               f"{fmt(g['citation_precision'])} | hợp lệ {cv.get('valid_rate')} (cả điều {cv.get('coarse')}, không có "
               f"{cv.get('invalid')}) | {ret_txt} | ${s['cost_usd']}")
-    for key in ("type", "origin"):
+    for key in [k for k in ("type", "origin", "nhom") if k in next(iter(summary["systems"].values()))["groups"]]:
         values = sorted({v for s in summary["systems"].values() for v in s["groups"][key]})
         for v in values:
             cells = [f"{name} {s['groups'][key][v]['judge_score']['mean']}" for name, s in summary["systems"].items()
@@ -300,6 +321,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--judge-prompt", choices=("v1", "v2"), default="v1")
     parser.add_argument("--agreement", type=Path, default=AGREEMENT_V2,
                         help="judge_agreement.py result for prompt v2 (only used with --judge-prompt v2)")
+    parser.add_argument("--question-set", choices=sorted(rm.QUESTION_SETS), default="v1",
+                        help="v2 judge only: read <date>_<system>_dev_qv2* and add the group nhom (v1 / v2_moi)")
     parser.add_argument("--system", action="append", metavar="NAME=DATE",
                         help="v2 only: add or move a system, e.g. graphrag=2026-12-01 (repeatable); the summary is "
                              "written under the latest date")
@@ -307,14 +330,16 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         system_dates = parse_system_dates(args.system, args.date)
-        summary = build_summary(args.date, args.judge_prompt, RESULTS_DIR, args.agreement, system_dates)
+        summary = build_summary(args.date, args.judge_prompt, RESULTS_DIR, args.agreement, system_dates,
+                                args.question_set)
     except MissingInput as e:
         print(f"LỖI: {e}", file=sys.stderr)
         return 2
 
     out_date = max(system_dates.values()) if system_dates else args.date
+    set_suffix = rm.question_set_suffix(args.question_set)
     out = RESULTS_DIR / (f"{out_date}_summary_dev.json" if args.judge_prompt == "v1"
-                         else f"{out_date}_summary_dev_judge_v2.json")
+                         else f"{out_date}_summary_dev{set_suffix}_judge_v2.json")
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.judge_prompt == "v2":
         print(f"Giám khảo: prompt v2, sha256 {summary['judge_prompt_sha256'][:12]}…, hiệu chỉnh "
@@ -324,7 +349,7 @@ def main(argv: list[str] | None = None) -> int:
     for system, s in summary["systems"].items():
         print(f"== {system} | dòng {s['rows']} (lỗi {s['failed_rows']}) | lượt {s['runs']} | token {s['tokens']} | "
               f"chi phí ${s['cost_usd']} | latency trung vị {s['latency_median_s']} s")
-        for name, g in [("tổng", s["groups"]["total"])] + [(f"{k}={v}", g) for k in GROUP_KEYS
+        for name, g in [("tổng", s["groups"]["total"])] + [(f"{k}={v}", g) for k in GROUP_KEYS_V2 if k in s["groups"]
                                                            for v, g in s["groups"][k].items()]:
             ret = g.get("retrieval")
             ret_txt = f" | R@5 {ret['recall@5']} R@10 {ret['recall@10']} MRR {ret['mrr']}" if ret else ""

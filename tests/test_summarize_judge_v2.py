@@ -189,5 +189,42 @@ class MoreSystemsTests(unittest.TestCase):
                 sm.build_summary(DATE, "v2", Path(tmp), agreement, {"llm_only": DATE, "graphrag": "2026-12-01"})
 
 
+
+class QuestionSetTests(unittest.TestCase):
+    def test_set_names(self):
+        from eval import retrieval_metrics as rm
+
+        self.assertEqual(rm.question_set_suffix("v1"), "")
+        self.assertEqual(rm.question_set_suffix("v2"), "_qv2")
+        self.assertEqual(rm.question_set_of("2026-12-01_graphrag_dev_qv2_judged_v2.csv"), "v2")
+        self.assertEqual(rm.question_set_of("2026-10-27_rag_baseline_dev.csv"), "v1")
+        v1 = {q["id"] for q in rm.load_dev_questions(rm.QUESTION_SETS["v1"])}
+        self.assertEqual((rm.question_group("dev-s04", v1), rm.question_group("dev-g001", v1)), ("v1", "v2_moi"))
+
+    def test_v2_set_reads_qv2_files_and_groups_by_nhom(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            agreement = make_v2_fixture(tmp)
+            for system in sm.SYSTEMS:  # rename the fixture to the _qv2 names and add one new v2 question
+                rows = read_rows(tmp / f"{DATE}_{system}_dev_judged_v2.csv")
+                new = dict(rows[0], id="dev-g001", origin="generated")
+                with (tmp / f"{DATE}_{system}_dev_qv2_judged_v2.csv").open("w", encoding="utf-8", newline="") as f:
+                    writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+                    writer.writeheader()
+                    writer.writerows(rows + [new])
+                for suffix in ("_judged_v2.json", ".json"):
+                    (tmp / f"{DATE}_{system}_dev_qv2{suffix}").write_text(
+                        (tmp / f"{DATE}_{system}_dev{suffix}").read_text(encoding="utf-8"), encoding="utf-8")
+            summary = sm.build_summary(DATE, "v2", tmp, agreement, question_set="v2")
+        groups = summary["systems"]["rag_baseline"]["groups"]
+        self.assertEqual(sorted(groups["nhom"]), ["v1", "v2_moi"])
+        self.assertEqual(groups["nhom"]["v2_moi"]["n_questions"], 1)
+        self.assertEqual(summary["question_set"], "v2")
+
+    def test_question_set_needs_v2_judge(self):
+        with self.assertRaises(sm.MissingInput):
+            sm.build_summary(DATE, "v1", question_set="v2")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -245,11 +245,13 @@ def main(argv: list[str]) -> int:
               "[--judge-prompt v1|v2] [--manifest <json>]", file=sys.stderr)
         return 2
     selection = load_selection(Path(manifest)) if manifest else None
-    questions = {q["id"]: q for q in rm.load_dev_questions()}
     with UNITS_PATH.open(encoding="utf-8") as f:
         unit_text = {u["id"]: u["text"] for u in map(json.loads, f)}
     code = 0
     for arg in args:
+        # The question set comes from the file name: <date>_<system>_dev_qv2.csv -> v2 (PLAN #10), else v1
+        question_set = rm.question_set_of(Path(arg).name)
+        questions = {q["id"]: q for q in rm.load_dev_questions(rm.QUESTION_SETS[question_set])}
         code = max(code, judge_file(Path(arg), version, selection, overwrite, questions, unit_text,
                                     Path(manifest).name if manifest else None))
     return code

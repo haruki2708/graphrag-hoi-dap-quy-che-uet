@@ -287,5 +287,22 @@ class NewSystemsTests(unittest.TestCase):
                          round(6000 / 1e6 * 0.1 + 2400 / 1e6 * 0.5, 6))
 
 
+
+class QuestionSetRunEvalTests(unittest.TestCase):
+    def test_v2_result_names_carry_qv2(self):
+        import tempfile
+        from datetime import datetime
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as tmp:
+            stem = f"{datetime.now(run_eval.VN_TZ):%Y-%m-%d}_llm_only_dev_qv2"
+            (Path(tmp) / f"{stem}.csv").write_text("x", encoding="utf-8")
+            err = io.StringIO()
+            with mock.patch.object(run_eval, "RESULTS_DIR", Path(tmp)), redirect_stderr(err):
+                code = run_eval.main(["--system", "llm_only", "--question-set", "v2", "--ids", "dev-g001"])
+            self.assertEqual(code, 2)
+            self.assertIn(stem, err.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

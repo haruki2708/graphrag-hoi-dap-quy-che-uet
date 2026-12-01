@@ -5,12 +5,33 @@ needed. Questions without source_ids (out_of_scope) are excluded from Recall/Hit
 """
 
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEV_PATH = REPO_ROOT / "data" / "eval" / "questions_v1_dev.jsonl"
 GROUP_KEYS = ("origin", "type", "delegated")
+
+
+# Question sets (PLAN #10): v2 dev = v1 dev (same bytes) + dev-g001..g022. Result files of a non-v1 set carry
+# "_q<set>" after "_dev" (e.g. 2026-12-01_graphrag_dev_qv2.csv); v1 file names are unchanged.
+QUESTION_SETS = {"v1": DEV_PATH, "v2": REPO_ROOT / "data" / "eval" / "questions_v2_dev.jsonl"}
+
+
+def question_set_suffix(question_set: str) -> str:
+    return "" if question_set == "v1" else f"_q{question_set}"
+
+
+def question_set_of(name: str) -> str:
+    """The question set of a result file name: "<...>_dev_qv2[...]" -> "v2", anything else -> "v1"."""
+    match = re.search(r"_dev_q(v\d+)(?:_|\.|$)", name)
+    return match.group(1) if match else "v1"
+
+
+def question_group(qid: str, v1_ids: set[str]) -> str:
+    """Group of a question for v2 reports: "v1" (in the v1 dev set) or "v2_moi" (new in v2)."""
+    return "v1" if qid in v1_ids else "v2_moi"
 
 
 def load_dev_questions(path: Path = DEV_PATH) -> list[dict]:
