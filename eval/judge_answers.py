@@ -146,8 +146,10 @@ def _utf8_console() -> None:
 
 def judge_file(path: Path, version: str, selection: set | None, overwrite: bool, questions: dict,
                unit_text: dict[str, str], manifest_name: str | None) -> int:
-    if not re.search(r"_dev(_qv\d+)?\.csv$", path.name):  # dev results only: *_dev.csv or *_dev_qv2.csv
-        print("LỖI: chỉ chấm file kết quả trên dev (*_dev.csv hoặc *_dev_qv2.csv).", file=sys.stderr)
+    # dev results (*_dev.csv, *_dev_qv2.csv) or the locked test set at T9 (*_test_qv2_1.csv, PLAN 5b)
+    if not re.search(r"(_dev(_qv\d+)?|_test_qv2_1)\.csv$", path.name):
+        print("LỖI: chỉ chấm file kết quả trên dev (*_dev.csv, *_dev_qv2.csv) hoặc test v2.1 (*_test_qv2_1.csv).",
+              file=sys.stderr)
         return 2
     outputs = output_paths(path, version, selection is not None)
     existing = [p.name for p in outputs if p.exists()]
@@ -261,9 +263,16 @@ def main(argv: list[str]) -> int:
         unit_text = {u["id"]: u["text"] for u in map(json.loads, f)}
     code = 0
     for arg in args:
-        # The question set comes from the file name: <date>_<system>_dev_qv2.csv -> v2 (PLAN #10), else v1
-        question_set = rm.question_set_of(Path(arg).name)
-        questions = {q["id"]: q for q in rm.load_dev_questions(rm.QUESTION_SETS[question_set])}
+        # The question set comes from the file name: <date>_<system>_dev_qv2.csv -> v2 (PLAN #10), else v1;
+        # <date>_<system>_test_qv2_1.csv -> the locked test v2.1 (sha256 checked; its source_ids give "Căn cứ đúng")
+        name = Path(arg).name
+        try:
+            loaded = (rm.load_test_questions(rm.test_set_of(name)) if rm.split_of(name) == "test"
+                      else rm.load_dev_questions(rm.QUESTION_SETS[rm.question_set_of(name)]))
+        except ValueError as e:
+            print(f"LỖI: {e}", file=sys.stderr)
+            return 2
+        questions = {q["id"]: q for q in loaded}
         code = max(code, judge_file(Path(arg), version, selection, overwrite, questions, unit_text,
                                     Path(manifest).name if manifest else None))
     return code

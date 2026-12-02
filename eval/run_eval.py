@@ -11,7 +11,12 @@ ranking and the Cypher calls. Every unit id put into a context must be one of th
 --estimate counts the input tokens of every prompt with the Anthropic count_tokens endpoint (free, no answer call,
 nothing written) and estimates output tokens from the 2026-10-27 rag_baseline run.
 
-Only the dev split is allowed (--split test is refused). Writes eval/results/<date>_<system>_dev.csv
+Dev by default. --split test (T9, PLAN 5b exception) runs the one locked test set: --question-set v2.1 only
+(data/eval/questions_v2_1_test.jsonl, sha256 checked, every record split == "test"), the whole set (no --ids /
+--limit), and once per system: a test result file of the system on any date is refused even with --overwrite.
+--retry-errors <csv> reruns only the rows of that test file whose answer call failed (HTTP / timeout) and logs it.
+Test results: eval/results/<date>_<system>_test_qv2_1.csv/.json; no dev file is read on that path (the graph
+reference check is dev only). Writes eval/results/<date>_<system>_dev.csv
 (PLAN section 6; "_<effort>" is added only when --effort differs from the answer role's default) and a
 .json with metadata (commit, configs, system prompt hash and text, library versions, tokens, cost).
 Existing result files are never overwritten unless --overwrite is given.
@@ -34,6 +39,7 @@ import dataclasses  # noqa: E402
 import hashlib  # noqa: E402
 import csv  # noqa: E402
 import json  # noqa: E402
+import re  # noqa: E402
 import subprocess  # noqa: E402
 import tomllib  # noqa: E402
 from datetime import datetime, timedelta, timezone  # noqa: E402
@@ -96,7 +102,7 @@ class CostCapExceeded(Exception):
 def evaluate(system: str, questions: list[dict], runs: int, effort: str | None, unit_ids: set[str],
              article_ids: set[str], complete_fn=None, index=None, pricing: dict | None = None,
              max_cost: float | None = None, retriever=None, graph_records: dict | None = None,
-             t2c=None) -> list[dict]:
+             t2c=None, split: str = "dev", only: set[tuple[str, int]] | None = None) -> list[dict]:
     """One row per question x run. complete_fn/index/retriever can be injected for tests.
     graphrag: retrieval runs once per question (it does not depend on the run); its trace goes into graph_records
     (question id -> GraphRetrieval.record() without the triples and node names) when a dict is given.
@@ -104,13 +110,17 @@ def evaluate(system: str, questions: list[dict], runs: int, effort: str | None, 
     graph_records[question id]["t2c"].
 
     A call that still fails after the LLM layer's retries gives a row with "error" set; the loop goes on.
+    split: every question must have this split ("dev" unless the test path, T9). only: (id, run) pairs to answer
+    (--retry-errors); other runs are skipped and a question with no listed run is not retrieved.
     With pricing and max_cost, raises CostCapExceeded once the new calls' cost passes max_cost.
     """
     kwargs = {"complete_fn": complete_fn} if complete_fn else {}
     rows, spent = [], 0.0
     for q in questions:
-        if q.get("split") != "dev":
-            raise ValueError(f"{q['id']}: only dev questions may be evaluated")
+        if q.get("split") != split:
+            raise ValueError(f"{q['id']}: only {split} questions may be evaluated here")
+        if only is not None and not any((q["id"], run) in only for run in range(runs)):
+            continue
         retrieval = retriever.retrieve(q["question"]) if system in GRAPH_SYSTEMS else None
         t2c_result = t2c.run(q["question"], retrieval) if system == "graphrag_t2c" else None
         if retrieval is not None and graph_records is not None:
@@ -121,6 +131,8 @@ def evaluate(system: str, questions: list[dict], runs: int, effort: str | None, 
                 record["t2c"] = t2c_result.record()
             graph_records[q["id"]] = record
         for run in range(runs):
+            if only is not None and (q["id"], run) not in only:
+                continue
             try:
                 if system == "llm_only":
                     result, retrieved = systems.llm_only(q["question"], run=run, effort=effort, **kwargs)
@@ -255,6 +267,66 @@ def git_commit() -> str:
     return subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True).stdout.strip()
 
 
+def git_state() -> dict:
+    """git_dirty: a tracked file differs from HEAD (line-ending-only differences ignored); untracked files counted
+    apart (data/processed/semantic/ holds a few that are never committed)."""
+    diff = subprocess.run(["git", "diff", "--ignore-cr-at-eol", "--quiet", "HEAD"], cwd=REPO_ROOT)
+    untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=REPO_ROOT,
+                               capture_output=True, text=True).stdout.split()
+    return {"git_dirty": diff.returncode != 0, "git_untracked_files": len(untracked)}
+
+
+TEST_RESULT_RE = r"\d{{4}}-\d{{2}}-\d{{2}}_{system}(?:_(?:low|medium|high|xhigh|max))?_test{suffix}\.(?:csv|json)"
+
+
+def existing_test_results(system: str, question_set: str, results_dir: Path = RESULTS_DIR) -> list[str]:
+    """Test result files of this system for this test set, on any date and with any effort suffix."""
+    pattern = re.compile(TEST_RESULT_RE.format(system=re.escape(system),
+                                               suffix=re.escape(rm.test_set_suffix(question_set))))
+    return sorted(p.name for p in results_dir.glob("*") if pattern.fullmatch(p.name))
+
+
+def _number(value):
+    if value in (None, ""):
+        return None
+    return float(value) if "." in str(value) else int(value)
+
+
+def retry_errors(path: Path, system: str, questions: list[dict], runs: int, effort, unit_ids, article_ids,
+                 kwargs: dict, pricing: dict, max_cost: float | None, now: datetime) -> int:
+    """Answer again only the rows of a test result file whose answer call failed; every other row is kept as it is.
+    The csv is rewritten with the new rows in place and the .json gets updated totals and a retries log entry."""
+    with path.open(encoding="utf-8") as f:
+        old = list(csv.DictReader(f))
+    failed = {(r["id"], int(r["run"])) for r in old if r["error"]}
+    if not failed:
+        print(f"{path.name}: không có dòng lỗi, không chạy bù gì.")
+        return 0
+    print(f"Chạy bù {len(failed)} dòng lỗi của {path.name}: {sorted(failed)}")
+    new_rows = evaluate(system, questions, runs, effort, unit_ids, article_ids, pricing=pricing, max_cost=max_cost,
+                        split="test", only=failed, **kwargs)
+    by_key = {(r["id"], r["run"]): r for r in new_rows}
+    merged = [by_key.get((r["id"], int(r["run"])), r) for r in old]
+    write_csv(path, merged)
+    meta_path = path.with_suffix(".json")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    tin = sum(_number(r["input_tokens"]) or 0 for r in merged)
+    tout = sum(_number(r["output_tokens"]) or 0 for r in merged)
+    fresh = [r for r in new_rows if not r["error"]]
+    retry_cost = cost_usd(new_rows, pricing, fresh_only=True)
+    meta["tokens"] = {"input": tin, "output": tout}
+    meta["cost_usd"] = round(tin / 1e6 * pricing["input_per_mtok"] + tout / 1e6 * pricing["output_per_mtok"], 6)
+    meta["errors"] = [{"id": r["id"], "run": int(r["run"]), "error": r["error"]} for r in merged if r["error"]]
+    meta.setdefault("retries", []).append({
+        "at": now.isoformat(timespec="seconds"), "git_commit": git_commit(), **git_state(),
+        "rows": sorted(f"{i}#run{n}" for i, n in failed), "answered": len(fresh),
+        "still_failed": len(new_rows) - len(fresh), "cost_usd": retry_cost})
+    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Chạy bù xong: {len(fresh)}/{len(failed)} dòng có câu trả lời, chi phí ${retry_cost} | lỗi còn lại: "
+          f"{len(meta['errors'])}")
+    return 1 if meta["errors"] else 0
+
+
 def _utf8_console() -> None:
     """UTF-8 stdout/stderr on Windows consoles; skipped for streams that cannot be reconfigured (tests)."""
     for stream, kwargs in ((sys.stdout, {"encoding": "utf-8", "line_buffering": True}),
@@ -265,7 +337,7 @@ def _utf8_console() -> None:
 
 def main(argv: list[str] | None = None) -> int:
     _utf8_console()
-    parser = argparse.ArgumentParser(description="Run a baseline on the dev split.")
+    parser = argparse.ArgumentParser(description="Run a system on the dev split (or, at T9, on the locked test set).")
     parser.add_argument("--system", choices=SYSTEMS, required=True)
     parser.add_argument("--split", default="dev")
     pick = parser.add_mutually_exclusive_group()
@@ -276,16 +348,32 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--overwrite", action="store_true", help="replace existing result files")
     parser.add_argument("--max-cost", type=float, default=1.0,
                         help="stop when new answer calls in this invocation cost more than this (USD)")
-    parser.add_argument("--question-set", choices=sorted(rm.QUESTION_SETS), default="v1",
-                        help="dev question set (PLAN #10); v2 result files are named <date>_<system>_dev_qv2.*")
+    parser.add_argument("--question-set", choices=sorted(rm.QUESTION_SETS) + sorted(rm.TEST_QUESTION_SETS),
+                        default="v1", help="dev: v1 / v2 (v2 files are <date>_<system>_dev_qv2.*); test: v2.1 only")
+    parser.add_argument("--retry-errors", type=Path, metavar="CSV",
+                        help="test only: answer again just the rows of this result file whose answer call failed")
     parser.add_argument("--estimate", action="store_true",
                         help="count prompt tokens (count_tokens endpoint) and estimate the cost; no answer call, no file")
     parser.add_argument("--graph-reference", type=Path,
                         default=RESULTS_DIR / "2026-12-01_graph_retrieval_dev.json",
                         help="graphrag: graph_retrieval_dev.py result whose final lists should be the same")
     args = parser.parse_args(argv)
-    if args.split != "dev":
-        print(f"LỖI: split {args.split!r} bị từ chối; chỉ chạy trên dev (test chỉ chạy ở T9).", file=sys.stderr)
+    if args.split not in ("dev", "test"):
+        print(f"LỖI: split {args.split!r} bị từ chối.", file=sys.stderr)
+        return 2
+    test = args.split == "test"
+    if test and args.question_set not in rm.TEST_QUESTION_SETS:
+        print(f"LỖI: test chỉ chạy bộ {sorted(rm.TEST_QUESTION_SETS)} (--question-set), không chạy "
+              f"{args.question_set!r}.", file=sys.stderr)
+        return 2
+    if not test and args.question_set not in rm.QUESTION_SETS:
+        print(f"LỖI: bộ câu hỏi {args.question_set!r} chỉ dùng với --split test.", file=sys.stderr)
+        return 2
+    if test and (args.ids or args.limit):
+        print("LỖI: test chạy đúng một lần trên cả bộ câu; không dùng --ids / --limit.", file=sys.stderr)
+        return 2
+    if args.retry_errors and not test:
+        print("LỖI: --retry-errors chỉ dùng cho test.", file=sys.stderr)
         return 2
 
     llm_cfg = tomllib.loads(LLM_CONFIG.read_text(encoding="utf-8"))
@@ -294,13 +382,32 @@ def main(argv: list[str] | None = None) -> int:
     effort = args.effort or default_effort
     now = datetime.now(VN_TZ)
     suffix = f"_{effort}" if effort != default_effort else ""
-    stem = f"{now:%Y-%m-%d}_{args.system}{suffix}_dev{rm.question_set_suffix(args.question_set)}"
-    existing = [p.name for p in (RESULTS_DIR / f"{stem}.csv", RESULTS_DIR / f"{stem}.json") if p.exists()]
-    if existing and not args.overwrite and not args.estimate:
-        print(f"LỖI: đã có {existing}; không ghi đè (dùng --overwrite nếu muốn thay).", file=sys.stderr)
-        return 2
-    questions_path = rm.QUESTION_SETS[args.question_set]
-    questions = select(rm.load_dev_questions(questions_path), args.ids, args.limit)
+    if test:
+        stem = f"{now:%Y-%m-%d}_{args.system}{suffix}_test{rm.test_set_suffix(args.question_set)}"
+        existing = existing_test_results(args.system, args.question_set, RESULTS_DIR)
+        if args.retry_errors:
+            if args.retry_errors.name not in existing or args.retry_errors.suffix != ".csv":
+                print(f"LỖI: {args.retry_errors.name} không phải file kết quả test của {args.system} "
+                      f"(có: {existing}).", file=sys.stderr)
+                return 2
+        elif existing:
+            print(f"LỖI: {args.system} đã chạy test ({existing}). Test chỉ chạy một lần; --overwrite không áp dụng. "
+                  "Chỉ được chạy bù dòng lỗi bằng --retry-errors <csv>.", file=sys.stderr)
+            return 2
+        questions_path = rm.TEST_QUESTION_SETS[args.question_set]
+        try:
+            questions = rm.load_test_questions(args.question_set)
+        except ValueError as e:
+            print(f"LỖI: {e}", file=sys.stderr)
+            return 2
+    else:
+        stem = f"{now:%Y-%m-%d}_{args.system}{suffix}_dev{rm.question_set_suffix(args.question_set)}"
+        existing = [p.name for p in (RESULTS_DIR / f"{stem}.csv", RESULTS_DIR / f"{stem}.json") if p.exists()]
+        if existing and not args.overwrite and not args.estimate:
+            print(f"LỖI: đã có {existing}; không ghi đè (dùng --overwrite nếu muốn thay).", file=sys.stderr)
+            return 2
+        questions_path = rm.QUESTION_SETS[args.question_set]
+        questions = select(rm.load_dev_questions(questions_path), args.ids, args.limit)
     print(f"[{args.system}] effort={effort} | {len(questions)} câu × {args.runs} lượt = "
           f"tối đa {len(questions) * args.runs} lời gọi answer (lời gọi đã có trong cache không tính phí)")
 
@@ -335,10 +442,22 @@ def main(argv: list[str] | None = None) -> int:
     if args.estimate:
         out_mean = mean_output_tokens()
         complete_fn = estimating_complete(token_counter(answer_cfg["model"]), out_mean, answer_cfg["model"])
+    if args.retry_errors:
+        try:
+            return retry_errors(RESULTS_DIR / args.retry_errors.name, args.system, questions, args.runs, args.effort, unit_ids,
+                                article_ids, {"index": index, "retriever": retriever, "t2c": t2c}, pricing,
+                                args.max_cost, now)
+        except CostCapExceeded as e:
+            print(f"DỪNG: {e}. File kết quả giữ nguyên.", file=sys.stderr)
+            return 3
+        finally:
+            if session is not None:
+                session.close()
+                driver.close()
     try:
         rows = evaluate(args.system, questions, args.runs, args.effort, unit_ids, article_ids, index=index,
                         pricing=None if args.estimate else pricing, max_cost=args.max_cost, retriever=retriever,
-                        graph_records=graph_records, complete_fn=complete_fn, t2c=t2c)
+                        graph_records=graph_records, complete_fn=complete_fn, t2c=t2c, split=args.split)
     except CostCapExceeded as e:
         print(f"DỪNG: {e}. Không ghi file kết quả; câu trả lời đã có vẫn nằm trong cache.", file=sys.stderr)
         return 3
@@ -367,8 +486,9 @@ def main(argv: list[str] | None = None) -> int:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     write_csv(RESULTS_DIR / f"{stem}.csv", rows)
     meta = {
-        "run_at": now.isoformat(timespec="seconds"), "git_commit": git_commit(), "system": args.system,
-        "split": "dev", "question_set": args.question_set,
+        "run_at": now.isoformat(timespec="seconds"), "git_commit": git_commit(),
+        **(git_state() if test else {}), "system": args.system,
+        "split": args.split, "question_set": args.question_set,
         "questions_file": questions_path.relative_to(REPO_ROOT).as_posix(),
         "questions_sha256": hashlib.sha256(questions_path.read_bytes()).hexdigest(),
         "question_ids": [q["id"] for q in questions], "runs": args.runs, "effort": effort,
@@ -386,7 +506,8 @@ def main(argv: list[str] | None = None) -> int:
         "graph": retriever.metadata() if retriever else None,
         "text2cypher": t2c.metadata() if t2c else None,
         "text2cypher_summary": t2c_summary(graph_records) if t2c else None,
-        "graph_reference_check": graph_reference_check(graph_records, args.graph_reference) if retriever else None,
+        "graph_reference_check": (graph_reference_check(graph_records, args.graph_reference)
+                                  if retriever and not test else None),  # dev reference only
         "graph_per_question": graph_records or None,
         "context_ids_all_content_units": True if args.system in RETRIEVAL_SYSTEMS else None,
         "system_prompt_sha256": prompt_sha256(), "system_prompt": SYSTEM_PROMPT,

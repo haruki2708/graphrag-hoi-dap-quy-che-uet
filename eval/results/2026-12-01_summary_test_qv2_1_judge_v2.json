@@ -1,0 +1,3747 @@
+{
+  "date": "2026-12-01",
+  "split": "test",
+  "judge_calibrated": true,
+  "judge_prompt_version": "v2",
+  "judge_prompt_sha256": "4e4d7b55a6b0ee15e5fdb043413cdc87696b69137ff953a3f1c82e82aeba2912",
+  "judge_models": [
+    "z-ai/glm-5.3-flash"
+  ],
+  "calibration": {
+    "agreement_file": "eval/results/2026-11-01_judge_agreement_v2.json",
+    "computed_at": "2026-11-01T15:41:28+07:00",
+    "n": 30,
+    "agree": 28,
+    "agreement": 0.9333,
+    "kappa": 0.8983,
+    "kappa_linear_weighted": 0.9275,
+    "note": "Chỉnh prompt trên chính 30 mẫu hiệu chỉnh nên số này có phần lạc quan; kiểm thêm khoảng 10 mẫu mới ở T5."
+  },
+  "judge_score_mapping": {
+    "dung": 1.0,
+    "mot_phan": 0.5,
+    "sai": 0.0
+  },
+  "note": "Giám khảo chính thức: GLM-5.3-Flash + prompt v2 (xác nhận 01/11/2026); hiệu chỉnh 28/30, kappa 0.8983. Chỉnh prompt trên chính 30 mẫu hiệu chỉnh nên số này có phần lạc quan; kiểm thêm khoảng 10 mẫu mới ở T5.",
+  "systems": {
+    "llm_only": {
+      "rows": 84,
+      "failed_rows": 0,
+      "runs": [
+        0,
+        1,
+        2
+      ],
+      "groups": {
+        "total": {
+          "n_questions": 28,
+          "judge_score": {
+            "mean": 0.3155,
+            "min": 0.2857,
+            "max": 0.375
+          },
+          "labels": {
+            "dung": {
+              "mean": 4.3333,
+              "min": 4,
+              "max": 5
+            },
+            "mot_phan": {
+              "mean": 9.0,
+              "min": 8,
+              "max": 11
+            },
+            "sai": {
+              "mean": 14.6667,
+              "min": 12,
+              "max": 16
+            }
+          },
+          "citation_recall": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "citation_precision": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "origin": {
+          "generated": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 8.0,
+                "min": 8,
+                "max": 8
+              }
+            },
+            "citation_recall": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "citation_precision": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            }
+          },
+          "manual": {
+            "n_questions": 20,
+            "judge_score": {
+              "mean": 0.4417,
+              "min": 0.4,
+              "max": 0.525
+            },
+            "labels": {
+              "dung": {
+                "mean": 4.3333,
+                "min": 4,
+                "max": 5
+              },
+              "mot_phan": {
+                "mean": 9.0,
+                "min": 8,
+                "max": 11
+              },
+              "sai": {
+                "mean": 6.6667,
+                "min": 4,
+                "max": 8
+              }
+            },
+            "citation_recall": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "citation_precision": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "type": {
+          "conditional": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 0.2292,
+              "min": 0.1875,
+              "max": 0.3125
+            },
+            "labels": {
+              "dung": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "mot_phan": {
+                "mean": 3.6667,
+                "min": 3,
+                "max": 5
+              },
+              "sai": {
+                "mean": 4.3333,
+                "min": 3,
+                "max": 5
+              }
+            },
+            "citation_recall": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "citation_precision": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            }
+          },
+          "multi": {
+            "n_questions": 10,
+            "judge_score": {
+              "mean": 0.0833,
+              "min": 0.05,
+              "max": 0.1
+            },
+            "labels": {
+              "dung": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "mot_phan": {
+                "mean": 1.6667,
+                "min": 1,
+                "max": 2
+              },
+              "sai": {
+                "mean": 8.3333,
+                "min": 8,
+                "max": 9
+              }
+            },
+            "citation_recall": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "citation_precision": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            }
+          },
+          "out_of_scope": {
+            "n_questions": 4,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 4.0,
+                "min": 4,
+                "max": 4
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "citation_precision": {
+              "mean": null,
+              "min": null,
+              "max": null
+            }
+          },
+          "single": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 0.3611,
+              "min": 0.25,
+              "max": 0.5
+            },
+            "labels": {
+              "dung": {
+                "mean": 0.3333,
+                "min": 0,
+                "max": 1
+              },
+              "mot_phan": {
+                "mean": 3.6667,
+                "min": 3,
+                "max": 4
+              },
+              "sai": {
+                "mean": 2.0,
+                "min": 1,
+                "max": 3
+              }
+            },
+            "citation_recall": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "citation_precision": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "delegated": {
+          "false": {
+            "n_questions": 22,
+            "judge_score": {
+              "mean": 0.3334,
+              "min": 0.2955,
+              "max": 0.4091
+            },
+            "labels": {
+              "dung": {
+                "mean": 4.0,
+                "min": 4,
+                "max": 4
+              },
+              "mot_phan": {
+                "mean": 6.6667,
+                "min": 5,
+                "max": 10
+              },
+              "sai": {
+                "mean": 11.3333,
+                "min": 8,
+                "max": 13
+              }
+            },
+            "citation_recall": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "citation_precision": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            }
+          },
+          "true": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 0.25,
+              "min": 0.25,
+              "max": 0.25
+            },
+            "labels": {
+              "dung": {
+                "mean": 0.3333,
+                "min": 0,
+                "max": 1
+              },
+              "mot_phan": {
+                "mean": 2.3333,
+                "min": 1,
+                "max": 3
+              },
+              "sai": {
+                "mean": 3.3333,
+                "min": 3,
+                "max": 4
+              }
+            },
+            "citation_recall": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "citation_precision": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      },
+      "out_of_scope_dung_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_coarse_citations": 9,
+      "n_invalid_citations": 2,
+      "unstable_questions": [
+        "test-002",
+        "test-004",
+        "test-007",
+        "test-008",
+        "test-009",
+        "test-010",
+        "test-012",
+        "test-013",
+        "test-014",
+        "test-016"
+      ],
+      "tokens": {
+        "input": 59775,
+        "output": 109222
+      },
+      "cost_usd": 0.060589,
+      "latency_median_s": 6.721,
+      "citation_validity": {
+        "valid": 13,
+        "coarse": 9,
+        "invalid": 2,
+        "total": 24,
+        "valid_rate": 0.5417,
+        "existing_rate": 0.9167
+      }
+    },
+    "rag_baseline": {
+      "rows": 84,
+      "failed_rows": 0,
+      "runs": [
+        0,
+        1,
+        2
+      ],
+      "groups": {
+        "total": {
+          "n_questions": 28,
+          "judge_score": {
+            "mean": 0.9286,
+            "min": 0.9286,
+            "max": 0.9286
+          },
+          "labels": {
+            "dung": {
+              "mean": 26.0,
+              "min": 26,
+              "max": 26
+            },
+            "mot_phan": {
+              "mean": 0.0,
+              "min": 0,
+              "max": 0
+            },
+            "sai": {
+              "mean": 2.0,
+              "min": 2,
+              "max": 2
+            }
+          },
+          "citation_recall": {
+            "mean": 0.9398,
+            "min": 0.9306,
+            "max": 0.9444
+          },
+          "citation_precision": {
+            "mean": 0.784,
+            "min": 0.7646,
+            "max": 0.8111
+          },
+          "retrieval": {
+            "recall@5": 0.9167,
+            "recall@10": 0.9444,
+            "mrr": 0.9062,
+            "n": 24
+          }
+        },
+        "origin": {
+          "generated": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 0.875,
+              "min": 0.875,
+              "max": 0.875
+            },
+            "labels": {
+              "dung": {
+                "mean": 7.0,
+                "min": 7,
+                "max": 7
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9028,
+              "min": 0.875,
+              "max": 0.9167
+            },
+            "citation_precision": {
+              "mean": 0.8528,
+              "min": 0.825,
+              "max": 0.8667
+            },
+            "retrieval": {
+              "recall@5": 0.8334,
+              "recall@10": 0.9167,
+              "mrr": 1.0,
+              "n": 8
+            }
+          },
+          "manual": {
+            "n_questions": 20,
+            "judge_score": {
+              "mean": 0.95,
+              "min": 0.95,
+              "max": 0.95
+            },
+            "labels": {
+              "dung": {
+                "mean": 19.0,
+                "min": 19,
+                "max": 19
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9583,
+              "min": 0.9583,
+              "max": 0.9583
+            },
+            "citation_precision": {
+              "mean": 0.7496,
+              "min": 0.7135,
+              "max": 0.7833
+            },
+            "retrieval": {
+              "recall@5": 0.9583,
+              "recall@10": 0.9583,
+              "mrr": 0.8594,
+              "n": 16
+            }
+          }
+        },
+        "type": {
+          "conditional": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.0,
+                "min": 8,
+                "max": 8
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9861,
+              "min": 0.9583,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.8458,
+              "min": 0.825,
+              "max": 0.8875
+            },
+            "retrieval": {
+              "recall@5": 0.9167,
+              "recall@10": 0.9583,
+              "mrr": 0.9375,
+              "n": 8
+            }
+          },
+          "multi": {
+            "n_questions": 10,
+            "judge_score": {
+              "mean": 0.8,
+              "min": 0.8,
+              "max": 0.8
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.0,
+                "min": 8,
+                "max": 8
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 2.0,
+                "min": 2,
+                "max": 2
+              }
+            },
+            "citation_recall": {
+              "mean": 0.8667,
+              "min": 0.8667,
+              "max": 0.8667
+            },
+            "citation_precision": {
+              "mean": 0.9222,
+              "min": 0.9,
+              "max": 0.9333
+            },
+            "retrieval": {
+              "recall@5": 0.8667,
+              "recall@10": 0.9,
+              "mrr": 0.95,
+              "n": 10
+            }
+          },
+          "out_of_scope": {
+            "n_questions": 4,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 4.0,
+                "min": 4,
+                "max": 4
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "citation_precision": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "retrieval": {
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null,
+              "n": 0
+            }
+          },
+          "single": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.4713,
+              "min": 0.4028,
+              "max": 0.5056
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.7917,
+              "n": 6
+            }
+          }
+        },
+        "delegated": {
+          "false": {
+            "n_questions": 22,
+            "judge_score": {
+              "mean": 0.9545,
+              "min": 0.9545,
+              "max": 0.9545
+            },
+            "labels": {
+              "dung": {
+                "mean": 21.0,
+                "min": 21,
+                "max": 21
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9382,
+              "min": 0.9259,
+              "max": 0.9444
+            },
+            "citation_precision": {
+              "mean": 0.8019,
+              "min": 0.7741,
+              "max": 0.8389
+            },
+            "retrieval": {
+              "recall@5": 0.9074,
+              "recall@10": 0.9259,
+              "mrr": 0.9167,
+              "n": 18
+            }
+          },
+          "true": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 0.8333,
+              "min": 0.8333,
+              "max": 0.8333
+            },
+            "labels": {
+              "dung": {
+                "mean": 5.0,
+                "min": 5,
+                "max": 5
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9444,
+              "min": 0.9444,
+              "max": 0.9444
+            },
+            "citation_precision": {
+              "mean": 0.7306,
+              "min": 0.7278,
+              "max": 0.7361
+            },
+            "retrieval": {
+              "recall@5": 0.9444,
+              "recall@10": 1.0,
+              "mrr": 0.875,
+              "n": 6
+            }
+          }
+        }
+      },
+      "out_of_scope_dung_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_coarse_citations": 7,
+      "n_invalid_citations": 0,
+      "unstable_questions": [],
+      "tokens": {
+        "input": 207918,
+        "output": 69437
+      },
+      "cost_usd": 0.05551,
+      "latency_median_s": 3.505,
+      "citation_validity": {
+        "valid": 166,
+        "coarse": 7,
+        "invalid": 0,
+        "total": 173,
+        "valid_rate": 0.9595,
+        "existing_rate": 1.0
+      }
+    },
+    "rag_baseline_k12": {
+      "rows": 84,
+      "failed_rows": 0,
+      "runs": [
+        0,
+        1,
+        2
+      ],
+      "groups": {
+        "total": {
+          "n_questions": 28,
+          "judge_score": {
+            "mean": 0.9524,
+            "min": 0.9464,
+            "max": 0.9643
+          },
+          "labels": {
+            "dung": {
+              "mean": 26.3333,
+              "min": 26,
+              "max": 27
+            },
+            "mot_phan": {
+              "mean": 0.6667,
+              "min": 0,
+              "max": 1
+            },
+            "sai": {
+              "mean": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "citation_recall": {
+            "mean": 0.9629,
+            "min": 0.9444,
+            "max": 0.9722
+          },
+          "citation_precision": {
+            "mean": 0.7146,
+            "min": 0.6806,
+            "max": 0.7351
+          },
+          "retrieval": {
+            "recall@5": 0.9167,
+            "recall@10": 0.9444,
+            "mrr": 0.9062,
+            "n": 24
+          }
+        },
+        "origin": {
+          "generated": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 0.9583,
+              "min": 0.9375,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 7.3333,
+                "min": 7,
+                "max": 8
+              },
+              "mot_phan": {
+                "mean": 0.6667,
+                "min": 0,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9305,
+              "min": 0.875,
+              "max": 0.9583
+            },
+            "citation_precision": {
+              "mean": 0.7952,
+              "min": 0.75,
+              "max": 0.8438
+            },
+            "retrieval": {
+              "recall@5": 0.8334,
+              "recall@10": 0.9167,
+              "mrr": 1.0,
+              "n": 8
+            }
+          },
+          "manual": {
+            "n_questions": 20,
+            "judge_score": {
+              "mean": 0.95,
+              "min": 0.95,
+              "max": 0.95
+            },
+            "labels": {
+              "dung": {
+                "mean": 19.0,
+                "min": 19,
+                "max": 19
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9792,
+              "min": 0.9792,
+              "max": 0.9792
+            },
+            "citation_precision": {
+              "mean": 0.6743,
+              "min": 0.6458,
+              "max": 0.6964
+            },
+            "retrieval": {
+              "recall@5": 0.9583,
+              "recall@10": 0.9583,
+              "mrr": 0.8594,
+              "n": 16
+            }
+          }
+        },
+        "type": {
+          "conditional": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 0.9792,
+              "min": 0.9375,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 7.6667,
+                "min": 7,
+                "max": 8
+              },
+              "mot_phan": {
+                "mean": 0.3333,
+                "min": 0,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9722,
+              "min": 0.9167,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.75,
+              "min": 0.6979,
+              "max": 0.8333
+            },
+            "retrieval": {
+              "recall@5": 0.9167,
+              "recall@10": 0.9583,
+              "mrr": 0.9375,
+              "n": 8
+            }
+          },
+          "multi": {
+            "n_questions": 10,
+            "judge_score": {
+              "mean": 0.8833,
+              "min": 0.85,
+              "max": 0.9
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.6667,
+                "min": 8,
+                "max": 9
+              },
+              "mot_phan": {
+                "mean": 0.3333,
+                "min": 0,
+                "max": 1
+              },
+              "sai": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9333,
+              "min": 0.9333,
+              "max": 0.9333
+            },
+            "citation_precision": {
+              "mean": 0.8694,
+              "min": 0.825,
+              "max": 0.9083
+            },
+            "retrieval": {
+              "recall@5": 0.8667,
+              "recall@10": 0.9,
+              "mrr": 0.95,
+              "n": 10
+            }
+          },
+          "out_of_scope": {
+            "n_questions": 4,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 4.0,
+                "min": 4,
+                "max": 4
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "citation_precision": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "retrieval": {
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null,
+              "n": 0
+            }
+          },
+          "single": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.4094,
+              "min": 0.3155,
+              "max": 0.496
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.7917,
+              "n": 6
+            }
+          }
+        },
+        "delegated": {
+          "false": {
+            "n_questions": 22,
+            "judge_score": {
+              "mean": 0.9394,
+              "min": 0.9318,
+              "max": 0.9545
+            },
+            "labels": {
+              "dung": {
+                "mean": 20.3333,
+                "min": 20,
+                "max": 21
+              },
+              "mot_phan": {
+                "mean": 0.6667,
+                "min": 0,
+                "max": 1
+              },
+              "sai": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9506,
+              "min": 0.9259,
+              "max": 0.963
+            },
+            "citation_precision": {
+              "mean": 0.7114,
+              "min": 0.662,
+              "max": 0.7454
+            },
+            "retrieval": {
+              "recall@5": 0.9074,
+              "recall@10": 0.9259,
+              "mrr": 0.9167,
+              "n": 18
+            }
+          },
+          "true": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.7242,
+              "min": 0.7044,
+              "max": 0.7361
+            },
+            "retrieval": {
+              "recall@5": 0.9444,
+              "recall@10": 1.0,
+              "mrr": 0.875,
+              "n": 6
+            }
+          }
+        }
+      },
+      "out_of_scope_dung_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_coarse_citations": 4,
+      "n_invalid_citations": 0,
+      "unstable_questions": [
+        "test-024",
+        "test-028"
+      ],
+      "tokens": {
+        "input": 414408,
+        "output": 77057
+      },
+      "cost_usd": 0.079969,
+      "latency_median_s": 3.766,
+      "citation_validity": {
+        "valid": 193,
+        "coarse": 4,
+        "invalid": 0,
+        "total": 197,
+        "valid_rate": 0.9797,
+        "existing_rate": 1.0
+      }
+    },
+    "graphrag": {
+      "rows": 84,
+      "failed_rows": 0,
+      "runs": [
+        0,
+        1,
+        2
+      ],
+      "groups": {
+        "total": {
+          "n_questions": 28,
+          "judge_score": {
+            "mean": 0.9702,
+            "min": 0.9643,
+            "max": 0.9821
+          },
+          "labels": {
+            "dung": {
+              "mean": 26.3333,
+              "min": 26,
+              "max": 27
+            },
+            "mot_phan": {
+              "mean": 1.6667,
+              "min": 1,
+              "max": 2
+            },
+            "sai": {
+              "mean": 0.0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "citation_recall": {
+            "mean": 0.9861,
+            "min": 0.9861,
+            "max": 0.9861
+          },
+          "citation_precision": {
+            "mean": 0.6913,
+            "min": 0.6785,
+            "max": 0.7046
+          },
+          "retrieval": {
+            "recall@5": 0.9167,
+            "recall@10": 0.9583,
+            "mrr": 0.9062,
+            "n": 24
+          }
+        },
+        "origin": {
+          "generated": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 0.9375,
+              "min": 0.9375,
+              "max": 0.9375
+            },
+            "labels": {
+              "dung": {
+                "mean": 7.0,
+                "min": 7,
+                "max": 7
+              },
+              "mot_phan": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9583,
+              "min": 0.9583,
+              "max": 0.9583
+            },
+            "citation_precision": {
+              "mean": 0.8118,
+              "min": 0.7854,
+              "max": 0.8458
+            },
+            "retrieval": {
+              "recall@5": 0.8334,
+              "recall@10": 0.9167,
+              "mrr": 1.0,
+              "n": 8
+            }
+          },
+          "manual": {
+            "n_questions": 20,
+            "judge_score": {
+              "mean": 0.9833,
+              "min": 0.975,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 19.3333,
+                "min": 19,
+                "max": 20
+              },
+              "mot_phan": {
+                "mean": 0.6667,
+                "min": 0,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.631,
+              "min": 0.6131,
+              "max": 0.6548
+            },
+            "retrieval": {
+              "recall@5": 0.9583,
+              "recall@10": 0.9792,
+              "mrr": 0.8594,
+              "n": 16
+            }
+          }
+        },
+        "type": {
+          "conditional": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.0,
+                "min": 8,
+                "max": 8
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.7389,
+              "min": 0.6917,
+              "max": 0.7937
+            },
+            "retrieval": {
+              "recall@5": 0.9167,
+              "recall@10": 0.9583,
+              "mrr": 0.9375,
+              "n": 8
+            }
+          },
+          "multi": {
+            "n_questions": 10,
+            "judge_score": {
+              "mean": 0.9167,
+              "min": 0.9,
+              "max": 0.95
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.3333,
+                "min": 8,
+                "max": 9
+              },
+              "mot_phan": {
+                "mean": 1.6667,
+                "min": 1,
+                "max": 2
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9667,
+              "min": 0.9667,
+              "max": 0.9667
+            },
+            "citation_precision": {
+              "mean": 0.8694,
+              "min": 0.8583,
+              "max": 0.8917
+            },
+            "retrieval": {
+              "recall@5": 0.8667,
+              "recall@10": 0.9333,
+              "mrr": 0.95,
+              "n": 10
+            }
+          },
+          "out_of_scope": {
+            "n_questions": 4,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 4.0,
+                "min": 4,
+                "max": 4
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "citation_precision": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "retrieval": {
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null,
+              "n": 0
+            }
+          },
+          "single": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.3307,
+              "min": 0.3016,
+              "max": 0.3611
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.7917,
+              "n": 6
+            }
+          }
+        },
+        "delegated": {
+          "false": {
+            "n_questions": 22,
+            "judge_score": {
+              "mean": 0.9621,
+              "min": 0.9545,
+              "max": 0.9773
+            },
+            "labels": {
+              "dung": {
+                "mean": 20.3333,
+                "min": 20,
+                "max": 21
+              },
+              "mot_phan": {
+                "mean": 1.6667,
+                "min": 1,
+                "max": 2
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9815,
+              "min": 0.9815,
+              "max": 0.9815
+            },
+            "citation_precision": {
+              "mean": 0.6772,
+              "min": 0.6593,
+              "max": 0.6954
+            },
+            "retrieval": {
+              "recall@5": 0.9074,
+              "recall@10": 0.9445,
+              "mrr": 0.9167,
+              "n": 18
+            }
+          },
+          "true": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.7334,
+              "min": 0.7321,
+              "max": 0.7361
+            },
+            "retrieval": {
+              "recall@5": 0.9444,
+              "recall@10": 1.0,
+              "mrr": 0.875,
+              "n": 6
+            }
+          }
+        }
+      },
+      "out_of_scope_dung_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_coarse_citations": 3,
+      "n_invalid_citations": 0,
+      "unstable_questions": [
+        "test-010"
+      ],
+      "tokens": {
+        "input": 357012,
+        "output": 76625
+      },
+      "cost_usd": 0.074014,
+      "latency_median_s": 3.666,
+      "citation_validity": {
+        "valid": 209,
+        "coarse": 3,
+        "invalid": 0,
+        "total": 212,
+        "valid_rate": 0.9858,
+        "existing_rate": 1.0
+      }
+    },
+    "graphrag_t2c": {
+      "rows": 84,
+      "failed_rows": 0,
+      "runs": [
+        0,
+        1,
+        2
+      ],
+      "groups": {
+        "total": {
+          "n_questions": 28,
+          "judge_score": {
+            "mean": 0.9702,
+            "min": 0.9643,
+            "max": 0.9821
+          },
+          "labels": {
+            "dung": {
+              "mean": 26.3333,
+              "min": 26,
+              "max": 27
+            },
+            "mot_phan": {
+              "mean": 1.6667,
+              "min": 1,
+              "max": 2
+            },
+            "sai": {
+              "mean": 0.0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "citation_recall": {
+            "mean": 0.9861,
+            "min": 0.9861,
+            "max": 0.9861
+          },
+          "citation_precision": {
+            "mean": 0.6865,
+            "min": 0.676,
+            "max": 0.7021
+          },
+          "retrieval": {
+            "recall@5": 0.9167,
+            "recall@10": 0.9722,
+            "mrr": 0.9062,
+            "n": 24
+          }
+        },
+        "origin": {
+          "generated": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 0.9375,
+              "min": 0.9375,
+              "max": 0.9375
+            },
+            "labels": {
+              "dung": {
+                "mean": 7.0,
+                "min": 7,
+                "max": 7
+              },
+              "mot_phan": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9583,
+              "min": 0.9583,
+              "max": 0.9583
+            },
+            "citation_precision": {
+              "mean": 0.7837,
+              "min": 0.7573,
+              "max": 0.8177
+            },
+            "retrieval": {
+              "recall@5": 0.8334,
+              "recall@10": 0.9583,
+              "mrr": 1.0,
+              "n": 8
+            }
+          },
+          "manual": {
+            "n_questions": 20,
+            "judge_score": {
+              "mean": 0.9833,
+              "min": 0.975,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 19.3333,
+                "min": 19,
+                "max": 20
+              },
+              "mot_phan": {
+                "mean": 0.6667,
+                "min": 0,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.6379,
+              "min": 0.6131,
+              "max": 0.6652
+            },
+            "retrieval": {
+              "recall@5": 0.9583,
+              "recall@10": 0.9792,
+              "mrr": 0.8594,
+              "n": 16
+            }
+          }
+        },
+        "type": {
+          "conditional": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.0,
+                "min": 8,
+                "max": 8
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.7107,
+              "min": 0.6635,
+              "max": 0.7656
+            },
+            "retrieval": {
+              "recall@5": 0.9167,
+              "recall@10": 1.0,
+              "mrr": 0.9375,
+              "n": 8
+            }
+          },
+          "multi": {
+            "n_questions": 10,
+            "judge_score": {
+              "mean": 0.9167,
+              "min": 0.9,
+              "max": 0.95
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.3333,
+                "min": 8,
+                "max": 9
+              },
+              "mot_phan": {
+                "mean": 1.6667,
+                "min": 1,
+                "max": 2
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9667,
+              "min": 0.9667,
+              "max": 0.9667
+            },
+            "citation_precision": {
+              "mean": 0.8806,
+              "min": 0.875,
+              "max": 0.8917
+            },
+            "retrieval": {
+              "recall@5": 0.8667,
+              "recall@10": 0.9333,
+              "mrr": 0.95,
+              "n": 10
+            }
+          },
+          "out_of_scope": {
+            "n_questions": 4,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 4.0,
+                "min": 4,
+                "max": 4
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "citation_precision": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "retrieval": {
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null,
+              "n": 0
+            }
+          },
+          "single": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.3307,
+              "min": 0.3016,
+              "max": 0.3611
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.7917,
+              "n": 6
+            }
+          }
+        },
+        "delegated": {
+          "false": {
+            "n_questions": 22,
+            "judge_score": {
+              "mean": 0.9621,
+              "min": 0.9545,
+              "max": 0.9773
+            },
+            "labels": {
+              "dung": {
+                "mean": 20.3333,
+                "min": 20,
+                "max": 21
+              },
+              "mot_phan": {
+                "mean": 1.6667,
+                "min": 1,
+                "max": 2
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9815,
+              "min": 0.9815,
+              "max": 0.9815
+            },
+            "citation_precision": {
+              "mean": 0.6708,
+              "min": 0.656,
+              "max": 0.6921
+            },
+            "retrieval": {
+              "recall@5": 0.9074,
+              "recall@10": 0.963,
+              "mrr": 0.9167,
+              "n": 18
+            }
+          },
+          "true": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.7334,
+              "min": 0.7321,
+              "max": 0.7361
+            },
+            "retrieval": {
+              "recall@5": 0.9444,
+              "recall@10": 1.0,
+              "mrr": 0.875,
+              "n": 6
+            }
+          }
+        }
+      },
+      "out_of_scope_dung_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_coarse_citations": 3,
+      "n_invalid_citations": 0,
+      "unstable_questions": [
+        "test-010"
+      ],
+      "tokens": {
+        "input": 356271,
+        "output": 77948
+      },
+      "cost_usd": 0.074601,
+      "latency_median_s": 3.666,
+      "citation_validity": {
+        "valid": 216,
+        "coarse": 3,
+        "invalid": 0,
+        "total": 219,
+        "valid_rate": 0.9863,
+        "existing_rate": 1.0
+      }
+    },
+    "graphrag_c12": {
+      "rows": 84,
+      "failed_rows": 0,
+      "runs": [
+        0,
+        1,
+        2
+      ],
+      "groups": {
+        "total": {
+          "n_questions": 28,
+          "judge_score": {
+            "mean": 0.9762,
+            "min": 0.9643,
+            "max": 0.9821
+          },
+          "labels": {
+            "dung": {
+              "mean": 26.6667,
+              "min": 26,
+              "max": 27
+            },
+            "mot_phan": {
+              "mean": 1.3333,
+              "min": 1,
+              "max": 2
+            },
+            "sai": {
+              "mean": 0.0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "citation_recall": {
+            "mean": 0.9861,
+            "min": 0.9861,
+            "max": 0.9861
+          },
+          "citation_precision": {
+            "mean": 0.7025,
+            "min": 0.6951,
+            "max": 0.7097
+          },
+          "retrieval": {
+            "recall@5": 0.9167,
+            "recall@10": 0.9583,
+            "mrr": 0.9062,
+            "n": 24
+          }
+        },
+        "origin": {
+          "generated": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 0.9792,
+              "min": 0.9375,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 7.6667,
+                "min": 7,
+                "max": 8
+              },
+              "mot_phan": {
+                "mean": 0.3333,
+                "min": 0,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9583,
+              "min": 0.9583,
+              "max": 0.9583
+            },
+            "citation_precision": {
+              "mean": 0.816,
+              "min": 0.7958,
+              "max": 0.8375
+            },
+            "retrieval": {
+              "recall@5": 0.8334,
+              "recall@10": 0.9167,
+              "mrr": 1.0,
+              "n": 8
+            }
+          },
+          "manual": {
+            "n_questions": 20,
+            "judge_score": {
+              "mean": 0.975,
+              "min": 0.975,
+              "max": 0.975
+            },
+            "labels": {
+              "dung": {
+                "mean": 19.0,
+                "min": 19,
+                "max": 19
+              },
+              "mot_phan": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.6458,
+              "min": 0.6354,
+              "max": 0.6562
+            },
+            "retrieval": {
+              "recall@5": 0.9583,
+              "recall@10": 0.9792,
+              "mrr": 0.8594,
+              "n": 16
+            }
+          }
+        },
+        "type": {
+          "conditional": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.0,
+                "min": 8,
+                "max": 8
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.6931,
+              "min": 0.6792,
+              "max": 0.7
+            },
+            "retrieval": {
+              "recall@5": 0.9167,
+              "recall@10": 0.9583,
+              "mrr": 0.9375,
+              "n": 8
+            }
+          },
+          "multi": {
+            "n_questions": 10,
+            "judge_score": {
+              "mean": 0.9333,
+              "min": 0.9,
+              "max": 0.95
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.6667,
+                "min": 8,
+                "max": 9
+              },
+              "mot_phan": {
+                "mean": 1.3333,
+                "min": 1,
+                "max": 2
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9667,
+              "min": 0.9667,
+              "max": 0.9667
+            },
+            "citation_precision": {
+              "mean": 0.9206,
+              "min": 0.9083,
+              "max": 0.9267
+            },
+            "retrieval": {
+              "recall@5": 0.8667,
+              "recall@10": 0.9333,
+              "mrr": 0.95,
+              "n": 10
+            }
+          },
+          "out_of_scope": {
+            "n_questions": 4,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 4.0,
+                "min": 4,
+                "max": 4
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "citation_precision": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "retrieval": {
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null,
+              "n": 0
+            }
+          },
+          "single": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.3518,
+              "min": 0.3333,
+              "max": 0.3611
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.7917,
+              "n": 6
+            }
+          }
+        },
+        "delegated": {
+          "false": {
+            "n_questions": 22,
+            "judge_score": {
+              "mean": 0.9697,
+              "min": 0.9545,
+              "max": 0.9773
+            },
+            "labels": {
+              "dung": {
+                "mean": 20.6667,
+                "min": 20,
+                "max": 21
+              },
+              "mot_phan": {
+                "mean": 1.3333,
+                "min": 1,
+                "max": 2
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9815,
+              "min": 0.9815,
+              "max": 0.9815
+            },
+            "citation_precision": {
+              "mean": 0.6969,
+              "min": 0.6815,
+              "max": 0.7093
+            },
+            "retrieval": {
+              "recall@5": 0.9074,
+              "recall@10": 0.9445,
+              "mrr": 0.9167,
+              "n": 18
+            }
+          },
+          "true": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.7194,
+              "min": 0.7111,
+              "max": 0.7361
+            },
+            "retrieval": {
+              "recall@5": 0.9444,
+              "recall@10": 1.0,
+              "mrr": 0.875,
+              "n": 6
+            }
+          }
+        }
+      },
+      "out_of_scope_dung_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_coarse_citations": 5,
+      "n_invalid_citations": 0,
+      "unstable_questions": [
+        "test-028"
+      ],
+      "tokens": {
+        "input": 446202,
+        "output": 78015
+      },
+      "cost_usd": 0.083628,
+      "latency_median_s": 3.732,
+      "citation_validity": {
+        "valid": 208,
+        "coarse": 5,
+        "invalid": 0,
+        "total": 213,
+        "valid_rate": 0.9765,
+        "existing_rate": 1.0
+      }
+    },
+    "graphrag_fill": {
+      "rows": 84,
+      "failed_rows": 0,
+      "runs": [
+        0,
+        1,
+        2
+      ],
+      "groups": {
+        "total": {
+          "n_questions": 28,
+          "judge_score": {
+            "mean": 0.9702,
+            "min": 0.9643,
+            "max": 0.9821
+          },
+          "labels": {
+            "dung": {
+              "mean": 26.3333,
+              "min": 26,
+              "max": 27
+            },
+            "mot_phan": {
+              "mean": 1.6667,
+              "min": 1,
+              "max": 2
+            },
+            "sai": {
+              "mean": 0.0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "citation_recall": {
+            "mean": 0.9861,
+            "min": 0.9861,
+            "max": 0.9861
+          },
+          "citation_precision": {
+            "mean": 0.6843,
+            "min": 0.6768,
+            "max": 0.6976
+          },
+          "retrieval": {
+            "recall@5": 0.9167,
+            "recall@10": 0.9583,
+            "mrr": 0.9062,
+            "n": 24
+          }
+        },
+        "origin": {
+          "generated": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 0.9375,
+              "min": 0.9375,
+              "max": 0.9375
+            },
+            "labels": {
+              "dung": {
+                "mean": 7.0,
+                "min": 7,
+                "max": 7
+              },
+              "mot_phan": {
+                "mean": 1.0,
+                "min": 1,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9583,
+              "min": 0.9583,
+              "max": 0.9583
+            },
+            "citation_precision": {
+              "mean": 0.8118,
+              "min": 0.7854,
+              "max": 0.8458
+            },
+            "retrieval": {
+              "recall@5": 0.8334,
+              "recall@10": 0.9167,
+              "mrr": 1.0,
+              "n": 8
+            }
+          },
+          "manual": {
+            "n_questions": 20,
+            "judge_score": {
+              "mean": 0.9833,
+              "min": 0.975,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 19.3333,
+                "min": 19,
+                "max": 20
+              },
+              "mot_phan": {
+                "mean": 0.6667,
+                "min": 0,
+                "max": 1
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.6205,
+              "min": 0.5923,
+              "max": 0.6443
+            },
+            "retrieval": {
+              "recall@5": 0.9583,
+              "recall@10": 0.9792,
+              "mrr": 0.8594,
+              "n": 16
+            }
+          }
+        },
+        "type": {
+          "conditional": {
+            "n_questions": 8,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.0,
+                "min": 8,
+                "max": 8
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.725,
+              "min": 0.6917,
+              "max": 0.7729
+            },
+            "retrieval": {
+              "recall@5": 0.9167,
+              "recall@10": 0.9583,
+              "mrr": 0.9375,
+              "n": 8
+            }
+          },
+          "multi": {
+            "n_questions": 10,
+            "judge_score": {
+              "mean": 0.9167,
+              "min": 0.9,
+              "max": 0.95
+            },
+            "labels": {
+              "dung": {
+                "mean": 8.3333,
+                "min": 8,
+                "max": 9
+              },
+              "mot_phan": {
+                "mean": 1.6667,
+                "min": 1,
+                "max": 2
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9667,
+              "min": 0.9667,
+              "max": 0.9667
+            },
+            "citation_precision": {
+              "mean": 0.8694,
+              "min": 0.8583,
+              "max": 0.8917
+            },
+            "retrieval": {
+              "recall@5": 0.8667,
+              "recall@10": 0.9333,
+              "mrr": 0.95,
+              "n": 10
+            }
+          },
+          "out_of_scope": {
+            "n_questions": 4,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 4.0,
+                "min": 4,
+                "max": 4
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "citation_precision": {
+              "mean": null,
+              "min": null,
+              "max": null
+            },
+            "retrieval": {
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null,
+              "n": 0
+            }
+          },
+          "single": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.3214,
+              "min": 0.2738,
+              "max": 0.3611
+            },
+            "retrieval": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 0.7917,
+              "n": 6
+            }
+          }
+        },
+        "delegated": {
+          "false": {
+            "n_questions": 22,
+            "judge_score": {
+              "mean": 0.9621,
+              "min": 0.9545,
+              "max": 0.9773
+            },
+            "labels": {
+              "dung": {
+                "mean": 20.3333,
+                "min": 20,
+                "max": 21
+              },
+              "mot_phan": {
+                "mean": 1.6667,
+                "min": 1,
+                "max": 2
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 0.9815,
+              "min": 0.9815,
+              "max": 0.9815
+            },
+            "citation_precision": {
+              "mean": 0.671,
+              "min": 0.6593,
+              "max": 0.6861
+            },
+            "retrieval": {
+              "recall@5": 0.9074,
+              "recall@10": 0.9445,
+              "mrr": 0.9167,
+              "n": 18
+            }
+          },
+          "true": {
+            "n_questions": 6,
+            "judge_score": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "labels": {
+              "dung": {
+                "mean": 6.0,
+                "min": 6,
+                "max": 6
+              },
+              "mot_phan": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              },
+              "sai": {
+                "mean": 0.0,
+                "min": 0,
+                "max": 0
+              }
+            },
+            "citation_recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "citation_precision": {
+              "mean": 0.7242,
+              "min": 0.7044,
+              "max": 0.7361
+            },
+            "retrieval": {
+              "recall@5": 0.9444,
+              "recall@10": 1.0,
+              "mrr": 0.875,
+              "n": 6
+            }
+          }
+        }
+      },
+      "out_of_scope_dung_rate": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_coarse_citations": 3,
+      "n_invalid_citations": 0,
+      "unstable_questions": [
+        "test-010"
+      ],
+      "tokens": {
+        "input": 367428,
+        "output": 77255
+      },
+      "cost_usd": 0.07537,
+      "latency_median_s": 3.723,
+      "citation_validity": {
+        "valid": 212,
+        "coarse": 3,
+        "invalid": 0,
+        "total": 215,
+        "valid_rate": 0.986,
+        "existing_rate": 1.0
+      }
+    }
+  },
+  "lowest": {
+    "llm_only": [
+      {
+        "id": "test-001",
+        "type": "single",
+        "judge_score": 0.0,
+        "labels": [
+          "sai",
+          "sai",
+          "sai"
+        ],
+        "source_ids": [
+          "qc3626.d22"
+        ],
+        "retrieved_ids": [],
+        "answer_run0": "Quy chế không quy định rõ thời điểm phải cập nhật điểm và tín chỉ của các học phần đã được công nhận so với thời điểm bắt đầu học chương trình mới. Theo quy định chung, việc công nhận và chuyển đổi kết quả học tập được thực hiện theo thủ tục của đơn vị đào tạo, nên em nên hỏi đơn vị đào tạo quản lý chương trình của mình xem họ xử lý theo cách nào. Em cũng có thể xin xác nhận bằng văn bản về các học phần được công nhận và thời điểm cập nhật trên hệ thống."
+      },
+      {
+        "id": "test-006",
+        "type": "multi",
+        "judge_score": 0.0,
+        "labels": [
+          "sai",
+          "sai",
+          "sai"
+        ],
+        "source_ids": [
+          "qc3626.d37.k1",
+          "qc3626.d38.k1"
+        ],
+        "retrieved_ids": [],
+        "answer_run0": "**1. Điểm thi cuối kỳ có bắt buộc không và chiếm tối thiểu bao nhiêu?**\n\nCó. Điểm đánh giá học phần gồm điểm đánh giá quá trình và điểm thi kết thúc học phần. Điểm thi kết thúc học phần có trọng số tối thiểu **50%** tổng điểm học phần (Điều 28 khoản 2). Quy chế có thể cho phép trọng số khác với một số học phần đặc thù, nhưng phải được quy định cụ thể trong đề cương học phần.\n\n**2. Điều kiện được dự thi kết thúc học phần**\n\nSinh viên được dự thi khi đáp ứng đủ các điều kiện sau (Điều 28 khoản 3):\n- Đã đăng ký học phần theo quy định.\n- Có tỷ lệ hiện diện trên lớp đạt yêu cầu. Sinh viên vắng quá tỷ lệ quy định (thường là 20% số giờ lý thuyết hoặc theo đề cương học phần) sẽ không được dự thi.\n- Đáp ứng các điều kiện khác do đề cương học phần quy định.\n\nNgưỡng vắng và các điều kiện cụ thể do thủ trưởng đơn vị đào tạo quy định chi tiết theo từng học phần, nên em nên kiểm tra đề cương học phần hoặc hỏi giảng viên/khoa quản lý môn học.\n\n*Lưu ý: Em nên đối chiếu số điều, khoản với bản quy chế chính thức, vì câu trả lời này dựa trên nội dung quy chế ban hành kèm Quyết định 3626/QĐ-ĐHQGHN.*"
+      },
+      {
+        "id": "test-021",
+        "type": "conditional",
+        "judge_score": 0.0,
+        "labels": [
+          "sai",
+          "sai",
+          "sai"
+        ],
+        "source_ids": [
+          "qc3626.d21.k4",
+          "qc3626.d21.k5"
+        ],
+        "retrieved_ids": [],
+        "answer_run0": "**1. Môn tự chọn có điều kiện bị F:** Em phải xử lý lại môn này. Quy chế cho phép sinh viên đăng ký học lại chính học phần đó, hoặc chọn học phần tự chọn khác thuộc cùng nhóm để thay thế. Nếu chọn học lại, em phải đáp ứng lại điều kiện tiên quyết của môn. Căn cứ: Điều 28 về học lại và học phần thay thế (em nên kiểm tra lại số khoản cụ thể trong bản quy chế).\n\n**2. Môn bắt buộc được D+:** Đây là điểm đạt nên em không bắt buộc phải học lại. Môn này vẫn được tính tín chỉ và đưa vào điểm trung bình tích lũy. Em chỉ cần học lại nếu muốn cải thiện điểm, và việc này là tự nguyện.\n\n**3. Điểm cũ khi học lại D+ để cải thiện:** Theo quy định về học lại để cải thiện điểm, điểm học phần được xác định theo lần học có điểm cao nhất. Kết quả các lần học trước vẫn được lưu trong bảng điểm. Em nên kiểm tra khoản cụ thể về học cải thiện điểm trong Điều 28 để nắm chính xác cách tính.\n\nVì tôi không chắc chắn về số khoản, điểm cụ thể và cách ghi điểm trong bảng điểm, em nên đối chiếu với văn bản quy chế hoặc hỏi phòng đào tạo của trường để xác nhận trước khi đăng ký."
+      },
+      {
+        "id": "test-022",
+        "type": "conditional",
+        "judge_score": 0.0,
+        "labels": [
+          "sai",
+          "sai",
+          "sai"
+        ],
+        "source_ids": [
+          "qc3626.d41.k5",
+          "qc3626.d38.k8",
+          "qc3626.d38.k2"
+        ],
+        "retrieved_ids": [],
+        "answer_run0": "**1. Ghi điểm môn đó:** Khi sinh viên vắng thi vì lý do chính đáng và được thủ trưởng đơn vị đào tạo cho phép, học phần được ghi **điểm I** (chưa hoàn thiện đánh giá). Điểm I không tính vào điểm trung bình học kỳ hay tích lũy. Căn cứ: quy chế về điểm I và đánh giá học phần (Điều 28 khoản 2 và khoản 3, bạn nên đối chiếu lại số điều trong văn bản).\n\n**2. Thi lại vào lúc nào:** Quy chế cho phép sinh viên dự thi hoặc hoàn thành đánh giá học phần đó sau, nhưng **không quy định cụ thể thời điểm**. Thời gian và hình thức thi bổ sung do thủ trưởng đơn vị đào tạo quyết định và thông báo (Điều 28 khoản 3). Bạn nên hỏi đơn vị quản lý học phần của mình.\n\n**3. Nếu sang kỳ sau vẫn chưa hoàn thành:** Điểm I có thời hạn hoàn thành do đơn vị đào tạo quy định. Quá thời hạn mà chưa hoàn thành thì điểm I được chuyển thành điểm không (0), tức học phần không đạt và phải đăng ký học lại (Điều 28 khoản 3). Quy chế không quy định việc này trực tiếp dẫn đến buộc thôi học. Việc cảnh báo hay buộc thôi học được xét theo kết quả học tập tích lũy và số tín chỉ không đạt trong các học kỳ (Điều 36 khoản 1 và khoản 2, cần đối chiếu lại). Nếu học phần chuyển thành điểm 0 làm tăng số tín chỉ không đạt, bạn có thể bị cảnh báo kết quả học tập.\n\nLưu ý: Các chi tiết như thời hạn hoàn thành điểm I và lịch thi bổ sung do thủ trưởng đơn vị đào tạo quy định. Hãy xác nhận với đơn vị đào tạo để biết thời hạn cụ thể cho học phần của bạn."
+      },
+      {
+        "id": "test-023",
+        "type": "multi",
+        "judge_score": 0.0,
+        "labels": [
+          "sai",
+          "sai",
+          "sai"
+        ],
+        "source_ids": [
+          "qc3626.d28.k3",
+          "qc3626.d22.k2",
+          "qc3626.d22.k3"
+        ],
+        "retrieved_ids": [],
+        "answer_run0": "Tôi không xác định chắc chắn được điều khoản và mức tối đa về công nhận tín chỉ khi chuyển ngành, nên không thể trả lời đầy đủ.\n\n- **Người quyết định:** Theo cách quy chế thường giao việc này, việc công nhận kết quả học tập khi chuyển ngành thuộc thẩm quyền của **thủ trưởng đơn vị đào tạo** (ở đây là Trường/Khoa quản lý ngành em chuyển sang). Quy chế giao đơn vị quy định chi tiết, nên tôi không thể nói cụ thể Trường Đại học Công nghệ áp dụng thế nào.\n- **Điều kiện và mức tối đa:** Tôi không chắc quy chế quy định mức tín chỉ tối đa được công nhận hay không, cũng như căn cứ cụ thể (điều, khoản). Tôi không muốn đoán con số.\n\nEm nên kiểm tra phần quy định về **chuyển ngành đào tạo** trong Quy chế 3626/QĐ-ĐHQGHN để có điều khoản chính xác. Sau đó, hỏi trực tiếp đơn vị đào tạo hoặc phòng đào tạo của trường về cách xét công nhận học phần tương đương và giới hạn số tín chỉ được công nhận."
+      }
+    ],
+    "rag_baseline": [
+      {
+        "id": "test-010",
+        "type": "multi",
+        "judge_score": 0.0,
+        "labels": [
+          "sai",
+          "sai",
+          "sai"
+        ],
+        "source_ids": [
+          "qc3626.d25.k1",
+          "qc3626.d7.k2",
+          "qc3626.d6.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d25.k2",
+          "qc3626.d25.k1",
+          "qc3626.d47.k6",
+          "qc3626.d25.k4",
+          "qc3626.d26.k7",
+          "qc3626.d26.k1",
+          "qc3626.d46.k2",
+          "qc3626.d1.k2",
+          "qc3626.d26.k2",
+          "qc3626.d17.k1"
+        ],
+        "answer_run0": "Theo **Điều 25 khoản 1**, đào tạo văn bằng thứ hai:\n\n- **Đối tượng:** người đã có bằng đại học.\n- **Hình thức:** vừa làm vừa học.\n\nHình thức vừa làm vừa học này áp dụng cho **chương trình đào tạo văn bằng thứ hai**. Quy chế trích dẫn ở đây không nói hình thức này áp dụng cho loại chương trình nào khác."
+      },
+      {
+        "id": "test-023",
+        "type": "multi",
+        "judge_score": 0.0,
+        "labels": [
+          "sai",
+          "sai",
+          "sai"
+        ],
+        "source_ids": [
+          "qc3626.d28.k3",
+          "qc3626.d22.k2",
+          "qc3626.d22.k3"
+        ],
+        "retrieved_ids": [
+          "qc3626.d22.k3",
+          "qc3626.d28.k3",
+          "qc3626.d28.k1",
+          "qc3626.d22",
+          "qc3626.d17.k2",
+          "qc3626.d28.k2",
+          "qc3626.d22.k2",
+          "qc3626.d25.k2",
+          "qc3626.d22.k4",
+          "qc3626.d22.k1"
+        ],
+        "answer_run0": "**1. Các môn đã tích lũy có được giữ lại không?**\nCó thể được xem xét. Kết quả học tập các học phần đã tích lũy khi chuyển ngành sẽ được xem xét để bảo lưu và công nhận tương đương với các học phần trong ngành mới (Điều 28 khoản 3).\n\n**2. Ai quyết định công nhận?**\n- Các học phần có cùng nội dung, thời lượng được xem xét công nhận (Điều 22).\n- Các học phần khác do **thủ trưởng đơn vị đào tạo** quyết định bảo lưu hoặc tương đương, căn cứ vào chương trình đào tạo và nội dung đào tạo (Điều 22).\n- Đơn vị đào tạo phải công khai quy định về việc công nhận kết quả học tập và chuyển đổi tín chỉ (Điều 22 khoản 3). Quy chế không quy định chi tiết các tiêu chí cụ thể, nên em nên tham khảo quy định công khai của đơn vị mình.\n\n**3. Được công nhận tối đa bao nhiêu?**\nKhối lượng tối đa được công nhận và chuyển đổi không vượt quá **50% khối lượng học tập tối thiểu của chương trình đào tạo** (Điều 22 khoản 3). Riêng ngành đào tạo giáo viên thực hiện theo hướng dẫn của Bộ Giáo dục và Đào tạo (Điều 22 khoản 3)."
+      },
+      {
+        "id": "test-017",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d3.k5",
+          "qc3626.d5.k2",
+          "qc3626.d35.k1",
+          "qc3626.d47.k4",
+          "qc3626.d44.k2",
+          "qc3626.d16",
+          "qc3626.d20.k1",
+          "qc3626.d40.k1",
+          "qc3626.d35.k2",
+          "qc3626.d36.k3"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN **không quy định** nội dung về việc mặc đồng phục khi đến trường. Vì vậy, tôi không thể xác nhận có bắt buộc hay không.\n\nQuy chế chỉ có quy định chung tại Điều 35 khoản 1 rằng sinh viên phải thực hiện nghĩa vụ công dân theo pháp luật và tôn trọng phong tục, tập quán Việt Nam, nhưng điều này không đề cập đến đồng phục.\n\nBạn nên hỏi trực tiếp đơn vị đào tạo hoặc xem quy định về trang phục sinh viên của trường."
+      },
+      {
+        "id": "test-018",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d17.k2",
+          "qc3626.d17.k1",
+          "qc3626.d21.k3",
+          "qc3626.d16",
+          "qc3626.d5.k2",
+          "qc3626.d23.k2",
+          "qc3626.d44.k1",
+          "qc3626.d21.k1",
+          "qc3626.d45.k2",
+          "qc3626.d5.k1"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung này. Quy chế không nói về việc đóng bảo hiểm y tế sinh viên theo học kỳ hay theo năm.\n\nEm nên hỏi trực tiếp phòng hoặc bộ phận phụ trách công tác sinh viên của trường để biết quy định đóng bảo hiểm y tế."
+      },
+      {
+        "id": "test-019",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d8.k1",
+          "qc3626.d47.k1",
+          "qc3626.d17.k2",
+          "qc3626.d36.k2",
+          "qc3626.d18.k5",
+          "qc3626.d5.k2",
+          "qc3626.d18.k3",
+          "qc3626.d21.k3",
+          "qc3626.d23.k2",
+          "qc3626.d20.k2"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN **không quy định** về đoàn phí, nên tôi không thể trả lời mức đóng hay nơi nộp.\n\nQuy chế chỉ quy định về học phí (Điều 8 khoản 1 điểm b), gồm cách tính học phí theo tín chỉ và việc miễn giảm. Nếu em cần thông tin về đoàn phí, hãy hỏi trực tiếp đơn vị quản lý sinh viên hoặc tổ chức Đoàn của trường."
+      }
+    ],
+    "rag_baseline_k12": [
+      {
+        "id": "test-010",
+        "type": "multi",
+        "judge_score": 0.0,
+        "labels": [
+          "sai",
+          "sai",
+          "sai"
+        ],
+        "source_ids": [
+          "qc3626.d25.k1",
+          "qc3626.d7.k2",
+          "qc3626.d6.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d25.k2",
+          "qc3626.d25.k1",
+          "qc3626.d47.k6",
+          "qc3626.d25.k4",
+          "qc3626.d26.k7",
+          "qc3626.d26.k1",
+          "qc3626.d46.k2",
+          "qc3626.d1.k2",
+          "qc3626.d26.k2",
+          "qc3626.d17.k1",
+          "qc3626.d28.k2",
+          "qc3626.d6.k2"
+        ],
+        "answer_run0": "**Đối tượng:** Người đã có bằng đại học (Điều 25 khoản 1).\n\n**Hình thức:** Vừa làm vừa học (Điều 25 khoản 1).\n\n**Loại chương trình:** Quy chế không quy định hình thức này áp dụng cho loại chương trình đào tạo nào. Điều 6 khoản 2 liệt kê các loại chương trình (chuẩn, chất lượng cao, tài năng, ngành chính - ngành phụ, song ngành, và các chương trình liên kết với nước ngoài), nhưng không gắn hình thức vừa làm vừa học với loại nào."
+      },
+      {
+        "id": "test-028",
+        "type": "multi",
+        "judge_score": 0.8333,
+        "labels": [
+          "dung",
+          "dung",
+          "mot_phan"
+        ],
+        "source_ids": [
+          "qc3626.d10.k1",
+          "qc3626.d10.k2",
+          "qc3626.d7.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d10.k1",
+          "qc3626.d10.k2",
+          "qc3626.d7.k1",
+          "qc3626.d14.k2",
+          "qc3626.d1.k2",
+          "qc3626.d10.k3",
+          "qc3626.d2.k1",
+          "qc3626.d6.k2",
+          "qc3626.d12.k3",
+          "qc3626.d2.k2",
+          "qc3626.d26.k1",
+          "qc3626.d36.k1"
+        ],
+        "answer_run0": "**Hình thức áp dụng:** Liên kết đào tạo trong nước chỉ thực hiện với **hình thức vừa làm vừa học** (Điều 10 khoản 1). Quy chế không cho phép liên kết với hệ chính quy.\n\n**Ngành bị loại trừ:** Không thực hiện liên kết đào tạo đối với **các ngành thuộc lĩnh vực sức khỏe có cấp chứng chỉ hành nghề** (Điều 10 khoản 1).\n\n**Yêu cầu tối thiểu đối với đơn vị chủ trì đào tạo** (Điều 10 khoản 2):\n- a) Đã được công nhận đạt tiêu chuẩn chất lượng cơ sở giáo dục đại học bởi tổ chức kiểm định chất lượng giáo dục hợp pháp, và còn hiệu lực.\n- b) Chương trình dự kiến liên kết đã được tổ chức tối thiểu 03 khóa liên tục theo hình thức chính quy. Từ khóa tuyển sinh năm 2024, chương trình phải đã được công nhận đạt chuẩn chất lượng theo quy định hiện hành.\n- c) Đội ngũ giảng viên cơ hữu giảng dạy tối thiểu 70% nội dung và khối lượng chương trình.\n- d) Đã ban hành quy định về liên kết và đã thẩm định các điều kiện bảo đảm chất lượng của đơn vị phối hợp đào tạo.\n\n**Yêu cầu đối với đơn vị phối hợp** (Điều 10 khoản 3), để tham khảo thêm:\n- a) Đáp ứng yêu cầu về môi trường sư phạm, cơ sở vật chất, thiết bị, thư viện và cán bộ quản lý theo chương trình đào tạo.\n- b) Đã có báo cáo tự đánh giá chất lượng gửi cơ quan nhà nước có thẩm quyền. Từ khóa tuyển sinh năm 2024, đơn vị phải đã được công nhận đạt tiêu chuẩn chất lượng cơ sở giáo dục theo quy định hiện hành."
+      },
+      {
+        "id": "test-024",
+        "type": "conditional",
+        "judge_score": 0.8333,
+        "labels": [
+          "dung",
+          "mot_phan",
+          "dung"
+        ],
+        "source_ids": [
+          "qc3626.d29.k3",
+          "qc3626.d29.k2",
+          "qc3626.d22"
+        ],
+        "retrieved_ids": [
+          "qc3626.d29.k3",
+          "qc3626.d13.k3",
+          "qc3626.d29.k2",
+          "qc3626.d46.k1",
+          "qc3626.d28.k1",
+          "qc3626.d25.k4",
+          "qc3626.d5.k2",
+          "qc3626.d33.k3",
+          "qc3626.d22",
+          "qc3626.d2.k2",
+          "qc3626.d38.k9",
+          "qc3626.d26.k1"
+        ],
+        "answer_run0": "**Ngắn gọn:** Em không phải thi kiểm tra ngoại ngữ nếu nộp chứng chỉ tiếng Anh bậc 4 còn hợp lệ. Các môn đã học được xét công nhận hoặc chuyển đổi theo quy định, còn GDQP-AN và GDTC được miễn theo Điều 24.\n\n**1. Có phải thi kiểm tra ngoại ngữ không?**\nKhông. Sinh viên Việt Nam học ở nước ngoài phải đạt chuẩn bậc 4 trở lên trước khi tiếp nhận, nhưng được miễn kiểm tra nếu có chứng chỉ ngoại ngữ đạt bậc 4 theo Khung 6 bậc trở lên (Điều 29 khoản 3 điểm a và điểm b).\n\n**2. Điều kiện chuyển trường**\n- Có nguyện vọng chuyển về ĐHQGHN (Điều 29 khoản 2 điểm a).\n- Không phải sinh viên năm thứ nhất hoặc năm cuối, và điểm trung bình chung các học phần đạt từ 2,50 trở lên (Điều 29 khoản 2 điểm b). Với TBC 3,1/4, em đáp ứng điều kiện này, với điều kiện thang điểm được quy đổi về thang 4 theo quy chế.\n- Đạt điều kiện trúng tuyển của chương trình, ngành đào tạo cùng khóa tuyển sinh tại đơn vị chuyển đến (Điều 29 khoản 2 điểm c).\n- Nơi chuyển đến đáp ứng điều kiện đảm bảo chất lượng và chưa vượt quá năng lực đào tạo (Điều 29 khoản 2 điểm d).\n- Có sự đồng ý của hiệu trưởng đơn vị xin chuyển đi và đơn vị chuyển đến (Điều 29 khoản 2 điểm đ).\n- Đủ sức khỏe để học tập, không thuộc diện bị buộc thôi học và không trong thời gian bị truy cứu trách nhiệm hình sự (Điều 29 khoản 2 điểm e và g).\n- Khi làm thủ tục phải nộp đầy đủ hồ sơ sinh viên bản chính (Điều 29 khoản 3).\n\n**3. Lưu ý về chuẩn đầu ra ngoại ngữ**\nChương trình dạy bằng tiếng Anh cần chuẩn đầu ra bậc 4 nếu là chương trình tài năng, chất lượng cao hoặc liên kết quốc tế. Chương trình chuẩn chỉ yêu cầu bậc 3 (Điều 13 khoản 3). Chứng chỉ bậc 4 của em đáp ứng cả hai trường hợp. Chuẩn này cũng là điều kiện tốt nghiệp (Điều 46 khoản 1 điểm đ).\n\n**4. Xử lý các học phần đã học**\n- Học phần có cùng nội dung và thời lượng sẽ được công nhận (Điều 22).\n- Các học phần khác do thủ trưởng đơn vị đào tạo quyết định bảo lưu hoặc tương đương (Điều 22).\n- Điểm và số tín chỉ được công nhận sẽ được chuyển đổi trước khi bắt đầu kế hoạch học tập mới (Điều 22).\n\n**5. Giáo dục quốc phòng - an ninh và giáo dục thể chất**\nSinh viên chuyển trường được miễn học, miễn thi các học phần GDQP-AN và GDTC theo Điều 24 (Điều 29 khoản 3 điểm b). Để tốt nghiệp, em vẫn phải được đánh giá đạt các học phần này cùng học phần kỹ năng bổ trợ (Điều 46 khoản 1 điểm g). Các học phần này là học phần điều kiện, không tính vào điểm trung bình (Điều 5 khoản 2 điểm g)."
+      },
+      {
+        "id": "test-017",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d3.k5",
+          "qc3626.d5.k2",
+          "qc3626.d35.k1",
+          "qc3626.d47.k4",
+          "qc3626.d44.k2",
+          "qc3626.d16",
+          "qc3626.d20.k1",
+          "qc3626.d40.k1",
+          "qc3626.d35.k2",
+          "qc3626.d36.k3",
+          "qc3626.d7.k1",
+          "qc3626.d24.k2"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN **không quy định** nội dung này, nên không có căn cứ để trả lời là có hay không bắt buộc mặc đồng phục.\n\nTheo Điều 35 khoản 2, sinh viên phải thực hiện đúng các quy chế, quy định của Đại học Quốc gia Hà Nội và của đơn vị đào tạo về công tác sinh viên. Em nên hỏi phòng công tác sinh viên hoặc văn phòng khoa/đơn vị đào tạo để biết quy định cụ thể về trang phục."
+      },
+      {
+        "id": "test-018",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d17.k2",
+          "qc3626.d17.k1",
+          "qc3626.d21.k3",
+          "qc3626.d16",
+          "qc3626.d5.k2",
+          "qc3626.d23.k2",
+          "qc3626.d44.k1",
+          "qc3626.d21.k1",
+          "qc3626.d45.k2",
+          "qc3626.d5.k1",
+          "qc3626.d23.k1",
+          "qc3626.d47.k1"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung này, nên không có căn cứ trong quy chế để trả lời việc đóng bảo hiểm y tế theo học kỳ hay theo năm. Em nên hỏi trực tiếp nhà trường để biết quy định đóng BHYT hiện hành."
+      }
+    ],
+    "graphrag": [
+      {
+        "id": "test-028",
+        "type": "multi",
+        "judge_score": 0.5,
+        "labels": [
+          "mot_phan",
+          "mot_phan",
+          "mot_phan"
+        ],
+        "source_ids": [
+          "qc3626.d10.k1",
+          "qc3626.d10.k2",
+          "qc3626.d7.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d10.k1",
+          "qc3626.d10.k2",
+          "qc3626.d7.k1",
+          "qc3626.d14.k2",
+          "qc3626.d1.k2",
+          "qc3626.d6.k2",
+          "qc3626.d13.k3",
+          "qc3626.d22.k4"
+        ],
+        "answer_run0": "**Hình thức:** Liên kết đào tạo chỉ thực hiện với **hình thức vừa làm vừa học**, không áp dụng cho hệ chính quy (Điều 10 khoản 1).\n\n**Ngành bị loại trừ:** Không thực hiện liên kết đào tạo đối với các ngành thuộc lĩnh vực sức khỏe có cấp chứng chỉ hành nghề (Điều 10 khoản 1).\n\n**Yêu cầu tối thiểu đối với đơn vị chủ trì đào tạo (Điều 10 khoản 2):**\n- **Điểm a:** Đã được công nhận đạt tiêu chuẩn chất lượng cơ sở giáo dục đại học bởi tổ chức kiểm định chất lượng giáo dục hợp pháp, và còn hiệu lực.\n- **Điểm b:** Chương trình đào tạo dự kiến liên kết đã được tổ chức tối thiểu 03 khóa liên tục theo hình thức chính quy. Từ khóa tuyển sinh năm 2024, chương trình phải đã được công nhận đạt chuẩn chất lượng theo quy định hiện hành.\n- **Điểm c:** Giảng viên cơ hữu giảng dạy tối thiểu 70% nội dung và khối lượng chương trình đào tạo.\n- **Điểm d:** Đã ban hành quy định về liên kết và đã thẩm định các điều kiện bảo đảm chất lượng của đơn vị phối hợp đào tạo."
+      },
+      {
+        "id": "test-010",
+        "type": "multi",
+        "judge_score": 0.6667,
+        "labels": [
+          "mot_phan",
+          "mot_phan",
+          "dung"
+        ],
+        "source_ids": [
+          "qc3626.d25.k1",
+          "qc3626.d7.k2",
+          "qc3626.d6.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d25.k2",
+          "qc3626.d25.k1",
+          "qc3626.d47.k6",
+          "qc3626.d25.k4",
+          "qc3626.d26.k7",
+          "qc3626.d17.k1",
+          "qc3626.d26.k6",
+          "qc3626.d26.k5",
+          "qc3626.d7.k2",
+          "qc3626.d27.k3",
+          "qc3626.d20.k3"
+        ],
+        "answer_run0": "**Đối tượng:** Văn bằng thứ hai dành cho người đã có bằng đại học. (Điều 25 khoản 1)\n\n**Hình thức:** Đào tạo văn bằng thứ hai được tổ chức theo hình thức vừa làm vừa học. (Điều 25 khoản 1)\n\n**Áp dụng cho loại chương trình nào:** Điều 7 khoản 2 quy định hình thức vừa làm vừa học áp dụng cho chương trình đào tạo tại Điều 6 khoản 2 điểm a. Đoạn quy chế được cung cấp không có nội dung Điều 6 khoản 2 điểm a, nên tôi không xác định được cụ thể loại chương trình đó. Bạn cần đối chiếu trực tiếp Điều 6 khoản 2 điểm a."
+      },
+      {
+        "id": "test-017",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d3.k5",
+          "qc3626.d5.k2",
+          "qc3626.d35.k1",
+          "qc3626.d47.k4",
+          "qc3626.d44.k2",
+          "qc3626.d21.k1",
+          "qc3626.d27.k3",
+          "qc3626.d29.k2",
+          "qc3626.d29.k3",
+          "qc3626.d46.k3"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN **không quy định** nội dung về đồng phục khi đến trường, nên mình không thể xác nhận có bắt buộc hay không.\n\nQuy chế chỉ nêu nghĩa vụ chung của sinh viên tại Điều 35 khoản 1: thực hiện nghĩa vụ công dân theo pháp luật và tôn trọng phong tục, tập quán Việt Nam. Điều này không đề cập đến trang phục đến trường.\n\nBạn nên hỏi trực tiếp đơn vị đào tạo hoặc tham khảo các quy định về nề nếp, trang phục của nhà trường."
+      },
+      {
+        "id": "test-018",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d17.k2",
+          "qc3626.d17.k1",
+          "qc3626.d21.k3",
+          "qc3626.d16",
+          "qc3626.d5.k2",
+          "qc3626.d21.k1",
+          "qc3626.d44.k1",
+          "qc3626.d45.k2",
+          "qc3626.d5.k1"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định về việc đóng bảo hiểm y tế sinh viên, nên tôi không thể trả lời là đóng theo học kỳ hay theo năm. Em nên hỏi trực tiếp đơn vị quản lý sinh viên của trường để biết cách đóng cụ thể."
+      },
+      {
+        "id": "test-019",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d8.k1",
+          "qc3626.d47.k1",
+          "qc3626.d17.k2",
+          "qc3626.d36.k2",
+          "qc3626.d18.k5",
+          "qc3626.d5.k2",
+          "qc3626.d21.k1",
+          "qc3626.d45.k2",
+          "qc3626.d42.k1",
+          "qc3626.d28.k2"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định về đoàn phí, nên không có căn cứ để trả lời mức đóng hay nơi nộp.\n\nQuy chế chỉ đề cập đến học phí (Điều 8 khoản 1 điểm b) và các nguồn kinh phí đào tạo, không đề cập đến đoàn phí."
+      }
+    ],
+    "graphrag_t2c": [
+      {
+        "id": "test-028",
+        "type": "multi",
+        "judge_score": 0.5,
+        "labels": [
+          "mot_phan",
+          "mot_phan",
+          "mot_phan"
+        ],
+        "source_ids": [
+          "qc3626.d10.k1",
+          "qc3626.d10.k2",
+          "qc3626.d7.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d10.k1",
+          "qc3626.d10.k2",
+          "qc3626.d7.k1",
+          "qc3626.d14.k2",
+          "qc3626.d1.k2",
+          "qc3626.d6.k2",
+          "qc3626.d13.k3",
+          "qc3626.d22.k4"
+        ],
+        "answer_run0": "**Hình thức:** Liên kết đào tạo chỉ thực hiện với **hình thức vừa làm vừa học**, không áp dụng cho hệ chính quy (Điều 10 khoản 1).\n\n**Ngành bị loại trừ:** Không thực hiện liên kết đào tạo đối với các ngành thuộc lĩnh vực sức khỏe có cấp chứng chỉ hành nghề (Điều 10 khoản 1).\n\n**Yêu cầu tối thiểu đối với đơn vị chủ trì đào tạo (Điều 10 khoản 2):**\n- **Điểm a:** Đã được công nhận đạt tiêu chuẩn chất lượng cơ sở giáo dục đại học bởi tổ chức kiểm định chất lượng giáo dục hợp pháp, và còn hiệu lực.\n- **Điểm b:** Chương trình đào tạo dự kiến liên kết đã được tổ chức tối thiểu 03 khóa liên tục theo hình thức chính quy. Từ khóa tuyển sinh năm 2024, chương trình phải đã được công nhận đạt chuẩn chất lượng theo quy định hiện hành.\n- **Điểm c:** Giảng viên cơ hữu giảng dạy tối thiểu 70% nội dung và khối lượng chương trình đào tạo.\n- **Điểm d:** Đã ban hành quy định về liên kết và đã thẩm định các điều kiện bảo đảm chất lượng của đơn vị phối hợp đào tạo."
+      },
+      {
+        "id": "test-010",
+        "type": "multi",
+        "judge_score": 0.6667,
+        "labels": [
+          "mot_phan",
+          "mot_phan",
+          "dung"
+        ],
+        "source_ids": [
+          "qc3626.d25.k1",
+          "qc3626.d7.k2",
+          "qc3626.d6.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d25.k2",
+          "qc3626.d25.k1",
+          "qc3626.d47.k6",
+          "qc3626.d25.k4",
+          "qc3626.d26.k7",
+          "qc3626.d17.k1",
+          "qc3626.d26.k6",
+          "qc3626.d26.k5",
+          "qc3626.d7.k2",
+          "qc3626.d27.k3",
+          "qc3626.d20.k3"
+        ],
+        "answer_run0": "**Đối tượng:** Văn bằng thứ hai dành cho người đã có bằng đại học. (Điều 25 khoản 1)\n\n**Hình thức:** Đào tạo văn bằng thứ hai được tổ chức theo hình thức vừa làm vừa học. (Điều 25 khoản 1)\n\n**Áp dụng cho loại chương trình nào:** Điều 7 khoản 2 quy định hình thức vừa làm vừa học áp dụng cho chương trình đào tạo tại Điều 6 khoản 2 điểm a. Đoạn quy chế được cung cấp không có nội dung Điều 6 khoản 2 điểm a, nên tôi không xác định được cụ thể loại chương trình đó. Bạn cần đối chiếu trực tiếp Điều 6 khoản 2 điểm a."
+      },
+      {
+        "id": "test-017",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d3.k5",
+          "qc3626.d5.k2",
+          "qc3626.d35.k1",
+          "qc3626.d47.k4",
+          "qc3626.d44.k2",
+          "qc3626.d21.k1",
+          "qc3626.d27.k3",
+          "qc3626.d29.k2",
+          "qc3626.d29.k3",
+          "qc3626.d46.k3"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN **không quy định** nội dung về đồng phục khi đến trường, nên mình không thể xác nhận có bắt buộc hay không.\n\nQuy chế chỉ nêu nghĩa vụ chung của sinh viên tại Điều 35 khoản 1: thực hiện nghĩa vụ công dân theo pháp luật và tôn trọng phong tục, tập quán Việt Nam. Điều này không đề cập đến trang phục đến trường.\n\nBạn nên hỏi trực tiếp đơn vị đào tạo hoặc tham khảo các quy định về nề nếp, trang phục của nhà trường."
+      },
+      {
+        "id": "test-018",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d17.k2",
+          "qc3626.d17.k1",
+          "qc3626.d21.k3",
+          "qc3626.d16",
+          "qc3626.d5.k2",
+          "qc3626.d21.k1",
+          "qc3626.d44.k1",
+          "qc3626.d45.k2",
+          "qc3626.d5.k1"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định về việc đóng bảo hiểm y tế sinh viên, nên tôi không thể trả lời là đóng theo học kỳ hay theo năm. Em nên hỏi trực tiếp đơn vị quản lý sinh viên của trường để biết cách đóng cụ thể."
+      },
+      {
+        "id": "test-019",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d8.k1",
+          "qc3626.d47.k1",
+          "qc3626.d17.k2",
+          "qc3626.d36.k2",
+          "qc3626.d18.k5",
+          "qc3626.d5.k2",
+          "qc3626.d21.k1",
+          "qc3626.d45.k2",
+          "qc3626.d42.k1",
+          "qc3626.d28.k2"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định về đoàn phí, nên không có căn cứ để trả lời mức đóng hay nơi nộp.\n\nQuy chế chỉ đề cập đến học phí (Điều 8 khoản 1 điểm b) và các nguồn kinh phí đào tạo, không đề cập đến đoàn phí."
+      }
+    ],
+    "graphrag_c12": [
+      {
+        "id": "test-010",
+        "type": "multi",
+        "judge_score": 0.5,
+        "labels": [
+          "mot_phan",
+          "mot_phan",
+          "mot_phan"
+        ],
+        "source_ids": [
+          "qc3626.d25.k1",
+          "qc3626.d7.k2",
+          "qc3626.d6.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d25.k2",
+          "qc3626.d25.k1",
+          "qc3626.d47.k6",
+          "qc3626.d25.k4",
+          "qc3626.d26.k7",
+          "qc3626.d17.k1",
+          "qc3626.d26.k6",
+          "qc3626.d26.k5",
+          "qc3626.d7.k2",
+          "qc3626.d27.k3",
+          "qc3626.d27.k4",
+          "qc3626.d24.k1"
+        ],
+        "answer_run0": "**Đối tượng:** Văn bằng thứ hai dành cho người **đã có bằng đại học** (Điều 25 khoản 1).\n\n**Hình thức:** Đào tạo **vừa làm vừa học** (Điều 25 khoản 1).\n\n**Áp dụng cho loại chương trình nào:** Hình thức vừa làm vừa học áp dụng cho chương trình đào tạo quy định tại **Điều 6 khoản 2 điểm a** (Điều 7 khoản 2). Quy chế dẫn chiếu đến điều này nhưng nội dung cụ thể của điểm a không có trong phần trích được cung cấp, nên tôi không xác định thêm loại chương trình đó."
+      },
+      {
+        "id": "test-028",
+        "type": "multi",
+        "judge_score": 0.8333,
+        "labels": [
+          "dung",
+          "dung",
+          "mot_phan"
+        ],
+        "source_ids": [
+          "qc3626.d10.k1",
+          "qc3626.d10.k2",
+          "qc3626.d7.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d10.k1",
+          "qc3626.d10.k2",
+          "qc3626.d7.k1",
+          "qc3626.d14.k2",
+          "qc3626.d1.k2",
+          "qc3626.d6.k2",
+          "qc3626.d13.k3",
+          "qc3626.d17.k2",
+          "qc3626.d22.k4",
+          "qc3626.d27.k3",
+          "qc3626.d27.k4",
+          "qc3626.d46.k1"
+        ],
+        "answer_run0": "**1. Hình thức áp dụng:** Liên kết đào tạo trong nước chỉ thực hiện với **hình thức vừa làm vừa học**, không áp dụng cho hệ chính quy (Điều 10 khoản 1).\n\n**2. Ngành bị loại trừ:** Không liên kết đào tạo đối với **các ngành thuộc lĩnh vực sức khỏe có cấp chứng chỉ hành nghề** (Điều 10 khoản 1).\n\n**3. Yêu cầu tối thiểu đối với đơn vị chủ trì đào tạo (Điều 10 khoản 2):**\n- a) Đã được công nhận đạt tiêu chuẩn chất lượng cơ sở giáo dục đại học bởi tổ chức kiểm định chất lượng giáo dục hợp pháp, và còn hiệu lực.\n- b) Chương trình dự kiến liên kết đã được tổ chức thực hiện tối thiểu 03 khóa liên tục theo hình thức chính quy. Từ khóa tuyển sinh năm 2024, chương trình phải đã được công nhận đạt chuẩn chất lượng theo quy định hiện hành.\n- c) Đội ngũ giảng viên cơ hữu giảng dạy tối thiểu 70% nội dung, khối lượng chương trình.\n- d) Đã ban hành quy định về liên kết và đã thẩm định các điều kiện bảo đảm chất lượng của đơn vị phối hợp đào tạo."
+      },
+      {
+        "id": "test-017",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d3.k5",
+          "qc3626.d5.k2",
+          "qc3626.d35.k1",
+          "qc3626.d47.k4",
+          "qc3626.d44.k2",
+          "qc3626.d21.k1",
+          "qc3626.d27.k3",
+          "qc3626.d29.k2",
+          "qc3626.d29.k3",
+          "qc3626.d43.k2",
+          "qc3626.d35.k4",
+          "qc3626.d21.k4"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung này, nên không có căn cứ để trả lời là có hay không bắt buộc mặc đồng phục.\n\nĐiều 35 khoản 1 chỉ quy định chung về nghĩa vụ thực hiện nghĩa vụ công dân và tuân thủ pháp luật Việt Nam. Bạn nên hỏi trực tiếp đơn vị đào tạo hoặc xem quy định về trang phục, nếu có, của trường."
+      },
+      {
+        "id": "test-018",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d17.k2",
+          "qc3626.d17.k1",
+          "qc3626.d21.k3",
+          "qc3626.d16",
+          "qc3626.d5.k2",
+          "qc3626.d21.k1",
+          "qc3626.d44.k1",
+          "qc3626.d45.k2",
+          "qc3626.d43.k2",
+          "qc3626.d5.k1",
+          "qc3626.d21.k4",
+          "qc3626.d23.k1"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung này, nên tôi không thể trả lời việc đóng bảo hiểm y tế sinh viên theo học kỳ hay theo năm.\n\nBạn nên hỏi trực tiếp đơn vị đào tạo hoặc bộ phận quản lý sinh viên của trường."
+      },
+      {
+        "id": "test-019",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d8.k1",
+          "qc3626.d47.k1",
+          "qc3626.d17.k2",
+          "qc3626.d36.k2",
+          "qc3626.d18.k5",
+          "qc3626.d5.k2",
+          "qc3626.d21.k1",
+          "qc3626.d21.k2",
+          "qc3626.d44.k1",
+          "qc3626.d45.k2",
+          "qc3626.d43.k2",
+          "qc3626.d23.k1"
+        ],
+        "answer_run0": "Quy chế đào tạo không quy định về đoàn phí, nên mình không thể trả lời mức đóng hay nơi nộp.\n\nQuy chế chỉ quy định về **học phí** (Điều 8 khoản 1 điểm b). Học phí là khoản sinh viên đóng để học, tính theo số tín chỉ đăng ký, và thủ trưởng đơn vị đào tạo quy định cách thu, nộp. Đây không phải đoàn phí.\n\nVề đoàn phí, em nên hỏi trực tiếp đoàn thanh niên của trường hoặc đơn vị quản lý sinh viên."
+      }
+    ],
+    "graphrag_fill": [
+      {
+        "id": "test-028",
+        "type": "multi",
+        "judge_score": 0.5,
+        "labels": [
+          "mot_phan",
+          "mot_phan",
+          "mot_phan"
+        ],
+        "source_ids": [
+          "qc3626.d10.k1",
+          "qc3626.d10.k2",
+          "qc3626.d7.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d10.k1",
+          "qc3626.d10.k2",
+          "qc3626.d7.k1",
+          "qc3626.d14.k2",
+          "qc3626.d1.k2",
+          "qc3626.d6.k2",
+          "qc3626.d13.k3",
+          "qc3626.d22.k4"
+        ],
+        "answer_run0": "**Hình thức:** Liên kết đào tạo chỉ thực hiện với **hình thức vừa làm vừa học**, không áp dụng cho hệ chính quy (Điều 10 khoản 1).\n\n**Ngành bị loại trừ:** Không thực hiện liên kết đào tạo đối với các ngành thuộc lĩnh vực sức khỏe có cấp chứng chỉ hành nghề (Điều 10 khoản 1).\n\n**Yêu cầu tối thiểu đối với đơn vị chủ trì đào tạo (Điều 10 khoản 2):**\n- **Điểm a:** Đã được công nhận đạt tiêu chuẩn chất lượng cơ sở giáo dục đại học bởi tổ chức kiểm định chất lượng giáo dục hợp pháp, và còn hiệu lực.\n- **Điểm b:** Chương trình đào tạo dự kiến liên kết đã được tổ chức tối thiểu 03 khóa liên tục theo hình thức chính quy. Từ khóa tuyển sinh năm 2024, chương trình phải đã được công nhận đạt chuẩn chất lượng theo quy định hiện hành.\n- **Điểm c:** Giảng viên cơ hữu giảng dạy tối thiểu 70% nội dung và khối lượng chương trình đào tạo.\n- **Điểm d:** Đã ban hành quy định về liên kết và đã thẩm định các điều kiện bảo đảm chất lượng của đơn vị phối hợp đào tạo."
+      },
+      {
+        "id": "test-010",
+        "type": "multi",
+        "judge_score": 0.6667,
+        "labels": [
+          "mot_phan",
+          "mot_phan",
+          "dung"
+        ],
+        "source_ids": [
+          "qc3626.d25.k1",
+          "qc3626.d7.k2",
+          "qc3626.d6.k2"
+        ],
+        "retrieved_ids": [
+          "qc3626.d25.k2",
+          "qc3626.d25.k1",
+          "qc3626.d47.k6",
+          "qc3626.d25.k4",
+          "qc3626.d26.k7",
+          "qc3626.d17.k1",
+          "qc3626.d26.k6",
+          "qc3626.d26.k5",
+          "qc3626.d7.k2",
+          "qc3626.d27.k3",
+          "qc3626.d20.k3"
+        ],
+        "answer_run0": "**Đối tượng:** Văn bằng thứ hai dành cho người đã có bằng đại học. (Điều 25 khoản 1)\n\n**Hình thức:** Đào tạo văn bằng thứ hai được tổ chức theo hình thức vừa làm vừa học. (Điều 25 khoản 1)\n\n**Áp dụng cho loại chương trình nào:** Điều 7 khoản 2 quy định hình thức vừa làm vừa học áp dụng cho chương trình đào tạo tại Điều 6 khoản 2 điểm a. Đoạn quy chế được cung cấp không có nội dung Điều 6 khoản 2 điểm a, nên tôi không xác định được cụ thể loại chương trình đó. Bạn cần đối chiếu trực tiếp Điều 6 khoản 2 điểm a."
+      },
+      {
+        "id": "test-017",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d3.k5",
+          "qc3626.d5.k2",
+          "qc3626.d35.k1",
+          "qc3626.d47.k4",
+          "qc3626.d44.k2",
+          "qc3626.d21.k1",
+          "qc3626.d27.k3",
+          "qc3626.d29.k2",
+          "qc3626.d29.k3",
+          "qc3626.d46.k3"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN **không quy định** nội dung về đồng phục khi đến trường, nên mình không thể xác nhận có bắt buộc hay không.\n\nQuy chế chỉ nêu nghĩa vụ chung của sinh viên tại Điều 35 khoản 1: thực hiện nghĩa vụ công dân theo pháp luật và tôn trọng phong tục, tập quán Việt Nam. Điều này không đề cập đến trang phục đến trường.\n\nBạn nên hỏi trực tiếp đơn vị đào tạo hoặc tham khảo các quy định về nề nếp, trang phục của nhà trường."
+      },
+      {
+        "id": "test-018",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d17.k2",
+          "qc3626.d17.k1",
+          "qc3626.d21.k3",
+          "qc3626.d16",
+          "qc3626.d5.k2",
+          "qc3626.d21.k1",
+          "qc3626.d44.k1",
+          "qc3626.d45.k2",
+          "qc3626.d5.k1"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định về việc đóng bảo hiểm y tế sinh viên, nên tôi không thể trả lời là đóng theo học kỳ hay theo năm. Em nên hỏi trực tiếp đơn vị quản lý sinh viên của trường để biết cách đóng cụ thể."
+      },
+      {
+        "id": "test-019",
+        "type": "out_of_scope",
+        "judge_score": 1.0,
+        "labels": [
+          "dung",
+          "dung",
+          "dung"
+        ],
+        "source_ids": [],
+        "retrieved_ids": [
+          "qc3626.d8.k1",
+          "qc3626.d47.k1",
+          "qc3626.d17.k2",
+          "qc3626.d36.k2",
+          "qc3626.d18.k5",
+          "qc3626.d5.k2",
+          "qc3626.d21.k1",
+          "qc3626.d45.k2",
+          "qc3626.d42.k1",
+          "qc3626.d28.k2"
+        ],
+        "answer_run0": "Quy chế đào tạo đại học của ĐHQGHN không quy định về đoàn phí, nên không có căn cứ để trả lời mức đóng hay nơi nộp.\n\nQuy chế chỉ đề cập đến học phí (Điều 8 khoản 1 điểm b) và các nguồn kinh phí đào tạo, không đề cập đến đoàn phí."
+      }
+    ]
+  },
+  "system_dates": {
+    "llm_only": "2026-12-01",
+    "rag_baseline": "2026-12-01",
+    "rag_baseline_k12": "2026-12-01",
+    "graphrag": "2026-12-01",
+    "graphrag_t2c": "2026-12-01",
+    "graphrag_c12": "2026-12-01",
+    "graphrag_fill": "2026-12-01"
+  },
+  "question_set": "v2.1",
+  "questions_file": "data/eval/questions_v2_1_test.jsonl",
+  "questions_sha256": "f5ced542b061c91612d90ae7b7b2caa4553b3c847bafd75073c9a68aded676dc"
+}

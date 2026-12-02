@@ -6,7 +6,7 @@ Dự án: chatbot GraphRAG hỏi đáp quy chế đào tạo Trường ĐH Công
 
 ## Tuần hiện tại
 
-**T8 — demo Streamlit, README, đóng băng code** (5–11/12, phương án A, `docs/PLAN.md` mục 5a; hạn nộp 25/12). T6–T7 xong (PR #15–#18): 7 hệ và cấu hình truy xuất **đóng băng** từ `f99b7b6` (`docs/weekly/w6.md` mục 13); phân tích lỗi ở `docs/weekly/w7.md`. **T9 chạy `data/eval/questions_v2_1_test.jsonl` (sha256 `f5ced542…76dc`) cho cả 7 hệ, mỗi hệ một lượt `--runs 3`; `dev` giữ v2.** Việc T8 ghi ở `docs/weekly/w8.md`. Chủ dự án sẽ tự cập nhật dòng này mỗi tuần.
+**T9 — chạy tập `test` một lần** (chạy sớm từ 1/12/2026, chủ dự án quyết; `docs/PLAN.md` 5a, 5b). Code đóng băng ở tag `code-freeze-t8` (`f571a40`); ngoại lệ duy nhất là commit chọn split cho test. Chạy `data/eval/questions_v2_1_test.jsonl` (sha256 `f5ced542…76dc`) cho cả 7 hệ, mỗi hệ một lượt `--runs 3`, giám khảo GLM + prompt v2, báo cả 7 hệ, không chọn hệ trước, không chạy lại vì kết quả. Việc T9 ghi ở `docs/weekly/w9.md`. T10 (báo cáo, slide, video, tag `v1.0`): 19–25/12. Chủ dự án sẽ tự cập nhật dòng này mỗi tuần.
 
 ## Đầu mỗi phiên làm việc
 
