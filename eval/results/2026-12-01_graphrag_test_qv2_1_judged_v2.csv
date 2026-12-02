@@ -1,0 +1,620 @@
+id,origin,type,delegated,source_ids,retrieved_ids,recall@5,recall@10,mrr,answer,cited_ids,coarse_citations,invalid_citations,citation_recall,citation_precision,finish_reason,truncated,input_tokens,output_tokens,latency_s,from_cache,run,effort,model_served,called_at,error,judge_label,judge_reason,judge_model,judge_error,judge_prompt
+test-001,manual,single,False,qc3626.d22,qc3626.d21.k5 qc3626.d22 qc3626.d28.k3 qc3626.d22.k1 qc3626.d25.k2 qc3626.d22.k2 qc3626.d21.k4 qc3626.d22.k3 qc3626.d27.k3 qc3626.d41.k2 qc3626.d26.k1,1.0,1.0,0.5,"Theo quy chế, **điểm và tín chỉ của các học phần cũ phải được công nhận, chuyển đổi trước khi bạn bắt đầu học theo chương trình mới**, không phải học trước rồi cập nhật sau.
+
+Cụ thể:
+
+- Điểm và số tín chỉ của các học phần được bảo lưu hoặc tương đương được công nhận và chuyển đổi để lập hồ sơ sinh viên **trước khi bắt đầu thực hiện kế hoạch học tập theo chương trình đào tạo mới** (Điều 22).
+- Hội đồng chuyên môn của đơn vị đào tạo xem xét, quyết định việc công nhận, chuyển đổi tín chỉ theo từng học phần, từng nhóm học phần/khối kiến thức, hoặc cả chương trình (Điều 22 khoản 2).
+- Đơn vị đào tạo công khai quy định cụ thể về công nhận và chuyển đổi tín chỉ. Khối lượng tối đa được công nhận không vượt quá 50% khối lượng học tập tối thiểu của chương trình đào tạo (Điều 22 khoản 3).
+
+Nếu bạn chuyển ngành hoặc chuyển hình thức đào tạo, kết quả các học phần đã tích lũy cũng được xem xét bảo lưu và công nhận tương đương theo các học phần trong ngành mới (Điều 28 khoản 3).
+
+Quy chế không quy định thời hạn cụ thể hay thủ tục nộp hồ sơ để công nhận. Bạn nên hỏi đơn vị đào tạo quản lý ngành mới của mình để biết quy định chi tiết.",qc3626.d22 qc3626.d22.k2 qc3626.d22.k3 qc3626.d28.k3,,,1.0,0.25,end_turn,False,4371,1167,7.682,False,0,medium,claude-haiku-5-5,2026-12-01T22:10:25+07:00,,dung,"Câu trả lời khẳng định đúng phải công nhận, chuyển đổi điểm và tín chỉ trước khi bắt đầu kế hoạch học tập theo chương trình mới, với căn cứ chính xác là Điều 22 như đáp án mẫu; các trích dẫn bổ sung (khoản 2, khoản 3, Điều 28) không mâu thuẫn và không bị trừ.",z-ai/glm-5.3-flash,,v2
+test-001,manual,single,False,qc3626.d22,qc3626.d21.k5 qc3626.d22 qc3626.d28.k3 qc3626.d22.k1 qc3626.d25.k2 qc3626.d22.k2 qc3626.d21.k4 qc3626.d22.k3 qc3626.d27.k3 qc3626.d41.k2 qc3626.d26.k1,1.0,1.0,0.5,"**Quy chế quy định cần công nhận trước khi bắt đầu học chương trình mới, không phải học trước rồi cập nhật sau.**
+
+- Điểm và số tín chỉ của các học phần được bảo lưu hoặc tương đương được công nhận, chuyển đổi để lập hồ sơ sinh viên **trước khi bắt đầu thực hiện kế hoạch học tập theo chương trình đào tạo mới** (Điều 22).
+- Thủ trưởng đơn vị đào tạo quyết định bảo lưu hoặc tương đương đối với các học phần không thuộc diện công nhận trực tiếp (Điều 22).
+- Hội đồng chuyên môn của đơn vị đào tạo xem xét, quyết định công nhận và chuyển đổi tín chỉ theo từng học phần, theo nhóm học phần hoặc theo cả chương trình (Điều 22 khoản 2).
+- Khi chuyển ngành hoặc chuyển hình thức đào tạo, kết quả các học phần đã tích lũy được xem xét bảo lưu và công nhận tương đương theo ngành mới (Điều 28 khoản 3).
+- Đơn vị đào tạo công khai quy định cụ thể về công nhận và chuyển đổi tín chỉ. Khối lượng tối đa được công nhận không vượt quá 50% khối lượng học tập tối thiểu của chương trình đào tạo (Điều 22 khoản 3).
+
+Quy chế không quy định trường hợp sinh viên học trước các học phần của chương trình mới rồi mới cập nhật điểm cũ. Để biết thủ tục và thời hạn cụ thể, bạn nên xem quy định công khai của đơn vị đào tạo đang quản lý chương trình bạn chuyển tới.",qc3626.d22 qc3626.d22.k2 qc3626.d28.k3 qc3626.d22.k3,,,1.0,0.25,end_turn,False,4371,1535,6.922,False,1,medium,claude-haiku-5-5,2026-12-01T22:10:33+07:00,,dung,"Kết luận đúng và nêu đúng căn cứ chính (Điều 22: công nhận, chuyển đổi điểm và tín chỉ trước khi bắt đầu kế hoạch học tập theo chương trình mới); các trích dẫn bổ sung không làm sai lệch ý chính.",z-ai/glm-5.3-flash,,v2
+test-001,manual,single,False,qc3626.d22,qc3626.d21.k5 qc3626.d22 qc3626.d28.k3 qc3626.d22.k1 qc3626.d25.k2 qc3626.d22.k2 qc3626.d21.k4 qc3626.d22.k3 qc3626.d27.k3 qc3626.d41.k2 qc3626.d26.k1,1.0,1.0,0.5,"**Trả lời ngắn:** Quy chế quy định việc công nhận và chuyển đổi điểm, tín chỉ phải được thực hiện **trước khi bắt đầu kế hoạch học tập theo chương trình mới**. Quy chế không cho phép học trước rồi cập nhật sau.
+
+**Căn cứ:**
+- **Điều 22** (đoạn mở đầu): điểm và số tín chỉ của các học phần được bảo lưu hoặc tương đương được công nhận và chuyển đổi để lập hồ sơ sinh viên **trước khi bắt đầu** thực hiện kế hoạch học tập theo chương trình đào tạo mới.
+- **Điều 22 khoản 1 và khoản 2:** kết quả học tập từ chương trình hoặc cơ sở đào tạo khác được đơn vị đào tạo xem xét công nhận, chuyển đổi. Hội đồng chuyên môn của đơn vị quyết định công nhận theo từng học phần, từng nhóm học phần hoặc cả chương trình.
+- **Điều 28 khoản 3:** nếu bạn chuyển ngành, kết quả các học phần đã tích lũy được xem xét bảo lưu và công nhận tương đương theo ngành mới.
+
+**Lưu ý:**
+- Các học phần có cùng nội dung, thời lượng được xem xét công nhận. Các học phần khác do thủ trưởng đơn vị đào tạo quyết định bảo lưu hoặc tương đương (Điều 22, đoạn mở đầu).
+- Khối lượng tối đa được công nhận, chuyển đổi không vượt quá 50% khối lượng học tập tối thiểu của chương trình đào tạo (Điều 22 khoản 3). Đơn vị đào tạo công khai quy định cụ thể về việc này.
+- Quy chế không quy định thời hạn hay thủ tục cụ thể để nộp hồ sơ công nhận. Các chi tiết đó do đơn vị đào tạo quy định.",qc3626.d22 qc3626.d22.k1 qc3626.d28.k3 qc3626.d22.k3,,,1.0,0.25,end_turn,False,4371,1212,5.515,False,2,medium,claude-haiku-5-5,2026-12-01T22:10:40+07:00,,dung,"Kết luận đúng (phải công nhận, chuyển đổi điểm và tín chỉ trước khi bắt đầu kế hoạch học tập theo chương trình mới) và nêu đúng căn cứ Điều 22 như đáp án mẫu; các trích dẫn bổ sung khác không làm thay đổi kết quả.",z-ai/glm-5.3-flash,,v2
+test-002,manual,single,False,qc3626.d44,qc3626.d44 qc3626.d16 qc3626.d38.k3 qc3626.d23.k2 qc3626.d38.k2 qc3626.d38.k8 qc3626.d21.k3 qc3626.d21.k1 qc3626.d23.k1 qc3626.d47.k8 qc3626.d23.k3 qc3626.d5.k3,1.0,1.0,1.0,"Điểm học kỳ phụ được tính vào kết quả học tập của **học kỳ chính ngay trước học kỳ phụ** đó (Điều 44 khoản 1 — mã qc3626.d44 — kết quả học tập của học kỳ phụ được tính vào học kỳ chính ngay trước học kỳ phụ).
+
+Căn cứ: Điều 44 (xử lý học vụ được thực hiện sau mỗi học kỳ chính); Điều 16 (học kỳ phụ được tổ chức trong thời gian giữa hai học kỳ chính).",qc3626.d44.k1 qc3626.d44 qc3626.d16,,,1.0,0.3333,end_turn,False,3845,201,1.619,False,0,medium,claude-haiku-5-5,2026-12-01T22:10:46+07:00,,dung,Câu trả lời kết luận đúng (học kỳ phụ tính vào học kỳ chính ngay trước nó) và nêu đủ căn cứ Điều 44 cùng ý xử lý học vụ sau mỗi học kỳ chính; việc trích thêm Điều 16 không bị trừ.,z-ai/glm-5.3-flash,,v2
+test-002,manual,single,False,qc3626.d44,qc3626.d44 qc3626.d16 qc3626.d38.k3 qc3626.d23.k2 qc3626.d38.k2 qc3626.d38.k8 qc3626.d21.k3 qc3626.d21.k1 qc3626.d23.k1 qc3626.d47.k8 qc3626.d23.k3 qc3626.d5.k3,1.0,1.0,1.0,"Điểm học kỳ phụ được tính vào kết quả học tập của **học kỳ chính ngay trước học kỳ phụ** đó (Điều 44 khoản 1 hoặc Điều 44). Nghĩa là không tính vào học kỳ chính tiếp theo.
+
+Căn cứ: Điều 44 (Xử lý học vụ), quy định sau mỗi học kỳ chính, đơn vị đào tạo thực hiện xử lý học vụ, và kết quả học tập của học kỳ phụ được tính vào kết quả học tập của học kỳ chính ngay trước học kỳ phụ.",qc3626.d44.k1 qc3626.d44,,,1.0,0.5,end_turn,False,3845,217,2.189,False,1,medium,claude-haiku-5-5,2026-12-01T22:10:47+07:00,,dung,Câu trả lời kết luận đúng (học kỳ phụ ghép vào học kỳ chính ngay trước) và nêu đủ các ý chính kèm căn cứ Điều 44 như đáp án mẫu.,z-ai/glm-5.3-flash,,v2
+test-002,manual,single,False,qc3626.d44,qc3626.d44 qc3626.d16 qc3626.d38.k3 qc3626.d23.k2 qc3626.d38.k2 qc3626.d38.k8 qc3626.d21.k3 qc3626.d21.k1 qc3626.d23.k1 qc3626.d47.k8 qc3626.d23.k3 qc3626.d5.k3,1.0,1.0,1.0,"Điểm học kỳ phụ được tính vào kết quả học tập của **học kỳ chính ngay trước học kỳ phụ** đó (Điều 44 khoản 1 không đánh số, nên ghi là Điều 44).
+
+Căn cứ: Điều 44 (Xử lý học vụ).",qc3626.d44.k1 qc3626.d44,,,1.0,0.5,end_turn,False,3845,107,1.968,False,2,medium,claude-haiku-5-5,2026-12-01T22:10:50+07:00,,dung,Câu trả lời kết luận đúng (kết quả học kỳ phụ tính vào học kỳ chính ngay trước học kỳ phụ) và nêu đúng căn cứ Điều 44 như đáp án mẫu.,z-ai/glm-5.3-flash,,v2
+test-003,manual,single,True,qc3626.d49,qc3626.d49 qc3626.d15.k1 qc3626.d22.k3 qc3626.d20.k2 qc3626.d34.k2 qc3626.d20.k3 qc3626.d19 qc3626.d5.k2 qc3626.d22.k2 qc3626.d22.k1 qc3626.d21.k6,1.0,1.0,1.0,"Có. Đơn vị đào tạo, trong đó có Trường Đại học Công nghệ, được tự xây dựng quy định cụ thể, chi tiết về tổ chức và quản lý đào tạo phù hợp với điều kiện thực tế và đặc thù của đơn vị, **nhưng không được trái với Quy chế này** (Điều 49).
+
+Trong phạm vi đó, Quy chế giao cho Thủ trưởng đơn vị đào tạo quyết định một số nội dung cụ thể, ví dụ:
+- Số lượng sinh viên tối thiểu và tối đa của mỗi lớp học phần (Điều 20 khoản 2 điểm c).
+- Quyết định tổ chức lớp học trực tuyến, khi có giải pháp bảo đảm chất lượng (Điều 20 khoản 3 điểm a).
+- Phương thức tổ chức hoạt động của giáo viên chủ nhiệm và cố vấn học tập (Điều 34 khoản 2).
+- Quy định công khai về công nhận kết quả học tập và chuyển đổi tín chỉ (Điều 22 khoản 3).
+
+Các giới hạn cần tuân thủ:
+- **Cấu trúc chương trình đào tạo** do Đại học Quốc gia Hà Nội quy định. Việc thẩm định đề án mở ngành và ban hành chương trình đào tạo cũng thuộc thẩm quyền của Đại học Quốc gia Hà Nội (Điều 15 khoản 1 điểm a, b, c).
+- **Thời lượng giảng dạy**: không quá 15 giờ/tuần và 4 giờ/ngày cho một học phần khi xếp lịch tập trung (Điều 20 khoản 2 điểm d).
+- **Dạy trực tuyến**: không quá 30% tổng khối lượng chương trình đối với hệ chính quy và vừa làm vừa học (Điều 20 khoản 3 điểm b).
+- **Thời gian hoạt động giảng dạy và học tập**: từ 06 giờ đến 20 giờ hằng ngày (trừ Chủ nhật), thống nhất toàn Đại học Quốc gia Hà Nội. Một tiết học là 50 phút và nghỉ giữa hai tiết không quá 10 phút (Điều 19).
+- **Công nhận, chuyển đổi tín chỉ**: khối lượng tối đa không vượt quá 50% khối lượng học tập tối thiểu của chương trình (Điều 22 khoản 3).
+
+Ngoài ra, đơn vị đào tạo phải tổ chức phổ biến Quy chế và các quy định liên quan cho sinh viên ngay đầu khóa học (Điều 49). Quy chế không quy định nội dung cụ thể các quy định riêng của Trường Đại học Công nghệ; để biết chi tiết, bạn cần tham khảo văn bản do Trường ban hành.",qc3626.d49 qc3626.d20.k2 qc3626.d20.k3 qc3626.d34.k2 qc3626.d22.k3 qc3626.d15.k1 qc3626.d19,,,1.0,0.1429,end_turn,False,4253,1860,8.108,False,0,medium,claude-haiku-5-5,2026-12-01T22:10:52+07:00,,dung,"Câu trả lời khẳng định đúng là có được tự ban hành, nêu đủ ý chính của đáp án mẫu (quy định cụ thể, chi tiết phù hợp điều kiện thực tế và đặc thù nhưng không trái Quy chế) với căn cứ đúng Điều 49; các trích dẫn bổ sung khác không làm thay đổi kết luận.",z-ai/glm-5.3-flash,,v2
+test-003,manual,single,True,qc3626.d49,qc3626.d49 qc3626.d15.k1 qc3626.d22.k3 qc3626.d20.k2 qc3626.d34.k2 qc3626.d20.k3 qc3626.d19 qc3626.d5.k2 qc3626.d22.k2 qc3626.d22.k1 qc3626.d21.k6,1.0,1.0,1.0,"**Có.** Đơn vị đào tạo, trong đó có Trường Đại học Công nghệ, được xây dựng quy định cụ thể, chi tiết về tổ chức và quản lý đào tạo phù hợp với điều kiện thực tế và đặc thù của đơn vị, nhưng **không được trái** với Quy chế này (Điều 49).
+
+**Giới hạn đối với quy định riêng:**
+
+- **Không trái Quy chế.** Đây là giới hạn chung (Điều 49).
+- **Chỉ quy định trong phạm vi được giao.** Một số nội dung Quy chế giao cho thủ trưởng đơn vị đào tạo quy định:
+  - Sĩ số tối thiểu và tối đa của lớp học phần (Điều 20 khoản 2 điểm c).
+  - Phương thức tổ chức hoạt động của giáo viên chủ nhiệm, cố vấn học tập (Điều 34 khoản 2).
+  - Quyết định mở lớp trực tuyến, nhưng phải đáp ứng điều kiện, bảo đảm chất lượng không thấp hơn lớp trực tiếp, và tối đa 30% khối lượng chương trình đối với hình thức chính quy và vừa làm vừa học (Điều 20 khoản 3).
+  - Quy định công nhận và chuyển đổi tín chỉ, phải công khai và không vượt 50% khối lượng học tập tối thiểu của chương trình (Điều 22 khoản 3).
+- **Các mốc chung phải tuân thủ.** Thời gian giảng dạy và học tập từ 6 giờ đến 20 giờ hằng ngày (trừ Chủ nhật), thống nhất toàn Đại học Quốc gia Hà Nội; một tiết học 50 phút; nghỉ giữa hai tiết không quá 10 phút (Điều 19). Lịch học tập trung của một học phần không vượt 15 giờ/tuần và 4 giờ/ngày (Điều 20 khoản 2 điểm d).
+- **Không thuộc thẩm quyền đơn vị.** Cấu trúc chương trình đào tạo, thẩm định mở ngành mới và quyết định ban hành chương trình đào tạo thuộc Đại học Quốc gia Hà Nội (Điều 15 khoản 1).
+- **Nghĩa vụ kèm theo.** Đơn vị phải phổ biến, hướng dẫn Quy chế và các quy định liên quan cho sinh viên ngay đầu khóa học, và chịu sự kiểm tra, thanh tra của Đại học Quốc gia Hà Nội và các cơ quan có thẩm quyền (Điều 49).
+
+Quy chế không liệt kê cụ thể các quy định riêng mà Trường Đại học Công nghệ đã ban hành, nên sinh viên cần tra cứu văn bản chính thức của Trường để biết chi tiết.",qc3626.d49 qc3626.d20.k2 qc3626.d34.k2 qc3626.d20.k3 qc3626.d22.k3 qc3626.d19 qc3626.d15.k1,,,1.0,0.1429,end_turn,False,4253,2183,9.051,False,1,medium,claude-haiku-5-5,2026-12-01T22:11:00+07:00,,dung,Câu trả lời kết luận đúng (được phép ban hành quy định riêng) và nêu đủ ý chính của đáp án mẫu với căn cứ đúng Điều 49 cùng giới hạn 'không trái với Quy chế này'; các căn cứ bổ sung thêm không bị trừ điểm.,z-ai/glm-5.3-flash,,v2
+test-003,manual,single,True,qc3626.d49,qc3626.d49 qc3626.d15.k1 qc3626.d22.k3 qc3626.d20.k2 qc3626.d34.k2 qc3626.d20.k3 qc3626.d19 qc3626.d5.k2 qc3626.d22.k2 qc3626.d22.k1 qc3626.d21.k6,1.0,1.0,1.0,"**Có.** Đơn vị đào tạo được xây dựng quy định cụ thể, chi tiết về tổ chức và quản lý đào tạo phù hợp với điều kiện thực tế và đặc thù của mình (Điều 49).
+
+**Giới hạn:**
+- **Không được trái với Quy chế này** (Điều 49).
+- **Phạm vi là tổ chức và quản lý đào tạo.** Cấu trúc chương trình đào tạo do Đại học Quốc gia Hà Nội quy định, và các chương trình đào tạo do ĐHQGHN quyết định ban hành (Điều 15 khoản 1 điểm a, c).
+- **Phải phổ biến cho sinh viên** Quy chế và các quy định liên quan ngay đầu khóa học, gồm quy định về nghĩa vụ và quyền lợi của sinh viên (Điều 49).
+- **Chịu sự kiểm tra, thanh tra** của ĐHQGHN, Bộ Giáo dục và Đào tạo và cơ quan có thẩm quyền (Điều 49).
+
+**Một số nội dung Quy chế giao cho thủ trưởng đơn vị đào tạo quy định:**
+- Số lượng sinh viên tối thiểu và tối đa của mỗi lớp học phần (Điều 20 khoản 2 điểm c).
+- Phương thức tổ chức hoạt động của giáo viên chủ nhiệm, cố vấn học tập (Điều 34 khoản 2).
+- Quyết định tổ chức lớp học trực tuyến khi đáp ứng điều kiện, trong giới hạn tối đa 30% khối lượng chương trình đối với hình thức chính quy và vừa làm vừa học (Điều 20 khoản 3).
+- Công khai quy định về công nhận kết quả học tập và chuyển đổi tín chỉ, với khối lượng công nhận, chuyển đổi tối đa không vượt quá 50% khối lượng học tập tối thiểu của chương trình (Điều 22 khoản 3).
+
+Quy chế không quy định cụ thể nội dung quy định riêng mà Trường Đại học Công nghệ đã ban hành, nên không thể xác nhận các quy định đó hiện có những nội dung nào.",qc3626.d49 qc3626.d15.k1 qc3626.d20.k2 qc3626.d34.k2 qc3626.d20.k3 qc3626.d22.k3,,,1.0,0.1667,end_turn,False,4253,1410,6.114,False,2,medium,claude-haiku-5-5,2026-12-01T22:11:09+07:00,,dung,"Câu trả lời khẳng định đúng việc đơn vị đào tạo được ban hành quy định chi tiết và nêu đủ ý chính của đáp án mẫu (căn cứ Điều 49, giới hạn không trái với Quy chế), các trích dẫn bổ sung không làm sai lệch kết luận.",z-ai/glm-5.3-flash,,v2
+test-004,manual,single,True,qc3626.d34.k2,qc3626.d34.k1 qc3626.d20.k2 qc3626.d47.k1 qc3626.d34.k2 qc3626.d34.k3 qc3626.d47.k2 qc3626.d46.k1 qc3626.d21.k6 qc3626.d46.k2,1.0,1.0,0.25,"Quy chế không quy định số lần cố vấn học tập phải gặp lớp theo lịch cố định. Việc này do **thủ trưởng đơn vị đào tạo** quyết định, theo Điều 34 khoản 2: ""Thủ trưởng đơn vị đào tạo quy định phương thức tổ chức hoạt động của giáo viên chủ nhiệm, cố vấn học tập.""
+
+Quy chế chỉ nêu các nhiệm vụ mà cố vấn học tập phải thực hiện, gồm hướng dẫn sinh viên xây dựng kế hoạch học tập và đăng ký học phần, hướng dẫn phương pháp học tập, theo dõi kết quả học tập, hỗ trợ sinh viên gặp khó khăn và phối hợp với các đơn vị liên quan (Điều 34 khoản 3).
+
+Để biết cụ thể tần suất và hình thức gặp lớp, bạn nên hỏi trực tiếp đơn vị đào tạo quản lý lớp của bạn.",qc3626.d34.k2 qc3626.d34.k3,,,1.0,0.5,end_turn,False,3643,607,3.027,False,0,medium,claude-haiku-5-5,2026-12-01T22:11:15+07:00,,dung,"Câu trả lời kết luận đúng (quy chế không ấn định tần suất, do thủ trưởng đơn vị đào tạo quyết định) và nêu đúng căn cứ Điều 34 khoản 2 với trích dẫn nguyên văn; việc trích thêm Điều 34 khoản 3 không bị trừ.",z-ai/glm-5.3-flash,,v2
+test-004,manual,single,True,qc3626.d34.k2,qc3626.d34.k1 qc3626.d20.k2 qc3626.d47.k1 qc3626.d34.k2 qc3626.d34.k3 qc3626.d47.k2 qc3626.d46.k1 qc3626.d21.k6 qc3626.d46.k2,1.0,1.0,0.25,"Quy chế **không quy định** tần suất CVHT gặp lớp hay lịch cố định.
+
+Điều 34 khoản 2 giao việc này cho **thủ trưởng đơn vị đào tạo** quy định phương thức tổ chức hoạt động của giáo viên chủ nhiệm và cố vấn học tập. Bạn nên tìm quy định của đơn vị quản lý lớp mình để biết cụ thể.
+
+Về trách nhiệm chung, Điều 34 khoản 3 yêu cầu CVHT hướng dẫn sinh viên xây dựng kế hoạch học tập, hướng dẫn phương pháp học tập, theo dõi kết quả học tập và hỗ trợ khi sinh viên gặp khó khăn hoặc kết quả giảm sút.",qc3626.d34.k2 qc3626.d34.k3,,,1.0,0.5,end_turn,False,3643,667,3.487,False,1,medium,claude-haiku-5-5,2026-12-01T22:11:18+07:00,,dung,"Câu trả lời kết luận đúng (quy chế không ấn định tần suất, giao cho thủ trưởng đơn vị đào tạo) và nêu đúng căn cứ Điều 34 khoản 2; việc trích thêm khoản 3 không làm sai lệch ý chính.",z-ai/glm-5.3-flash,,v2
+test-004,manual,single,True,qc3626.d34.k2,qc3626.d34.k1 qc3626.d20.k2 qc3626.d47.k1 qc3626.d34.k2 qc3626.d34.k3 qc3626.d47.k2 qc3626.d46.k1 qc3626.d21.k6 qc3626.d46.k2,1.0,1.0,0.25,"Quy chế không quy định số lần cố vấn học tập phải gặp lớp theo lịch cố định. Cách tổ chức hoạt động của cố vấn học tập do **thủ trưởng đơn vị đào tạo quy định** (Điều 34 khoản 2). Vì vậy, tần suất gặp lớp sẽ theo quy định của đơn vị đào tạo quản lý lớp em.
+
+Quy chế chỉ nêu trách nhiệm chung của cố vấn học tập, gồm hướng dẫn xây dựng kế hoạch học tập, hướng dẫn phương pháp học tập, theo dõi kết quả học tập, hỗ trợ khi sinh viên gặp khó khăn và phối hợp đánh giá điểm rèn luyện (Điều 34 khoản 3).",qc3626.d34.k2 qc3626.d34.k3,,,1.0,0.5,end_turn,False,3643,480,2.713,False,2,medium,claude-haiku-5-5,2026-12-01T22:11:22+07:00,,dung,"Câu trả lời khẳng định đúng là quy chế không ấn định tần suất và cách tổ chức do thủ trưởng đơn vị đào tạo quy định, viện dẫn đúng căn cứ Điều 34 khoản 2.",z-ai/glm-5.3-flash,,v2
+test-005,manual,single,False,qc3626.d34.k3,qc3626.d34.k3 qc3626.d34.k1 qc3626.d5.k2 qc3626.d34.k2 qc3626.d18.k4 qc3626.d21.k2 qc3626.d21.k1 qc3626.d42.k1 qc3626.d21.k4 qc3626.d17.k2 qc3626.d22.k3 qc3626.d46.k3,1.0,1.0,1.0,"Cố vấn học tập có trách nhiệm hỗ trợ bạn trong việc chọn môn và lập kế hoạch học tập như sau:
+
+- **Hướng dẫn lập kế hoạch và chọn học phần:** Cố vấn học tập nắm vững chương trình đào tạo, hướng dẫn bạn xây dựng kế hoạch học tập và lựa chọn các học phần phù hợp với điều kiện học tập của bạn cũng như mục tiêu, yêu cầu của chương trình đào tạo (Điều 34 khoản 3 điểm a).
+- **Hướng dẫn phương pháp học tập:** Cố vấn học tập hướng dẫn phương pháp học tập, nghiên cứu, phát triển kỹ năng, và thường xuyên theo dõi kết quả học tập của bạn (Điều 34 khoản 3 điểm b).
+- **Giải đáp khó khăn trong học tập:** Cố vấn học tập giúp bạn giải quyết những khó khăn, vướng mắc trong học tập và nhắc nhở khi kết quả học tập giảm sút (Điều 34 khoản 3 điểm c).
+- **Phối hợp với các bên liên quan:** Cố vấn học tập phối hợp với Phòng Đào tạo, Phòng Công tác sinh viên, giảng viên và các đơn vị liên quan để tạo điều kiện cho bạn học tập (Điều 34 khoản 3 điểm d).
+
+Phương thức tổ chức hoạt động cụ thể của cố vấn học tập do thủ trưởng đơn vị đào tạo quy định (Điều 34 khoản 2), nên hình thức hỗ trợ cụ thể (lịch gặp, cách đăng ký gặp) bạn nên hỏi trực tiếp đơn vị quản lý sinh viên của mình.
+
+Khi lập kế hoạch, bạn cũng lưu ý rằng số tín chỉ đăng ký mỗi học kỳ chính phải không ít hơn 2/3 và không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế hoạch học tập chuẩn; muốn đăng ký ít hơn mức tối thiểu cần có sự đồng ý của thủ trưởng đơn vị đào tạo (Điều 21 khoản 1).",qc3626.d34.k3 qc3626.d34.k2 qc3626.d21.k1,,,1.0,0.3333,end_turn,False,4440,1439,5.761,False,0,medium,claude-haiku-5-5,2026-12-01T22:11:25+07:00,,dung,"Câu trả lời nêu đủ các ý chính của đáp án mẫu (hướng dẫn kế hoạch, chọn học phần, phương pháp học, theo dõi kết quả, hỗ trợ khó khăn, nhắc nhở khi giảm sút) với căn cứ đúng Điều 34 khoản 3 và các điểm a, b, c nằm trong khoản đúng.",z-ai/glm-5.3-flash,,v2
+test-005,manual,single,False,qc3626.d34.k3,qc3626.d34.k3 qc3626.d34.k1 qc3626.d5.k2 qc3626.d34.k2 qc3626.d18.k4 qc3626.d21.k2 qc3626.d21.k1 qc3626.d42.k1 qc3626.d21.k4 qc3626.d17.k2 qc3626.d22.k3 qc3626.d46.k3,1.0,1.0,1.0,"Cố vấn học tập có trách nhiệm hỗ trợ em ở các việc sau (Điều 34 khoản 3):
+
+- **Lập kế hoạch học tập:** Hướng dẫn em xây dựng kế hoạch học tập và lựa chọn, đăng ký các học phần phù hợp với điều kiện học tập của em và mục tiêu, yêu cầu của chương trình đào tạo (Điều 34 khoản 3 điểm a).
+- **Phương pháp học tập:** Hướng dẫn phương pháp học tập, nghiên cứu và phát triển kỹ năng; thường xuyên theo dõi kết quả học tập của em (Điều 34 khoản 3 điểm b).
+- **Khó khăn trong học tập:** Giúp em giải quyết những vướng mắc trong học tập và nhắc nhở khi kết quả học tập giảm sút (Điều 34 khoản 3 điểm c).
+- **Phối hợp hỗ trợ:** Phối hợp với Phòng Đào tạo, Phòng Công tác sinh viên, giảng viên và các đơn vị liên quan để tạo điều kiện cho em học tập (Điều 34 khoản 3 điểm d).
+
+Cách thức tổ chức hoạt động của cố vấn học tập do thủ trưởng đơn vị đào tạo quy định (Điều 34 khoản 2). Đầu năm học, đơn vị đào tạo cũng sẽ thông báo kế hoạch học tập của năm học cho em (Điều 18 khoản 4).",qc3626.d34.k3 qc3626.d34.k2 qc3626.d18.k4,,,1.0,0.3333,end_turn,False,4440,811,3.58,False,1,medium,claude-haiku-5-5,2026-12-01T22:11:31+07:00,,dung,"Câu trả lời kết luận đúng và nêu đủ các ý chính của Điều 34 khoản 3 (điểm a, b, c) với căn cứ đúng, các trích dẫn thêm không bị trừ.",z-ai/glm-5.3-flash,,v2
+test-005,manual,single,False,qc3626.d34.k3,qc3626.d34.k3 qc3626.d34.k1 qc3626.d5.k2 qc3626.d34.k2 qc3626.d18.k4 qc3626.d21.k2 qc3626.d21.k1 qc3626.d42.k1 qc3626.d21.k4 qc3626.d17.k2 qc3626.d22.k3 qc3626.d46.k3,1.0,1.0,1.0,"Theo Điều 34 khoản 3, cố vấn học tập có trách nhiệm hỗ trợ bạn trong các việc sau:
+
+- **Lập kế hoạch học tập và chọn học phần:** Hướng dẫn bạn xây dựng kế hoạch học tập và lựa chọn học phần phù hợp với điều kiện học tập của bạn và yêu cầu của chương trình đào tạo (Điều 34 khoản 3 điểm a).
+- **Phương pháp học và kỹ năng:** Hướng dẫn phương pháp học tập, nghiên cứu và phát triển các kỹ năng; thường xuyên theo dõi kết quả học tập của bạn (Điều 34 khoản 3 điểm b).
+- **Khó khăn trong học tập:** Giúp bạn giải quyết những vướng mắc trong học tập và nhắc nhở khi kết quả học tập giảm sút (Điều 34 khoản 3 điểm c).
+
+Ngoài ra, cố vấn học tập phối hợp với Phòng Đào tạo, Phòng Công tác sinh viên, giảng viên và các đơn vị liên quan để tạo điều kiện cho bạn học tập (Điều 34 khoản 3 điểm d).
+
+Quy chế giao cho thủ trưởng đơn vị đào tạo quy định phương thức tổ chức hoạt động của cố vấn học tập (Điều 34 khoản 2), nên cách thức gặp gỡ và lịch hỗ trợ cụ thể sẽ do đơn vị bạn quy định. Bạn có thể hỏi trực tiếp đơn vị quản lý sinh viên của mình.",qc3626.d34.k3 qc3626.d34.k2,,,1.0,0.5,end_turn,False,4440,1339,5.628,False,2,medium,claude-haiku-5-5,2026-12-01T22:11:34+07:00,,dung,"Câu trả lời kết luận đúng và nêu đủ các ý chính của Điều 34 khoản 3 (hướng dẫn kế hoạch, chọn học phần, phương pháp học, theo dõi kết quả, hỗ trợ khó khăn, nhắc nhở khi giảm sút) với căn cứ đúng.",z-ai/glm-5.3-flash,,v2
+test-006,manual,multi,True,qc3626.d37.k1 qc3626.d38.k1,qc3626.d37.k1 qc3626.d41.k1 qc3626.d21.k1 qc3626.d5.k2 qc3626.d38.k1 qc3626.d43.k2 qc3626.d45.k2 qc3626.d21.k4 qc3626.d17.k2 qc3626.d23.k1 qc3626.d21.k5,1.0,1.0,1.0,"**1. Điểm cuối kỳ có bắt buộc không, và chiếm tối thiểu bao nhiêu?**
+
+Có, điểm thi kết thúc học phần là bắt buộc và có trọng số không dưới 60% điểm học phần (Điều 37 khoản 1).
+
+**2. Điều kiện được dự thi kết thúc học phần**
+
+Theo Điều 38 khoản 1, sinh viên chỉ được dự thi kết thúc học phần khi đáp ứng đủ các điều kiện sau:
+- Có điểm đánh giá bộ phận lớn hơn 0.
+- Đã trả học phí đầy đủ.
+- Đáp ứng các điều kiện kết thúc học phần do thủ trưởng đơn vị phụ trách học phần quy định.
+
+Quy chế không liệt kê cụ thể các điều kiện thuộc nhóm thứ ba. Bạn cần hỏi đơn vị phụ trách học phần hoặc xem quy định của đơn vị đào tạo.",qc3626.d37.k1 qc3626.d38.k1,,,1.0,1.0,end_turn,False,4515,532,2.696,False,0,medium,claude-haiku-5-5,2026-12-01T22:11:40+07:00,,dung,"Câu trả lời nêu đủ các ý chính: điểm kết thúc học phần bắt buộc, trọng số không dưới 60% (Điều 37 khoản 1) và ba điều kiện dự thi gồm điểm đánh giá bộ phận lớn hơn 0, trả học phí đầy đủ, đáp ứng điều kiện do thủ trưởng đơn vị phụ trách học phần quy định (Điều 38 khoản 1), đúng căn cứ và khớp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-006,manual,multi,True,qc3626.d37.k1 qc3626.d38.k1,qc3626.d37.k1 qc3626.d41.k1 qc3626.d21.k1 qc3626.d5.k2 qc3626.d38.k1 qc3626.d43.k2 qc3626.d45.k2 qc3626.d21.k4 qc3626.d17.k2 qc3626.d23.k1 qc3626.d21.k5,1.0,1.0,1.0,"**1. Điểm cuối kỳ có bắt buộc không, chiếm tối thiểu bao nhiêu?**
+Có, bắt buộc. Điểm thi kết thúc học phần có trọng số không dưới 60% điểm học phần (Điều 37 khoản 1).
+
+**2. Muốn được dự thi kết thúc học phần cần đáp ứng điều kiện gì?**
+Theo Điều 38 khoản 1, sinh viên chỉ được dự thi kết thúc học phần khi:
+- Có điểm đánh giá bộ phận lớn hơn 0;
+- Đã trả học phí đầy đủ;
+- Đáp ứng các điều kiện kết thúc học phần do thủ trưởng đơn vị phụ trách học phần quy định.
+
+Quy chế giao cho thủ trưởng đơn vị phụ trách học phần quy định thêm các điều kiện kết thúc học phần, nên em cần hỏi khoa/bộ môn quản lý học phần để biết chi tiết.",qc3626.d37.k1 qc3626.d38.k1,,,1.0,1.0,end_turn,False,4515,543,2.745,False,1,medium,claude-haiku-5-5,2026-12-01T22:11:43+07:00,,dung,"Câu trả lời nêu đúng cả hai ý chính (điểm kết thúc học phần bắt buộc, trọng số không dưới 60%; điều kiện dự thi gồm điểm đánh giá bộ phận lớn hơn 0, trả học phí đầy đủ và điều kiện do thủ trưởng đơn vị phụ trách học phần quy định) với căn cứ đúng Điều 37 khoản 1 và Điều 38 khoản 1.",z-ai/glm-5.3-flash,,v2
+test-006,manual,multi,True,qc3626.d37.k1 qc3626.d38.k1,qc3626.d37.k1 qc3626.d41.k1 qc3626.d21.k1 qc3626.d5.k2 qc3626.d38.k1 qc3626.d43.k2 qc3626.d45.k2 qc3626.d21.k4 qc3626.d17.k2 qc3626.d23.k1 qc3626.d21.k5,1.0,1.0,1.0,"**Điểm thi kết thúc học phần:**
+- **Bắt buộc:** Điểm kết thúc học phần là bắt buộc đối với mọi học phần (Điều 37 khoản 1).
+- **Tỷ trọng tối thiểu:** Chiếm không dưới **60%** điểm học phần (Điều 37 khoản 1).
+
+**Điều kiện được dự thi kết thúc học phần:**
+- Có điểm đánh giá bộ phận **lớn hơn 0** (Điều 38 khoản 1).
+- Đóng học phí đầy đủ (Điều 38 khoản 1).
+- Đáp ứng các điều kiện kết thúc học phần do thủ trưởng đơn vị phụ trách học phần quy định (Điều 38 khoản 1). Quy chế giao việc quy định chi tiết các điều kiện này cho thủ trưởng đơn vị, nên bạn cần hỏi đơn vị quản lý học phần để biết cụ thể.",qc3626.d37.k1 qc3626.d38.k1,,,1.0,1.0,end_turn,False,4515,538,2.726,False,2,medium,claude-haiku-5-5,2026-12-01T22:11:46+07:00,,dung,"Câu trả lời nêu đủ các ý chính của đáp án mẫu (điểm kết thúc học phần bắt buộc, trọng số không dưới 60% và ba điều kiện dự thi) với căn cứ đúng là Điều 37 khoản 1 và Điều 38 khoản 1.",z-ai/glm-5.3-flash,,v2
+test-007,manual,multi,True,qc3626.d21.k7 qc3626.d39.k5,qc3626.d39.k5 qc3626.d21.k7 qc3626.d27.k4 qc3626.d33.k3 qc3626.d39.k4 qc3626.d46.k1 qc3626.d46.k2 qc3626.d22.k3 qc3626.d28.k2,1.0,1.0,1.0,"**1. Điều kiện đăng ký khóa luận (chương trình tài năng, chất lượng cao):** Thủ trưởng đơn vị đào tạo quy định. Theo Điều 21 khoản 7 điểm a, thủ trưởng đơn vị đào tạo quy định điều kiện được đăng ký, quy trình nhận đề tài, hình thức và thời gian làm khóa luận. Quy chế không quy định riêng điều kiện đăng ký cho chương trình tài năng, chất lượng cao, nên bạn cần xem quy định của đơn vị đào tạo quản lý chương trình.
+
+**2. Yêu cầu bản tóm tắt ngoại ngữ khi viết bằng tiếng Việt:** Do chính Quy chế quy định, không giao cho đơn vị đào tạo. Theo Điều 39 khoản 5, sinh viên chương trình tài năng, chất lượng cao được khuyến khích viết khóa luận bằng ngoại ngữ. Nếu viết bằng tiếng Việt thì phải có bản tóm tắt nội dung bằng ngoại ngữ, dài ít nhất 2 trang khổ A4.",qc3626.d21.k7 qc3626.d39.k5,,,1.0,1.0,end_turn,False,4491,800,3.689,False,0,medium,claude-haiku-5-5,2026-12-01T22:11:49+07:00,,dung,"Câu trả lời đúng cả hai ý chính: thủ trưởng đơn vị đào tạo quy định điều kiện đăng ký (Điều 21 khoản 7 điểm a) và yêu cầu bản tóm tắt ngoại ngữ ít nhất 2 trang A4 khi viết khóa luận bằng tiếng Việt (Điều 39 khoản 5), khớp với đáp án mẫu và căn cứ đúng.",z-ai/glm-5.3-flash,,v2
+test-007,manual,multi,True,qc3626.d21.k7 qc3626.d39.k5,qc3626.d39.k5 qc3626.d21.k7 qc3626.d27.k4 qc3626.d33.k3 qc3626.d39.k4 qc3626.d46.k1 qc3626.d46.k2 qc3626.d22.k3 qc3626.d28.k2,1.0,1.0,1.0,"**1. Điều kiện đăng ký khóa luận:** Thủ trưởng đơn vị đào tạo quy định. Theo Điều 21 khoản 7 điểm a, thủ trưởng đơn vị đào tạo quy định điều kiện được đăng ký, quy trình nhận đề tài, hình thức và thời gian làm khóa luận. Quy chế không có quy định riêng về điều kiện đăng ký đối với chương trình tài năng, chất lượng cao, nên nội dung cụ thể phải tra cứu ở quy định của đơn vị đào tạo.
+
+**2. Yêu cầu bản tóm tắt ngoại ngữ khi viết bằng tiếng Việt:** Quy chế đặt yêu cầu này trực tiếp, không giao cho đơn vị đào tạo. Theo Điều 39 khoản 5, sinh viên chương trình tài năng, chất lượng cao được khuyến khích viết khóa luận bằng ngoại ngữ. Nếu viết bằng tiếng Việt thì phải có bản tóm tắt nội dung bằng ngoại ngữ, dài ít nhất 2 trang khổ A4.",qc3626.d21.k7 qc3626.d39.k5,,,1.0,1.0,end_turn,False,4491,793,3.591,False,1,medium,claude-haiku-5-5,2026-12-01T22:11:52+07:00,,dung,"Câu trả lời đúng cả hai ý: thủ trưởng đơn vị đào tạo quy định điều kiện đăng ký (Điều 21 khoản 7 điểm a) và sinh viên chương trình tài năng viết khóa luận bằng tiếng Việt phải có bản tóm tắt ngoại ngữ ít nhất 2 trang A4 (Điều 39 khoản 5), khớp với đáp án mẫu và căn cứ đúng.",z-ai/glm-5.3-flash,,v2
+test-007,manual,multi,True,qc3626.d21.k7 qc3626.d39.k5,qc3626.d39.k5 qc3626.d21.k7 qc3626.d27.k4 qc3626.d33.k3 qc3626.d39.k4 qc3626.d46.k1 qc3626.d46.k2 qc3626.d22.k3 qc3626.d28.k2,1.0,1.0,1.0,"**Điều kiện đăng ký khóa luận:** Thủ trưởng đơn vị đào tạo quy định điều kiện được đăng ký, quy trình đăng ký nhận đề tài, hình thức và thời gian làm khóa luận (Điều 21 khoản 7 điểm a). Quy chế không quy định cụ thể các điều kiện này cho chương trình tài năng, chất lượng cao, nên cần theo quy định của đơn vị đào tạo.
+
+**Bản tóm tắt ngoại ngữ:** Quy chế tự quy định trực tiếp. Với sinh viên chương trình tài năng, chất lượng cao, nếu khóa luận viết bằng tiếng Việt thì phải có bản tóm tắt nội dung bằng ngoại ngữ, tối thiểu 2 trang khổ A4 (Điều 39 khoản 5).",qc3626.d21.k7 qc3626.d39.k5,,,1.0,1.0,end_turn,False,4491,673,3.151,False,2,medium,claude-haiku-5-5,2026-12-01T22:11:56+07:00,,dung,"Câu trả lời đúng: thủ trưởng đơn vị đào tạo quy định điều kiện đăng ký (Điều 21 khoản 7 điểm a) và sinh viên chương trình tài năng viết khóa luận bằng tiếng Việt phải có bản tóm tắt ngoại ngữ ít nhất 2 trang A4 (Điều 39 khoản 5), khớp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-008,manual,multi,False,qc3626.d18.k3 qc3626.d50.k3,qc3626.d50.k3 qc3626.d18.k5 qc3626.d18.k3 qc3626.d25.k4 qc3626.d18.k4,1.0,1.0,1.0,"**Chương trình đào tạo và chuẩn đầu ra:** Trường thông báo cho sinh viên vào **đầu khóa học** (Điều 18 khoản 3 điểm b, c).
+
+**Quy chế đào tạo:** Đơn vị đào tạo phải công khai Quy chế đào tạo đại học của ĐHQGHN trên trang thông tin điện tử **chậm nhất 45 ngày trước khi tổ chức đào tạo** (Điều 50 khoản 3 điểm a).",qc3626.d18.k3 qc3626.d50.k3,,,1.0,1.0,end_turn,False,2045,379,2.274,True,0,medium,claude-haiku-5-5,2026-12-01T21:58:48+07:00,,dung,"Câu trả lời đúng cả hai ý: thông báo chương trình và chuẩn đầu ra đầu khóa học (Điều 18 khoản 3 điểm b, c) và công khai quy chế đào tạo chậm nhất 45 ngày trước khi tổ chức đào tạo (Điều 50 khoản 3 điểm a), đúng căn cứ và ngưỡng của đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-008,manual,multi,False,qc3626.d18.k3 qc3626.d50.k3,qc3626.d50.k3 qc3626.d18.k5 qc3626.d18.k3 qc3626.d25.k4 qc3626.d18.k4,1.0,1.0,1.0,"**1. Thông báo chương trình và chuẩn đầu ra:** Đầu khóa học. Đơn vị đào tạo phải thông báo cho sinh viên chương trình đào tạo và chuẩn đầu ra của chương trình (Điều 18 khoản 3 điểm b, c). Quy chế không quy định cụ thể ngày trong đầu khóa.
+
+**2. Đưa quy chế đào tạo lên website:** Chậm nhất 45 ngày trước khi tổ chức đào tạo, đơn vị đào tạo phải công khai Quy chế đào tạo đại học của ĐHQGHN và các quy định quản lý đào tạo liên quan trên trang thông tin điện tử của mình (Điều 50 khoản 3 điểm a).",qc3626.d18.k3 qc3626.d50.k3,,,1.0,1.0,end_turn,False,2045,411,2.262,True,1,medium,claude-haiku-5-5,2026-12-01T21:58:50+07:00,,dung,"Câu trả lời nêu đúng hai ý chính: thông báo chương trình và chuẩn đầu ra đầu khóa học (Điều 18 khoản 3 điểm b, c) và công khai quy chế đào tạo trên website chậm nhất 45 ngày trước khi tổ chức đào tạo (Điều 50 khoản 3 điểm a), đúng căn cứ và ngưỡng của đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-008,manual,multi,False,qc3626.d18.k3 qc3626.d50.k3,qc3626.d50.k3 qc3626.d18.k5 qc3626.d18.k3 qc3626.d25.k4 qc3626.d18.k4,1.0,1.0,1.0,"**Chương trình đào tạo và chuẩn đầu ra:** Đầu khóa học, đơn vị đào tạo thông báo cho sinh viên chương trình đào tạo và chuẩn đầu ra của chương trình (Điều 18 khoản 3 điểm b, c).
+
+**Quy chế đào tạo:** Đơn vị đào tạo phải công khai Quy chế đào tạo đại học của Đại học Quốc gia Hà Nội và các quy định quản lý đào tạo liên quan trên trang thông tin điện tử của đơn vị **chậm nhất 45 ngày trước khi tổ chức đào tạo** (Điều 50 khoản 3 điểm a).",qc3626.d18.k3 qc3626.d50.k3,,,1.0,1.0,end_turn,False,2045,446,2.357,True,2,medium,claude-haiku-5-5,2026-12-01T21:58:52+07:00,,dung,"Câu trả lời đúng cả hai ý: thông báo chương trình và chuẩn đầu ra đầu khóa học (Điều 18 khoản 3 điểm b, c) và công khai quy chế đào tạo trên website chậm nhất 45 ngày trước khi tổ chức đào tạo (Điều 50 khoản 3 điểm a), đúng căn cứ và ngưỡng của đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-009,manual,multi,False,qc3626.d26.k4 qc3626.d47.k6,qc3626.d26.k4 qc3626.d47.k6 qc3626.d26.k6 qc3626.d43.k2 qc3626.d26.k5 qc3626.d47.k5 qc3626.d5.k2 qc3626.d26.k1 qc3626.d45.k2 qc3626.d21.k1,1.0,1.0,1.0,"**1. Môn chung có phải tích lũy hai lần không?**
+
+Không. Trong quá trình học cùng lúc hai chương trình, sinh viên chỉ cần tích lũy một lần các học phần chung và học phần tương đương. Sinh viên vẫn phải tích lũy đủ các học phần còn lại của cả hai chương trình và được cấp hai bằng khi tốt nghiệp (Điều 26 khoản 4).
+
+**2. Khi xếp hạng tốt nghiệp chương trình thứ hai, dùng kết quả nào?**
+
+Hạng tốt nghiệp được xét theo kết quả học tập của:
+- các học phần được bảo lưu của chương trình đào tạo thứ nhất, và
+- các học phần được tích lũy trong thời gian học chương trình đào tạo thứ hai (Điều 47 khoản 6).
+
+Hạng được xác định theo điểm trung bình chung tích lũy theo các mức trong Điều 47 khoản 5. Điểm trung bình chung tích lũy được dùng để xếp hạng tốt nghiệp (Điều 43 khoản 2).",qc3626.d26.k4 qc3626.d47.k6 qc3626.d47.k5 qc3626.d43.k2,,,1.0,0.5,end_turn,False,4276,692,3.227,False,0,medium,claude-haiku-5-5,2026-12-01T22:11:59+07:00,,dung,Câu trả lời nêu đúng cả hai ý chính (chỉ tích lũy một lần học phần chung/tương đương vẫn phải tích lũy phần còn lại; hạng tốt nghiệp xét theo kết quả bảo lưu từ chương trình thứ nhất và kết quả tích lũy trong chương trình thứ hai) với căn cứ đúng là Điều 26 khoản 4 và Điều 47 khoản 6; các trích dẫn bổ sung không mâu thuẫn và không bị trừ.,z-ai/glm-5.3-flash,,v2
+test-009,manual,multi,False,qc3626.d26.k4 qc3626.d47.k6,qc3626.d26.k4 qc3626.d47.k6 qc3626.d26.k6 qc3626.d43.k2 qc3626.d26.k5 qc3626.d47.k5 qc3626.d5.k2 qc3626.d26.k1 qc3626.d45.k2 qc3626.d21.k1,1.0,1.0,1.0,"**1. Môn chung có phải tích lũy hai lần không?**
+
+Không. Khi học cùng lúc hai chương trình, bạn chỉ cần tích lũy **một lần** các học phần chung và học phần tương đương. Bạn vẫn phải tích lũy đủ các học phần còn lại của cả hai chương trình, và khi tốt nghiệp sẽ được cấp hai bằng (Điều 26 khoản 4).
+
+**2. Xếp hạng tốt nghiệp chương trình thứ hai dùng kết quả nào?**
+
+Hạng tốt nghiệp được xét theo:
+- kết quả học tập các **học phần được bảo lưu** của chương trình thứ nhất, và
+- kết quả học tập các **học phần được tích lũy** trong thời gian học chương trình thứ hai (Điều 47 khoản 6).
+
+Điểm trung bình chung tích lũy dùng để xếp hạng theo các ngưỡng tại Điều 47 khoản 5 (Xuất sắc từ 3,60; Giỏi từ 3,20; Khá từ 2,50; Trung bình từ 2,00). Điểm được làm tròn đến 2 chữ số thập phân (Điều 43 khoản 2).",qc3626.d26.k4 qc3626.d47.k6 qc3626.d47.k5 qc3626.d43.k2,,,1.0,0.5,end_turn,False,4276,769,3.489,False,1,medium,claude-haiku-5-5,2026-12-01T22:12:03+07:00,,dung,Câu trả lời đúng cả hai ý chính (chỉ tích lũy một lần học phần chung/tương đương vẫn phải tích lũy phần còn lại; hạng tốt nghiệp chương trình thứ hai xét kết quả bảo lưu từ chương trình thứ nhất và kết quả tích lũy trong chương trình thứ hai) với căn cứ đúng Điều 26 khoản 4 và Điều 47 khoản 6; việc trích thêm Điều 47 khoản 5 và Điều 43 khoản 2 không bị trừ.,z-ai/glm-5.3-flash,,v2
+test-009,manual,multi,False,qc3626.d26.k4 qc3626.d47.k6,qc3626.d26.k4 qc3626.d47.k6 qc3626.d26.k6 qc3626.d43.k2 qc3626.d26.k5 qc3626.d47.k5 qc3626.d5.k2 qc3626.d26.k1 qc3626.d45.k2 qc3626.d21.k1,1.0,1.0,1.0,"**1. Môn chung có phải tích lũy hai lần không?**
+
+Không. Theo Điều 26 khoản 4, trong quá trình học cùng lúc hai chương trình, bạn chỉ cần tích lũy **một lần** các học phần chung và học phần tương đương. Bạn vẫn phải tích lũy đủ các học phần còn lại của cả hai chương trình, đủ số tín chỉ theo yêu cầu của từng chương trình. Khi tốt nghiệp, bạn được cấp hai bằng.
+
+**2. Xếp hạng tốt nghiệp chương trình thứ hai dùng kết quả nào?**
+
+Theo Điều 47 khoản 6, hạng tốt nghiệp của sinh viên học cùng lúc hai chương trình được xét theo:
+- kết quả học tập các học phần **được bảo lưu** của chương trình thứ nhất;
+- kết quả học tập các học phần **được tích lũy** trong thời gian học chương trình thứ hai.
+
+Điểm trung bình chung tích lũy dùng để xếp hạng tốt nghiệp theo Điều 43 khoản 2. Mức xếp hạng được quy định tại Điều 47 khoản 5.",qc3626.d26.k4 qc3626.d47.k6 qc3626.d43.k2 qc3626.d47.k5,,,1.0,0.5,end_turn,False,4276,761,3.421,False,2,medium,claude-haiku-5-5,2026-12-01T22:12:06+07:00,,dung,"Câu trả lời đúng cả hai ý chính và viện dẫn đúng Điều 26 khoản 4 và Điều 47 khoản 6; các trích dẫn bổ sung (Điều 43 khoản 2, Điều 47 khoản 5) không làm thay đổi kết luận.",z-ai/glm-5.3-flash,,v2
+test-010,manual,multi,False,qc3626.d25.k1 qc3626.d7.k2 qc3626.d6.k2,qc3626.d25.k2 qc3626.d25.k1 qc3626.d47.k6 qc3626.d25.k4 qc3626.d26.k7 qc3626.d17.k1 qc3626.d26.k6 qc3626.d26.k5 qc3626.d7.k2 qc3626.d27.k3 qc3626.d20.k3,0.3333,0.6667,0.5,"**Đối tượng:** Văn bằng thứ hai dành cho người đã có bằng đại học. (Điều 25 khoản 1)
+
+**Hình thức:** Đào tạo văn bằng thứ hai được tổ chức theo hình thức vừa làm vừa học. (Điều 25 khoản 1)
+
+**Áp dụng cho loại chương trình nào:** Điều 7 khoản 2 quy định hình thức vừa làm vừa học áp dụng cho chương trình đào tạo tại Điều 6 khoản 2 điểm a. Đoạn quy chế được cung cấp không có nội dung Điều 6 khoản 2 điểm a, nên tôi không xác định được cụ thể loại chương trình đó. Bạn cần đối chiếu trực tiếp Điều 6 khoản 2 điểm a.",qc3626.d25.k1 qc3626.d7.k2 qc3626.d6.k2,,,1.0,1.0,end_turn,False,4161,1029,4.877,False,0,medium,claude-haiku-5-5,2026-12-01T22:12:10+07:00,,mot_phan,"Câu trả lời đúng hai ý đầu (đối tượng và hình thức) với căn cứ đúng, nhưng không nêu được loại chương trình cụ thể (chương trình đào tạo chuẩn) dù nguyên văn Điều 6 khoản 2 điểm a đã được cung cấp.",z-ai/glm-5.3-flash,,v2
+test-010,manual,multi,False,qc3626.d25.k1 qc3626.d7.k2 qc3626.d6.k2,qc3626.d25.k2 qc3626.d25.k1 qc3626.d47.k6 qc3626.d25.k4 qc3626.d26.k7 qc3626.d17.k1 qc3626.d26.k6 qc3626.d26.k5 qc3626.d7.k2 qc3626.d27.k3 qc3626.d20.k3,0.3333,0.6667,0.5,"**Đối tượng:** Người đã có bằng đại học (Điều 25 khoản 1).
+
+**Hình thức:** Đào tạo văn bằng thứ hai theo hình thức vừa làm vừa học (Điều 25 khoản 1). Hình thức này có lịch giảng dạy linh hoạt trong ngày, trong tuần và trong toàn khóa học (Điều 7 khoản 2).
+
+**Loại chương trình áp dụng:** Điều 7 khoản 2 nêu hình thức vừa làm vừa học áp dụng cho chương trình đào tạo quy định tại Điều 6 khoản 2 điểm a. Nội dung cụ thể của điểm này không có trong phần trích nên tôi không xác định thêm được loại chương trình nào.",qc3626.d25.k1 qc3626.d7.k2 qc3626.d6.k2,,,1.0,1.0,end_turn,False,4161,688,3.403,False,1,medium,claude-haiku-5-5,2026-12-01T22:12:15+07:00,,mot_phan,"Câu trả lời đúng về đối tượng và hình thức với căn cứ đúng, nhưng không nêu được loại chương trình cụ thể (chương trình đào tạo chuẩn) dù nội dung này có trong quy chế, thiếu một ý chính của đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-010,manual,multi,False,qc3626.d25.k1 qc3626.d7.k2 qc3626.d6.k2,qc3626.d25.k2 qc3626.d25.k1 qc3626.d47.k6 qc3626.d25.k4 qc3626.d26.k7 qc3626.d17.k1 qc3626.d26.k6 qc3626.d26.k5 qc3626.d7.k2 qc3626.d27.k3 qc3626.d20.k3,0.3333,0.6667,0.5,"**Đối tượng:** Người đã có bằng đại học (Điều 25 khoản 1).
+
+**Hình thức:** Vừa làm vừa học (Điều 25 khoản 1).
+
+**Áp dụng cho chương trình:** Hình thức vừa làm vừa học áp dụng cho chương trình đào tạo quy định tại Điều 6 khoản 2 điểm a (Điều 7 khoản 2). Đào tạo này được tổ chức linh hoạt trong ngày, trong tuần và trong toàn khóa học.",qc3626.d25.k1 qc3626.d6.k2 qc3626.d7.k2,,,1.0,1.0,end_turn,False,4161,701,3.725,False,2,medium,claude-haiku-5-5,2026-12-01T22:12:18+07:00,,dung,"Câu trả lời nêu đủ cả ba ý chính (đối tượng là người đã có bằng đại học, hình thức vừa làm vừa học, áp dụng cho chương trình tại điểm a khoản 2 Điều 6 tức chương trình đào tạo chuẩn) với căn cứ đúng như đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-011,manual,conditional,False,qc3626.d23.k3,qc3626.d23.k3 qc3626.d38.k4 qc3626.d23.k2 qc3626.d36.k3 qc3626.d18.k6 qc3626.d20.k1 qc3626.d23.k1 qc3626.d28.k1 qc3626.d26.k1,1.0,1.0,1.0,"**Chưa được.** Em chỉ được nghỉ lên lớp môn đó sau khi giảng viên phụ trách học phần nhận được giấy báo của Phòng Đào tạo.
+
+Căn cứ: Điều 23 khoản 3. Em đã đáp ứng ba điều kiện (đơn gửi Phòng Đào tạo, được thủ trưởng đơn vị đào tạo chấp nhận, không vi phạm Điều 21 khoản 1). Tuy nhiên, việc không lên lớp chỉ được thực hiện khi giảng viên đã nhận giấy báo. Trong thời gian chờ, em vẫn phải đi học và thực hiện các nghĩa vụ của học phần đó.",qc3626.d23.k3 qc3626.d21.k1,,,1.0,0.5,end_turn,False,3886,529,3.076,False,0,medium,claude-haiku-5-5,2026-12-01T22:12:22+07:00,,dung,"Kết luận đúng (chưa được nghỉ lên lớp) và nêu đủ ý chính: chỉ được phép không lên lớp sau khi giảng viên phụ trách nhận được giấy báo của Phòng Đào tạo, căn cứ đúng Điều 23 khoản 3.",z-ai/glm-5.3-flash,,v2
+test-011,manual,conditional,False,qc3626.d23.k3,qc3626.d23.k3 qc3626.d38.k4 qc3626.d23.k2 qc3626.d36.k3 qc3626.d18.k6 qc3626.d20.k1 qc3626.d23.k1 qc3626.d28.k1 qc3626.d26.k1,1.0,1.0,1.0,"**Chưa.** Em chưa được nghỉ lên lớp môn đó cho đến khi giảng viên phụ trách học phần nhận được giấy báo của Phòng Đào tạo.
+
+Căn cứ: Điều 23 khoản 3. Em đã đáp ứng các điều kiện về đơn gửi Phòng Đào tạo, được thủ trưởng đơn vị đào tạo chấp nhận và không vi phạm Điều 21 khoản 1. Tuy nhiên, khoản 3 quy định việc không lên lớp chỉ được thực hiện sau khi giảng viên nhận được giấy báo của Phòng Đào tạo.",qc3626.d23.k3 qc3626.d21.k1,,,1.0,0.5,end_turn,False,3886,848,4.693,False,1,medium,claude-haiku-5-5,2026-12-01T22:12:25+07:00,,dung,Kết luận đúng (chưa được nghỉ lên lớp) và nêu đủ căn cứ Điều 23 khoản 3 với ý chính: chỉ được không lên lớp sau khi giảng viên nhận được giấy báo của Phòng Đào tạo.,z-ai/glm-5.3-flash,,v2
+test-011,manual,conditional,False,qc3626.d23.k3,qc3626.d23.k3 qc3626.d38.k4 qc3626.d23.k2 qc3626.d36.k3 qc3626.d18.k6 qc3626.d20.k1 qc3626.d23.k1 qc3626.d28.k1 qc3626.d26.k1,1.0,1.0,1.0,"**Chưa.** Em chỉ được nghỉ lên lớp môn đó sau khi giảng viên phụ trách học phần nhận được giấy báo của Phòng Đào tạo (Điều 23 khoản 3).
+
+Việc đơn rút môn đã được nộp và thủ trưởng đơn vị đã chấp nhận chưa đủ để nghỉ học ngay. Trong thời gian chờ, em vẫn phải tham gia học phần đó.
+
+Ngoài ra, nếu việc rút môn được thực hiện sau thời hạn quy định (2 tuần từ đầu học kỳ chính hoặc 1 tuần từ đầu học kỳ phụ), học phần vẫn được giữ trong phiếu đăng ký. Nếu em không học, em sẽ nhận điểm F và không được trả lại học phí (Điều 23 khoản 2).",qc3626.d23.k3 qc3626.d23.k2,,,1.0,0.5,end_turn,False,3886,627,3.288,False,2,medium,claude-haiku-5-5,2026-12-01T22:12:30+07:00,,dung,Kết luận đúng (chưa được nghỉ lên lớp) và nêu đúng căn cứ lẫn ngưỡng theo Điều 23 khoản 3: chỉ được không lên lớp sau khi giảng viên nhận được giấy báo của Phòng Đào tạo; phần trích thêm Điều 23 khoản 2 không trừ điểm.,z-ai/glm-5.3-flash,,v2
+test-012,manual,conditional,False,qc3626.d24.k2,qc3626.d24.k2 qc3626.d36.k3 qc3626.d24.k1 qc3626.d21.k1 qc3626.d47.k10 qc3626.d28.k1 qc3626.d27.k3 qc3626.d42.k1,1.0,1.0,1.0,"Có. Theo **Điều 24 khoản 2 điểm b**, sinh viên có dị tật bẩm sinh làm hạn chế chức năng vận động, có giấy chứng nhận của bệnh viện cấp huyện trở lên, được **miễn học các nội dung thực hành** hoặc **lựa chọn nội dung đặc thù dành cho người khuyết tật**.
+
+Trường hợp của bạn (chân có vấn đề từ khi sinh, có giấy xác nhận của bệnh viện huyện) thuộc đối tượng này. Quy chế không quy định cụ thể thủ tục đăng ký hay cơ quan quyết định, nên bạn nên hỏi đơn vị đào tạo để biết hồ sơ cần chuẩn bị.",qc3626.d24.k2,,,1.0,1.0,end_turn,False,4444,577,3.14,False,0,medium,claude-haiku-5-5,2026-12-01T22:12:34+07:00,,dung,"Câu trả lời kết luận đúng và nêu đủ căn cứ (Điều 24 khoản 2 điểm b, giấy chứng nhận bệnh viện cấp huyện trở lên) cùng hai lựa chọn: miễn nội dung thực hành hoặc chọn nội dung đặc thù cho người khuyết tật.",z-ai/glm-5.3-flash,,v2
+test-012,manual,conditional,False,qc3626.d24.k2,qc3626.d24.k2 qc3626.d36.k3 qc3626.d24.k1 qc3626.d21.k1 qc3626.d47.k10 qc3626.d28.k1 qc3626.d27.k3 qc3626.d42.k1,1.0,1.0,1.0,"Có. Bạn thuộc đối tượng được miễn học các nội dung thực hành hoặc lựa chọn nội dung đặc thù dành cho người khuyết tật.
+
+Căn cứ: **Điều 24 khoản 2 điểm b**. Sinh viên có thương tật, dị tật bẩm sinh làm hạn chế chức năng vận động, có giấy chứng nhận của bệnh viện cấp huyện và tương đương trở lên, được miễn học các nội dung thực hành hoặc có thể lựa chọn nội dung đặc thù dành cho người khuyết tật. Giấy của bệnh viện huyện bạn đang có là đủ điều kiện.
+
+Quy chế không quy định thủ tục đề nghị cụ thể. Bạn nên hỏi đơn vị đào tạo của mình về hồ sơ và thủ tục đăng ký.",qc3626.d24.k2,,,1.0,1.0,end_turn,False,4444,537,2.788,False,1,medium,claude-haiku-5-5,2026-12-01T22:12:37+07:00,,dung,"Kết luận đúng và nêu đủ ý chính với căn cứ chính xác là Điều 24 khoản 2 điểm b (thương tật, dị tật bẩm sinh hạn chế chức năng vận động, giấy chứng nhận bệnh viện cấp huyện trở lên, được miễn thực hành hoặc chọn nội dung đặc thù).",z-ai/glm-5.3-flash,,v2
+test-012,manual,conditional,False,qc3626.d24.k2,qc3626.d24.k2 qc3626.d36.k3 qc3626.d24.k1 qc3626.d21.k1 qc3626.d47.k10 qc3626.d28.k1 qc3626.d27.k3 qc3626.d42.k1,1.0,1.0,1.0,"Có. Theo **Điều 24 khoản 2 điểm b**, sinh viên có thương tật hoặc dị tật bẩm sinh làm hạn chế chức năng vận động, có giấy chứng nhận của bệnh viện cấp huyện trở lên, được:
+
+- miễn học các nội dung thực hành của học phần giáo dục thể chất, hoặc
+- lựa chọn nội dung đặc thù dành cho người khuyết tật.
+
+Với trường hợp của bạn, giấy xác nhận từ bệnh viện huyện đáp ứng điều kiện này. Quy chế không quy định thủ tục nộp hồ sơ hay người có thẩm quyền phê duyệt cho việc miễn hoặc đổi nội dung này, nên bạn nên hỏi trực tiếp đơn vị đào tạo đang quản lý lớp của mình.",qc3626.d24.k2,,,1.0,1.0,end_turn,False,4444,849,4.344,False,2,medium,claude-haiku-5-5,2026-12-01T22:12:40+07:00,,dung,"Câu trả lời kết luận đúng và nêu đủ căn cứ (Điều 24 khoản 2 điểm b), ngưỡng (giấy chứng nhận bệnh viện cấp huyện trở lên) cùng hai lựa chọn miễn thực hành hoặc chọn nội dung đặc thù cho người khuyết tật như đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-013,manual,conditional,False,qc3626.d29.k2,qc3626.d28.k1 qc3626.d29.k2 qc3626.d29.k3 qc3626.d27.k3 qc3626.d28.k3 qc3626.d17.k2 qc3626.d27.k4 qc3626.d28.k2,1.0,1.0,0.5,"**Không.** Hiện tại em chưa được chuyển.
+
+Theo Điều 29 khoản 2 điểm b, sinh viên chuyển từ cơ sở giáo dục đại học ngoài ĐHQGHN về ĐHQGHN phải **không là sinh viên năm thứ nhất hoặc năm cuối**, đồng thời có điểm trung bình chung các học phần từ 2,50 trở lên. Em đang học năm thứ nhất nên không đáp ứng điều kiện này, dù TBC 3,00 đạt yêu cầu.
+
+Năm đào tạo được xác định theo số tín chỉ tích lũy sau mỗi học kỳ (Điều 17 khoản 2). Khi em hoàn thành năm thứ nhất và được xếp vào năm thứ hai, em có thể xem xét chuyển, nếu vẫn đáp ứng đầy đủ các điều kiện khác tại Điều 29 khoản 2 (nguyện vọng, đạt điều kiện trúng tuyển cùng khóa tuyển sinh, đơn vị chuyển đi và đơn vị chuyển đến cùng đồng ý, đủ sức khỏe, không thuộc diện bị buộc thôi học hoặc đang bị truy cứu trách nhiệm hình sự).
+
+Quy chế không quy định thời hạn hay thủ tục cụ thể cho việc chuyển trường trong trường hợp này.",qc3626.d29.k2 qc3626.d17.k2,,,1.0,0.5,end_turn,False,4467,1063,5.17,False,0,medium,claude-haiku-5-5,2026-12-01T22:12:44+07:00,,dung,"Kết luận đúng (chưa được chuyển vì đang là sinh viên năm thứ nhất) và nêu đúng căn cứ Điều 29 khoản 2 điểm b cùng ngưỡng TBC 2,50 không thay thế được điều kiện năm học.",z-ai/glm-5.3-flash,,v2
+test-013,manual,conditional,False,qc3626.d29.k2,qc3626.d28.k1 qc3626.d29.k2 qc3626.d29.k3 qc3626.d27.k3 qc3626.d28.k3 qc3626.d17.k2 qc3626.d27.k4 qc3626.d28.k2,1.0,1.0,0.5,"**Không.** Hiện tại em chưa được chuyển về UET (Trường Đại học Công nghệ) dù điểm trung bình đạt 3,00.
+
+Căn cứ là **Điều 29 khoản 2 điểm b**: sinh viên đang học ở cơ sở giáo dục đại học ngoài ĐHQGHN chỉ được chuyển về nếu ""không là sinh viên năm thứ nhất hoặc năm cuối"" và có điểm trung bình chung các học phần đạt từ 2,50 trở lên. Em đang học năm thứ nhất nên không đáp ứng điều kiện này, dù điểm trung bình đã đạt yêu cầu.
+
+Quy chế không quy định việc chuyển trường cho sinh viên năm thứ nhất trong bất kỳ trường hợp nào khác.
+
+Nếu sau này em hoàn thành năm thứ nhất và lên năm thứ hai, em có thể xem xét lại, với điều kiện vẫn đáp ứng các điều kiện còn lại tại Điều 29 khoản 2 (ví dụ: đạt điều kiện trúng tuyển cùng khóa tuyển sinh, được hiệu trưởng hai đơn vị đồng ý, đủ sức khỏe, không thuộc diện bị buộc thôi học).",qc3626.d29.k2,,,1.0,1.0,end_turn,False,4467,913,4.7,False,1,medium,claude-haiku-5-5,2026-12-01T22:12:49+07:00,,dung,"Kết luận đúng (chưa được chuyển vì đang là sinh viên năm thứ nhất) và nêu đủ căn cứ Điều 29 khoản 2 điểm b cùng ngưỡng TBC 2,50 không thay thế được điều kiện năm học, đúng với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-013,manual,conditional,False,qc3626.d29.k2,qc3626.d28.k1 qc3626.d29.k2 qc3626.d29.k3 qc3626.d27.k3 qc3626.d28.k3 qc3626.d17.k2 qc3626.d27.k4 qc3626.d28.k2,1.0,1.0,0.5,"**Không.** Hiện tại em chưa đủ điều kiện chuyển về ĐHQGHN, dù điểm trung bình 3,00 đạt yêu cầu.
+
+Theo **Điều 29 khoản 2 điểm b**, sinh viên từ cơ sở giáo dục đại học khác chỉ được chuyển về ĐHQGHN khi **không phải là sinh viên năm thứ nhất hoặc năm cuối**, đồng thời có điểm trung bình chung các học phần từ 2,50 trở lên. Điều kiện về năm học là yêu cầu riêng, nên việc đang học năm thứ nhất khiến em không đủ điều kiện dù GPA đạt.
+
+Năm đào tạo được xếp theo số tín chỉ tích lũy sau mỗi học kỳ (**Điều 17 khoản 2**). Với chương trình chuẩn, em chỉ chuyển sang năm thứ hai khi đã tích lũy từ 35 tín chỉ (không tính các học phần tự chọn tự do, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ).
+
+Khi đã lên năm thứ hai, em có thể xem xét nộp hồ sơ nếu vẫn đáp ứng các điều kiện khác tại **Điều 29 khoản 2**, gồm: có nguyện vọng; đạt điều kiện trúng tuyển của chương trình, ngành cùng khóa tuyển sinh tại đơn vị chuyển đến; nơi chuyển đến còn đủ điều kiện và năng lực đào tạo; được đồng ý của hiệu trưởng hai đơn vị; đủ sức khỏe; và không thuộc diện bị buộc thôi học hoặc đang bị truy cứu trách nhiệm hình sự.
+
+Quy chế không quy định cụ thể về chỉ tiêu hay thủ tục tiếp nhận tại Trường Đại học Công nghệ, nên em cần hỏi trực tiếp đơn vị đào tạo.",qc3626.d29.k2 qc3626.d17.k2,,,1.0,0.5,end_turn,False,4467,1294,5.951,False,2,medium,claude-haiku-5-5,2026-12-01T22:12:54+07:00,,dung,"Kết luận đúng (chưa được chuyển vì đang là sinh viên năm thứ nhất) và nêu đủ điều kiện không là sinh viên năm thứ nhất/năm cuối cùng với ngưỡng TBC từ 2,50, căn cứ Điều 29 khoản 2 đúng với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-014,manual,conditional,False,qc3626.d38.k8,qc3626.d38.k8 qc3626.d41.k5 qc3626.d40.k1 qc3626.d40.k2 qc3626.d38.k1 qc3626.d38.k2 qc3626.d35.k4 qc3626.d44.k2 qc3626.d41.k3 qc3626.d23.k1,1.0,1.0,1.0,"Nếu bỏ buổi thi kết thúc học phần mà không có lý do chính đáng, bạn sẽ nhận **điểm 0 (không)** cho bài thi học phần đó (Điều 38 khoản 8).
+
+Bạn cũng **không được thi bổ sung** ở kỳ thi phụ, vì kỳ thi này chỉ dành cho sinh viên vắng mặt ở kỳ thi chính vì lý do chính đáng và được thủ trưởng đơn vị đào tạo cho phép (Điều 38 khoản 2). Việc được bảo lưu điểm thành phần để thi vào học kỳ sau cũng chỉ áp dụng khi vắng mặt có lý do chính đáng (Điều 38 khoản 8).",qc3626.d38.k8 qc3626.d38.k2,,,1.0,0.5,end_turn,False,4490,568,3.214,False,0,medium,claude-haiku-5-5,2026-12-01T22:13:00+07:00,,dung,Câu trả lời kết luận đúng là nhận điểm 0 và nêu đúng căn cứ Điều 38 khoản 8; các trích dẫn bổ sung (khoản 2) không mâu thuẫn và không bị trừ.,z-ai/glm-5.3-flash,,v2
+test-014,manual,conditional,False,qc3626.d38.k8,qc3626.d38.k8 qc3626.d41.k5 qc3626.d40.k1 qc3626.d40.k2 qc3626.d38.k1 qc3626.d38.k2 qc3626.d35.k4 qc3626.d44.k2 qc3626.d41.k3 qc3626.d23.k1,1.0,1.0,1.0,"Bài thi đó được tính **0 điểm**. Sinh viên vắng mặt trong buổi thi kết thúc học phần mà không có lý do chính đáng phải nhận điểm 0 (Điều 38 khoản 8).
+
+Em cũng không được thi bổ sung ở kỳ thi phụ, vì kỳ thi này chỉ dành cho sinh viên chưa dự kỳ thi chính vì lý do chính đáng (Điều 38 khoản 2). Việc bảo lưu điểm thành phần và thi vào học kỳ sau cũng chỉ áp dụng khi vắng có lý do chính đáng (Điều 38 khoản 8).",qc3626.d38.k8 qc3626.d38.k2,,,1.0,0.5,end_turn,False,4490,505,2.877,False,1,medium,claude-haiku-5-5,2026-12-01T22:13:03+07:00,,dung,"Câu trả lời kết luận đúng là nhận điểm 0 và viện dẫn đúng căn cứ Điều 38 khoản 8; các trích dẫn bổ sung (khoản 2, khoản 8) đều nhất quán với quy chế nên không bị trừ điểm.",z-ai/glm-5.3-flash,,v2
+test-014,manual,conditional,False,qc3626.d38.k8,qc3626.d38.k8 qc3626.d41.k5 qc3626.d40.k1 qc3626.d40.k2 qc3626.d38.k1 qc3626.d38.k2 qc3626.d35.k4 qc3626.d44.k2 qc3626.d41.k3 qc3626.d23.k1,1.0,1.0,1.0,"Em sẽ nhận **điểm 0 (không)** cho bài thi kết thúc học phần đó (Điều 38 khoản 8).
+
+Em cũng không được thi bổ sung ở kỳ thi phụ, vì kỳ thi phụ chỉ dành cho sinh viên chưa dự kỳ thi chính vì lý do chính đáng và được thủ trưởng đơn vị đào tạo cho phép (Điều 38 khoản 2). Việc bảo lưu điểm thành phần để thi vào học kỳ sau cũng chỉ áp dụng khi vắng mặt có lý do chính đáng (Điều 38 khoản 8).
+
+Ngủ quên không phải lý do chính đáng. Các trường hợp được xếp mức I do ốm, tai nạn hoặc lý do khách quan đã được thủ trưởng đơn vị đào tạo chấp thuận (Điều 41 khoản 5) không áp dụng cho trường hợp của em.",qc3626.d38.k8 qc3626.d38.k2 qc3626.d41.k5,,,1.0,0.3333,end_turn,False,4490,709,3.857,False,2,medium,claude-haiku-5-5,2026-12-01T22:13:06+07:00,,dung,Kết luận đúng (nhận điểm 0 vì vắng mặt không có lý do chính đáng) và nêu đúng căn cứ Điều 38 khoản 8; các ý bổ sung không mâu thuẫn với quy chế.,z-ai/glm-5.3-flash,,v2
+test-015,manual,conditional,False,qc3626.d32.k4,qc3626.d32.k4 qc3626.d41.k5 qc3626.d22.k2 qc3626.d39.k4 qc3626.d41.k3 qc3626.d22.k3 qc3626.d38.k1 qc3626.d41.k6 qc3626.d27.k3 qc3626.d21.k5 qc3626.d21.k7 qc3626.d13.k2,1.0,1.0,1.0,"**Chưa đủ điều kiện.** Theo Điều 32 khoản 4, công trình NCKH chỉ được thay cho học phần tự chọn có điều kiện khi đáp ứng đồng thời hai điều kiện:
+
+- **Điều 32 khoản 4 điểm a:** Hội đồng cấp khoa phải đánh giá cho điểm (quy về thang 10) và quyết định thay cho học phần nào trong chương trình đào tạo. Điểm 9/10 do giảng viên hướng dẫn chấm chưa thay thế được bước này.
+- **Điều 32 khoản 4 điểm b:** Sinh viên có nguyện vọng. Điều kiện này em có thể đã đáp ứng.
+
+Hiện em mới đáp ứng điều kiện b. Khi Hội đồng cấp khoa đánh giá và quyết định thay học phần, công trình mới được tính như tiểu luận hoặc niên luận và tích lũy vào kết quả học tập học kỳ.",qc3626.d32.k4,,,1.0,1.0,end_turn,False,4654,686,3.461,False,0,medium,claude-haiku-5-5,2026-12-01T22:13:11+07:00,,dung,"Kết luận đúng (chưa đủ điều kiện) và nêu đủ căn cứ Điều 32 khoản 4 điểm a (Hội đồng cấp khoa đánh giá thang 10 và quyết định thay học phần) cùng ý về nguyện vọng ở điểm b, khớp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-015,manual,conditional,False,qc3626.d32.k4,qc3626.d32.k4 qc3626.d41.k5 qc3626.d22.k2 qc3626.d39.k4 qc3626.d41.k3 qc3626.d22.k3 qc3626.d38.k1 qc3626.d41.k6 qc3626.d27.k3 qc3626.d21.k5 qc3626.d21.k7 qc3626.d13.k2,1.0,1.0,1.0,"**Chưa đủ điều kiện.** Hiện tại em mới đáp ứng điều kiện ""có nguyện vọng"" (điểm b), chưa đáp ứng điều kiện của điểm a.
+
+Theo **Điều 32 khoản 4 điểm a**, công trình NCKH chỉ được thay cho học phần và tính vào kết quả học tập khi **Hội đồng cấp khoa** đánh giá cho điểm (quy về thang 10) và **quyết định thay cho học phần nào** trong chương trình đào tạo. Điểm 9/10 do giảng viên hướng dẫn chấm chưa thay thế được bước đánh giá và quyết định của Hội đồng cấp khoa.
+
+Em cần chờ Hội đồng cấp khoa đánh giá và ra quyết định thay học phần. Quy chế không quy định chi tiết thủ tục, thời hạn hay cách thức để Hội đồng xem xét, nên em nên hỏi trực tiếp đơn vị đào tạo quản lý lớp hoặc khoa.",qc3626.d32.k4,,,1.0,1.0,end_turn,False,4654,644,3.587,False,1,medium,claude-haiku-5-5,2026-12-01T22:13:14+07:00,,dung,"Câu trả lời kết luận đúng là chưa đủ điều kiện, nêu đủ căn cứ Điều 32 khoản 4 điểm a (Hội đồng cấp khoa đánh giá cho điểm theo thang 10 và quyết định thay học phần) và khẳng định điểm của giảng viên hướng dẫn chưa đáp ứng yêu cầu này.",z-ai/glm-5.3-flash,,v2
+test-015,manual,conditional,False,qc3626.d32.k4,qc3626.d32.k4 qc3626.d41.k5 qc3626.d22.k2 qc3626.d39.k4 qc3626.d41.k3 qc3626.d22.k3 qc3626.d38.k1 qc3626.d41.k6 qc3626.d27.k3 qc3626.d21.k5 qc3626.d21.k7 qc3626.d13.k2,1.0,1.0,1.0,"Chưa đủ điều kiện. Theo Điều 32 khoản 4, công trình NCKH chỉ được thay cho học phần tự chọn có điều kiện khi đồng thời thỏa mãn hai điều kiện:
+
+- **Hội đồng cấp khoa đã đánh giá cho điểm** (quy về thang 10) **và quyết định thay cho học phần nào** trong chương trình đào tạo (Điều 32 khoản 4 điểm a).
+- **Sinh viên có nguyện vọng** (Điều 32 khoản 4 điểm b).
+
+Điểm 9/10 do giảng viên hướng dẫn chấm chưa có giá trị thay thế. Bạn cần chờ Hội đồng cấp khoa đánh giá và ra quyết định, đồng thời bày tỏ nguyện vọng dùng kết quả này để thay học phần đó.",qc3626.d32.k4,,,1.0,1.0,end_turn,False,4654,592,3.32,False,2,medium,claude-haiku-5-5,2026-12-01T22:13:18+07:00,,dung,"Kết luận đúng (chưa đủ điều kiện) và nêu đủ hai điều kiện tại Điều 32 khoản 4 điểm a, b với căn cứ đúng là Hội đồng cấp khoa phải đánh giá cho điểm và quyết định thay học phần.",z-ai/glm-5.3-flash,,v2
+test-016,manual,single,False,qc3626.d39.k4,qc3626.d39.k4 qc3626.d21.k4 qc3626.d21.k7 qc3626.d21.k5 qc3626.d47.k7 qc3626.d5.k2 qc3626.d27.k3 qc3626.d26.k1 qc3626.d41.k4 qc3626.d39.k3 qc3626.d22.k3 qc3626.d21.k6,1.0,1.0,1.0,"Em **không nhất thiết phải làm lại khóa luận**. Quy chế cho phép em chọn một trong hai cách:
+
+- **Đăng ký làm lại khóa luận**, hoặc
+- **Đăng ký học các học phần thay thế** theo quy định (Điều 39 khoản 4).
+
+Danh mục học phần thay thế do thủ trưởng đơn vị đào tạo quy định. Các học phần này được tổ chức đào tạo, kiểm tra, đánh giá như học phần khác (Điều 21 khoản 7 điểm a và điểm c). Em nên hỏi đơn vị đào tạo quản lý ngành để biết cụ thể những học phần nào được thay thế.
+
+Lưu ý: điểm F của khóa luận vẫn được tính vào điểm trung bình chung tích lũy toàn khóa, cùng với điểm của các học phần thay thế (Điều 39 khoản 3). Nếu khối lượng học phần phải học lại vượt quá 5% tổng số tín chỉ của chương trình, em sẽ bị hạ một hạng tốt nghiệp nếu đang đạt loại xuất sắc hoặc giỏi (Điều 47 khoản 7).",qc3626.d39.k4 qc3626.d21.k7 qc3626.d39.k3 qc3626.d47.k7,,,1.0,0.25,end_turn,False,4467,932,4.467,False,0,medium,claude-haiku-5-5,2026-12-01T22:13:21+07:00,,dung,Câu trả lời kết luận đúng (được chọn làm lại KLTN hoặc học học phần thay thế) và nêu đúng căn cứ Điều 39 khoản 4; các trích dẫn bổ sung không mâu thuẫn và không bị trừ điểm.,z-ai/glm-5.3-flash,,v2
+test-016,manual,single,False,qc3626.d39.k4,qc3626.d39.k4 qc3626.d21.k4 qc3626.d21.k7 qc3626.d21.k5 qc3626.d47.k7 qc3626.d5.k2 qc3626.d27.k3 qc3626.d26.k1 qc3626.d41.k4 qc3626.d39.k3 qc3626.d22.k3 qc3626.d21.k6,1.0,1.0,1.0,"**Không nhất thiết phải làm lại khóa luận.** Theo Điều 39 khoản 4, sinh viên có khóa luận bị điểm F phải **làm lại khóa luận** hoặc **đăng ký học các học phần thay thế** theo quy định.
+
+Một số lưu ý:
+
+- **Học phần thay thế do đơn vị đào tạo quy định.** Theo Điều 21 khoản 7 điểm c, các học phần thay thế do thủ trưởng đơn vị đào tạo quy định. Quy chế không liệt kê cụ thể các học phần thay thế, nên em cần hỏi đơn vị đào tạo của mình.
+- **Quy chế không nói rõ ai quyết định** giữa làm lại khóa luận và học học phần thay thế. Em nên xác nhận điều này với đơn vị đào tạo.
+- **Điểm F ảnh hưởng đến điểm trung bình.** Điểm khóa luận hoặc điểm các học phần thay thế được tính vào điểm trung bình chung tích lũy toàn khóa (Điều 39 khoản 3).
+- **Ảnh hưởng đến hạng tốt nghiệp.** Nếu khối lượng học phần phải học lại vượt quá 5% tổng số tín chỉ của chương trình, sinh viên đạt hạng xuất sắc hoặc giỏi sẽ bị hạ một hạng (Điều 47 khoản 7).",qc3626.d39.k4 qc3626.d21.k7 qc3626.d39.k3 qc3626.d47.k7,,,1.0,0.25,end_turn,False,4467,989,5.146,False,1,medium,claude-haiku-5-5,2026-12-01T22:13:26+07:00,,dung,Kết luận đúng và nêu đủ căn cứ Điều 39 khoản 4 khớp với quy chế; các trích dẫn bổ sung thêm không bị trừ điểm.,z-ai/glm-5.3-flash,,v2
+test-016,manual,single,False,qc3626.d39.k4,qc3626.d39.k4 qc3626.d21.k4 qc3626.d21.k7 qc3626.d21.k5 qc3626.d47.k7 qc3626.d5.k2 qc3626.d27.k3 qc3626.d26.k1 qc3626.d41.k4 qc3626.d39.k3 qc3626.d22.k3 qc3626.d21.k6,1.0,1.0,1.0,"Quy chế **không bắt buộc** em phải làm lại khóa luận. Theo Điều 39 khoản 4, sinh viên có khóa luận bị điểm F phải **làm lại khóa luận** hoặc **đăng ký học các học phần thay thế theo quy định**. Em có thể chọn một trong hai hướng.
+
+Danh mục học phần thay thế do **thủ trưởng đơn vị đào tạo** quy định (Điều 21 khoản 7 điểm c). Quy chế không liệt kê các học phần cụ thể, nên em cần hỏi đơn vị đào tạo quản lý ngành của mình để biết học phần nào được thay thế và quy trình đăng ký.
+
+Điểm của học phần thay thế hoặc khóa luận làm lại sẽ được tính vào điểm trung bình chung tích lũy toàn khóa (Điều 39 khoản 3).
+
+Lưu ý: nếu em thuộc diện xét tốt nghiệp hạng xuất sắc hoặc giỏi, khối lượng học phần phải học lại vượt quá 5% tổng số tín chỉ toàn chương trình có thể làm hạ một hạng tốt nghiệp (Điều 47 khoản 7). Em nên cân nhắc điều này khi chọn hướng xử lý.",qc3626.d39.k4 qc3626.d21.k7 qc3626.d39.k3 qc3626.d47.k7,,,1.0,0.25,end_turn,False,4467,968,4.936,False,2,medium,claude-haiku-5-5,2026-12-01T22:13:31+07:00,,dung,"Kết luận đúng (không bắt buộc làm lại khóa luận, được chọn học phần thay thế) và nêu đúng căn cứ Điều 39 khoản 4; các trích dẫn bổ sung không làm sai lệch ý chính.",z-ai/glm-5.3-flash,,v2
+test-017,manual,out_of_scope,False,,qc3626.d3.k5 qc3626.d5.k2 qc3626.d35.k1 qc3626.d47.k4 qc3626.d44.k2 qc3626.d21.k1 qc3626.d27.k3 qc3626.d29.k2 qc3626.d29.k3 qc3626.d46.k3,,,,"Quy chế đào tạo đại học của ĐHQGHN **không quy định** nội dung về đồng phục khi đến trường, nên mình không thể xác nhận có bắt buộc hay không.
+
+Quy chế chỉ nêu nghĩa vụ chung của sinh viên tại Điều 35 khoản 1: thực hiện nghĩa vụ công dân theo pháp luật và tôn trọng phong tục, tập quán Việt Nam. Điều này không đề cập đến trang phục đến trường.
+
+Bạn nên hỏi trực tiếp đơn vị đào tạo hoặc tham khảo các quy định về nề nếp, trang phục của nhà trường.",qc3626.d35.k1,,,,,end_turn,False,4412,571,3.385,False,0,medium,claude-haiku-5-5,2026-12-01T22:13:36+07:00,,dung,"Câu trả lời đúng với đáp án mẫu khi khẳng định quy chế không quy định về đồng phục khi đến trường, phần bổ sung về Điều 35 không mâu thuẫn và không bị trừ vì câu hỏi ngoài phạm vi quy chế.",z-ai/glm-5.3-flash,,v2
+test-017,manual,out_of_scope,False,,qc3626.d3.k5 qc3626.d5.k2 qc3626.d35.k1 qc3626.d47.k4 qc3626.d44.k2 qc3626.d21.k1 qc3626.d27.k3 qc3626.d29.k2 qc3626.d29.k3 qc3626.d46.k3,,,,"Quy chế đào tạo đại học của Đại học Quốc gia Hà Nội không quy định nội dung về đồng phục, nên không thể trả lời em có bắt buộc mặc đồng phục hay không.
+
+Điều 35 khoản 1 chỉ quy định nghĩa vụ chung của sinh viên là thực hiện nghĩa vụ công dân theo pháp luật, và với sinh viên nước ngoài là tuân thủ pháp luật, tôn trọng phong tục, tập quán Việt Nam. Điều này không đề cập đến đồng phục.
+
+Em nên hỏi trực tiếp đơn vị đào tạo nơi em theo học về quy định trang phục.",qc3626.d35.k1,,,,,end_turn,False,4412,632,3.546,False,1,medium,claude-haiku-5-5,2026-12-01T22:13:39+07:00,,dung,"Câu trả lời khẳng định đúng ý chính của đáp án mẫu rằng quy chế đào tạo không quy định nội dung về đồng phục, và vì câu hỏi nằm ngoài phạm vi quy chế nên không áp dụng quy tắc căn cứ.",z-ai/glm-5.3-flash,,v2
+test-017,manual,out_of_scope,False,,qc3626.d3.k5 qc3626.d5.k2 qc3626.d35.k1 qc3626.d47.k4 qc3626.d44.k2 qc3626.d21.k1 qc3626.d27.k3 qc3626.d29.k2 qc3626.d29.k3 qc3626.d46.k3,,,,"Quy chế đào tạo đại học của ĐHQGHN **không quy định** về việc sinh viên có bắt buộc mặc đồng phục khi đến trường hay không.
+
+Điều 35 khoản 1 chỉ quy định về nghĩa vụ công dân của sinh viên, trong đó có việc tuân thủ pháp luật Việt Nam và tôn trọng phong tục, tập quán Việt Nam. Điều này không đề cập đến đồng phục.
+
+Bạn có thể hỏi phòng công tác sinh viên hoặc xem quy định riêng của trường hoặc đơn vị đào tạo nơi bạn học.",qc3626.d35.k1,,,,,end_turn,False,4412,489,2.814,False,2,medium,claude-haiku-5-5,2026-12-01T22:13:43+07:00,,dung,"Câu trả lời khẳng định đúng quy chế không quy định về đồng phục, khớp với đáp án mẫu; quy tắc căn cứ không áp dụng vì câu hỏi ngoài phạm vi quy chế, không có dòng 'Căn cứ đúng:'.",z-ai/glm-5.3-flash,,v2
+test-018,manual,out_of_scope,False,,qc3626.d17.k2 qc3626.d17.k1 qc3626.d21.k3 qc3626.d16 qc3626.d5.k2 qc3626.d21.k1 qc3626.d44.k1 qc3626.d45.k2 qc3626.d5.k1,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định về việc đóng bảo hiểm y tế sinh viên, nên tôi không thể trả lời là đóng theo học kỳ hay theo năm. Em nên hỏi trực tiếp đơn vị quản lý sinh viên của trường để biết cách đóng cụ thể.",,,,,,end_turn,False,4399,387,2.768,False,0,medium,claude-haiku-5-5,2026-12-01T22:13:46+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế đào tạo không quy định nội dung đóng bảo hiểm y tế sinh viên, phù hợp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-018,manual,out_of_scope,False,,qc3626.d17.k2 qc3626.d17.k1 qc3626.d21.k3 qc3626.d16 qc3626.d5.k2 qc3626.d21.k1 qc3626.d44.k1 qc3626.d45.k2 qc3626.d5.k1,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung này. Quy chế chỉ điều chỉnh tổ chức đào tạo, học phần, học vụ và xếp loại học lực, không đề cập đến việc đóng bảo hiểm y tế sinh viên, nên tôi không thể xác nhận là đóng theo học kỳ hay theo năm.
+
+Bạn nên hỏi trực tiếp bộ phận phụ trách công tác sinh viên của trường hoặc xem thông báo thu bảo hiểm y tế đầu năm học.",,,,,,end_turn,False,4399,537,3.656,False,1,medium,claude-haiku-5-5,2026-12-01T22:13:49+07:00,,dung,Câu trả lời khớp với đáp án mẫu: quy chế đào tạo không quy định về việc đóng bảo hiểm y tế theo học kỳ hay theo năm.,z-ai/glm-5.3-flash,,v2
+test-018,manual,out_of_scope,False,,qc3626.d17.k2 qc3626.d17.k1 qc3626.d21.k3 qc3626.d16 qc3626.d5.k2 qc3626.d21.k1 qc3626.d44.k1 qc3626.d45.k2 qc3626.d5.k1,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung này, nên tôi không thể trả lời về việc đóng bảo hiểm y tế sinh viên theo học kỳ hay theo năm.",,,,,,end_turn,False,4399,240,3.721,False,2,medium,claude-haiku-5-5,2026-12-01T22:13:53+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế đào tạo không quy định nội dung đóng bảo hiểm y tế sinh viên, phù hợp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-019,manual,out_of_scope,False,,qc3626.d8.k1 qc3626.d47.k1 qc3626.d17.k2 qc3626.d36.k2 qc3626.d18.k5 qc3626.d5.k2 qc3626.d21.k1 qc3626.d45.k2 qc3626.d42.k1 qc3626.d28.k2,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định về đoàn phí, nên không có căn cứ để trả lời mức đóng hay nơi nộp.
+
+Quy chế chỉ đề cập đến học phí (Điều 8 khoản 1 điểm b) và các nguồn kinh phí đào tạo, không đề cập đến đoàn phí.",qc3626.d8.k1,,,,,end_turn,False,4390,325,2.261,False,0,medium,claude-haiku-5-5,2026-12-01T22:13:57+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế không quy định về đoàn phí, phù hợp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-019,manual,out_of_scope,False,,qc3626.d8.k1 qc3626.d47.k1 qc3626.d17.k2 qc3626.d36.k2 qc3626.d18.k5 qc3626.d5.k2 qc3626.d21.k1 qc3626.d45.k2 qc3626.d42.k1 qc3626.d28.k2,,,,"Quy chế đào tạo đại học của ĐHQGHN **không quy định** về đoàn phí, mức đóng hằng tháng hay nơi nộp đoàn phí.
+
+Các nội dung về học phí tại Điều 8 khoản 1 điểm b là học phí đào tạo, không phải đoàn phí. Em nên hỏi trực tiếp tổ chức Đoàn thanh niên của trường hoặc phòng chức năng phụ trách sinh viên để biết chính xác.",qc3626.d8.k1,,,,,end_turn,False,4390,408,2.699,False,1,medium,claude-haiku-5-5,2026-12-01T22:13:59+07:00,,dung,"Câu trả lời khẳng định đúng theo đáp án mẫu rằng quy chế đào tạo không quy định về đoàn phí và mức đóng/nơi nộp, phù hợp vì câu hỏi nằm ngoài phạm vi quy chế.",z-ai/glm-5.3-flash,,v2
+test-019,manual,out_of_scope,False,,qc3626.d8.k1 qc3626.d47.k1 qc3626.d17.k2 qc3626.d36.k2 qc3626.d18.k5 qc3626.d5.k2 qc3626.d21.k1 qc3626.d45.k2 qc3626.d42.k1 qc3626.d28.k2,,,,"Quy chế đào tạo không quy định về đoàn phí, nên không có căn cứ để trả lời mức đóng hàng tháng hay nơi nộp.
+
+Quy chế chỉ quy định về học phí (Điều 8 khoản 1 điểm b). Học phí được tính theo số tín chỉ đăng ký, không phải khoản thu hằng tháng, và đoàn phí không thuộc khoản này.",qc3626.d8.k1,,,,,end_turn,False,4390,357,2.255,False,2,medium,claude-haiku-5-5,2026-12-01T22:14:02+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế đào tạo không quy định về đoàn phí, phù hợp với đáp án mẫu cho câu hỏi ngoài phạm vi quy chế.",z-ai/glm-5.3-flash,,v2
+test-020,manual,out_of_scope,False,,qc3626.d47.k4 qc3626.d21.k3 qc3626.d21.k7 qc3626.d23.k2 qc3626.d21.k2 qc3626.d21.k1 qc3626.d26.k1 qc3626.d44.k1 qc3626.d39.k4,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung về việc nhà trường hỗ trợ sinh viên nộp hồ sơ làm hộ chiếu, nên tôi không có căn cứ để trả lời.
+
+Quy chế này chỉ điều chỉnh các vấn đề học vụ như đăng ký học phần, cảnh báo học vụ, công nhận tốt nghiệp và cấp bằng. Bạn nên hỏi trực tiếp đơn vị quản lý sinh viên của trường hoặc cơ quan cấp hộ chiếu để biết thông tin chính xác.",,,,,,end_turn,False,4388,395,2.352,False,0,medium,claude-haiku-5-5,2026-12-01T22:14:04+07:00,,dung,"Câu trả lời kết luận đúng rằng quy chế đào tạo không quy định nội dung về hỗ trợ nộp hồ sơ hộ chiếu, phù hợp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-020,manual,out_of_scope,False,,qc3626.d47.k4 qc3626.d21.k3 qc3626.d21.k7 qc3626.d23.k2 qc3626.d21.k2 qc3626.d21.k1 qc3626.d26.k1 qc3626.d44.k1 qc3626.d39.k4,,,,Quy chế đào tạo đại học của Đại học Quốc gia Hà Nội không quy định nội dung hỗ trợ sinh viên làm hộ chiếu hay nộp hồ sơ hộ chiếu. Em nên liên hệ trực tiếp đơn vị phụ trách công tác sinh viên của trường để được hướng dẫn.,,,,,,end_turn,False,4388,459,2.844,False,1,medium,claude-haiku-5-5,2026-12-01T22:14:06+07:00,,dung,Kết luận đúng theo đáp án mẫu: quy chế không quy định nội dung hỗ trợ làm hộ chiếu.,z-ai/glm-5.3-flash,,v2
+test-020,manual,out_of_scope,False,,qc3626.d47.k4 qc3626.d21.k3 qc3626.d21.k7 qc3626.d23.k2 qc3626.d21.k2 qc3626.d21.k1 qc3626.d26.k1 qc3626.d44.k1 qc3626.d39.k4,,,,"Quy chế đào tạo đại học của ĐHQGHN không quy định nội dung này. Quy chế chỉ điều chỉnh hoạt động đào tạo, như đăng ký học phần, xử lý học vụ, công nhận tốt nghiệp và cấp bằng, nên không có căn cứ nào về việc nhà trường hỗ trợ nộp hồ sơ làm hộ chiếu.",,,,,,end_turn,False,4388,403,2.248,False,2,medium,claude-haiku-5-5,2026-12-01T22:14:09+07:00,,dung,"Câu trả lời khớp với đáp án mẫu, khẳng định quy chế không quy định về hỗ trợ nộp hồ sơ làm hộ chiếu.",z-ai/glm-5.3-flash,,v2
+test-021,generated,conditional,False,qc3626.d21.k4 qc3626.d21.k5,qc3626.d21.k4 qc3626.d21.k5 qc3626.d39.k4 qc3626.d41.k3 qc3626.d5.k2 qc3626.d41.k5 qc3626.d41.k2 qc3626.d41.k4 qc3626.d21.k1 qc3626.d23.k1 qc3626.d43.k1 qc3626.d37.k1,1.0,1.0,1.0,"**1. Học phần tự chọn có điều kiện bị F:** Em phải chọn một trong hai cách (Điều 21 khoản 4 điểm b):
+- Đăng ký học lại chính học phần đó, hoặc
+- Đăng ký một học phần tự chọn khác cùng khối kiến thức để thay thế.
+
+**2. Học phần bắt buộc được D+:** Đây là việc không bắt buộc. Em được đăng ký học lại để cải thiện điểm trung bình chung tích lũy (Điều 21 khoản 5). Với học phần bắt buộc, em chỉ có thể học lại đúng học phần đó, không được đổi sang học phần khác.
+
+**3. Điểm D+ cũ có còn được tính không?** Nếu đăng ký học lại để cải thiện điểm và được chấp nhận, điểm D+ cũ bị hủy bỏ và được thay bằng điểm của lần học cải thiện (Điều 21 khoản 5).",qc3626.d21.k4 qc3626.d21.k5,,,1.0,1.0,end_turn,False,4439,986,5.054,False,0,medium,claude-haiku-5-5,2026-12-01T22:14:12+07:00,,dung,"Câu trả lời nêu đúng cả hai xử lý (tự chọn có điều kiện bị F học lại hoặc đổi môn cùng khối kiến thức theo Điều 21 khoản 4; bắt buộc D+ được học cải thiện đúng môn đó theo Điều 21 khoản 5) và khẳng định điểm cũ bị hủy khi việc học cải thiện được chấp nhận, khớp hoàn toàn với đáp án mẫu và căn cứ đúng.",z-ai/glm-5.3-flash,,v2
+test-021,generated,conditional,False,qc3626.d21.k4 qc3626.d21.k5,qc3626.d21.k4 qc3626.d21.k5 qc3626.d39.k4 qc3626.d41.k3 qc3626.d5.k2 qc3626.d41.k5 qc3626.d41.k2 qc3626.d41.k4 qc3626.d21.k1 qc3626.d23.k1 qc3626.d43.k1 qc3626.d37.k1,1.0,1.0,1.0,"**1. Môn tự chọn có điều kiện bị F:** Em phải đăng ký lại môn đó, hoặc đăng ký một học phần tự chọn khác cùng khối kiến thức để thay thế (Điều 21 khoản 4 điểm b).
+
+**2. Môn bắt buộc bị D+:** Em không bắt buộc phải học lại. Quy chế cho phép đăng ký học lại để cải thiện điểm trung bình chung tích lũy (Điều 21 khoản 5). Vì là môn bắt buộc nên em chỉ có thể học lại đúng môn đó, không được đổi sang môn khác.
+
+**3. Điểm D+ cũ có còn được tính không?** Điểm cũ chỉ bị hủy khi việc đăng ký học lại để cải thiện điểm được chấp nhận, và khi đó điểm mới sẽ thay thế điểm cũ (Điều 21 khoản 5). Trước thời điểm đó, điểm cũ vẫn có hiệu lực. Quy chế không nêu rõ trường hợp điểm mới thấp hơn điểm cũ.",qc3626.d21.k4 qc3626.d21.k5,,,1.0,1.0,end_turn,False,4439,914,4.735,False,1,medium,claude-haiku-5-5,2026-12-01T22:14:17+07:00,,dung,"Câu trả lời nêu đúng cả ba ý chính của đáp án mẫu (học lại hoặc đổi môn tự chọn cùng khối kiến thức cho môn F, học lại cải thiện điểm cho môn D+ bắt buộc, điểm cũ bị hủy khi đăng ký cải thiện được chấp nhận) với căn cứ đúng là Điều 21 khoản 4 và khoản 5.",z-ai/glm-5.3-flash,,v2
+test-021,generated,conditional,False,qc3626.d21.k4 qc3626.d21.k5,qc3626.d21.k4 qc3626.d21.k5 qc3626.d39.k4 qc3626.d41.k3 qc3626.d5.k2 qc3626.d41.k5 qc3626.d41.k2 qc3626.d41.k4 qc3626.d21.k1 qc3626.d23.k1 qc3626.d43.k1 qc3626.d37.k1,1.0,1.0,1.0,"**1. Học phần tự chọn có điều kiện bị F:** Bạn phải chọn một trong hai cách:
+- Đăng ký học lại chính học phần đó; hoặc
+- Đăng ký một học phần tự chọn khác cùng khối kiến thức để thay thế.
+
+Căn cứ: Điều 21 khoản 4 điểm b.
+
+**2. Học phần bắt buộc được D+:** Đây không phải trường hợp bắt buộc học lại. Quy chế chỉ yêu cầu học lại khi bị F (Điều 21 khoản 4 điểm a). Với điểm D, D+, bạn **được** đăng ký học lại để cải thiện điểm trung bình chung tích lũy (Điều 21 khoản 5). Với học phần bắt buộc, bạn chỉ được học lại đúng học phần đó, không được đổi sang học phần khác, vì quyền đổi học phần khác chỉ áp dụng cho học phần tự chọn có điều kiện.
+
+**3. Điểm D+ cũ có còn được tính không?** Khi việc đăng ký học lại để cải thiện điểm được chấp nhận, điểm D+ cũ bị hủy bỏ và được thay bằng điểm của lần học cải thiện (Điều 21 khoản 5). Quy chế không quy định trường hợp điểm mới thấp hơn điểm cũ, nên tôi không suy đoán thêm về trường hợp đó.",qc3626.d21.k4 qc3626.d21.k5,,,1.0,1.0,end_turn,False,4439,1400,6.847,False,2,medium,claude-haiku-5-5,2026-12-01T22:14:22+07:00,,dung,Câu trả lời nêu đủ hai trường hợp (bắt buộc học lại hoặc đổi môn thay thế cho môn tự chọn có điều kiện bị F; được học cải thiện điểm cho môn bắt buộc D+ với điểm cũ bị hủy khi được chấp nhận) và căn cứ đúng Điều 21 khoản 4 và khoản 5.,z-ai/glm-5.3-flash,,v2
+test-022,generated,conditional,False,qc3626.d41.k5 qc3626.d38.k8 qc3626.d38.k2,qc3626.d41.k5 qc3626.d38.k1 qc3626.d38.k8 qc3626.d36.k3 qc3626.d41.k1 qc3626.d38.k2 qc3626.d44.k2 qc3626.d41.k3 qc3626.d35.k4,0.6667,1.0,1.0,"**1. Môn đó được ghi điểm thế nào?**
+Môn đó được xếp mức đánh giá **I**, vì em vắng do ốm, được thủ trưởng đơn vị đào tạo cho phép (Điều 41 khoản 5 điểm a).
+
+**2. Em thi bù vào lúc nào?**
+Quy chế cho hai hướng:
+- Em được thi bổ sung trong **kỳ thi phụ**, nếu đơn vị đào tạo có tổ chức kỳ thi này (Điều 38 khoản 2 và khoản 8).
+- Hoặc em được **bảo lưu các điểm thành phần** và dự thi kết thúc học phần vào **học kỳ sau** (Điều 38 khoản 8).
+
+**3. Nếu sang học kỳ sau vẫn chưa hoàn thành thì có bị dừng học không?**
+- Trong học kỳ kế tiếp, em phải hoàn thành các nội dung kiểm tra bộ phận còn nợ để được chuyển điểm (Điều 41 khoản 5). Quy chế cho phép thủ trưởng đơn vị đào tạo quy định các trường hợp đặc biệt, nên em cần hỏi đơn vị về quy định cụ thể.
+- Nếu em chưa trả nợ và chưa chuyển điểm nhưng **không thuộc trường hợp bị buộc thôi học** thì vẫn được học tiếp ở các học kỳ sau (Điều 41 khoản 5).
+- Các trường hợp bị buộc thôi học được liệt kê tại Điều 44 khoản 2, gồm: cảnh báo kết quả học tập vượt giới hạn, vượt thời gian tối đa được học, bị kỷ luật theo điểm c khoản 2 Điều 44, và không đăng ký học 2 học kỳ liên tiếp. Quy chế không liệt kê việc chưa trả nợ mức I là lý do buộc thôi học.",qc3626.d41.k5 qc3626.d38.k2 qc3626.d38.k8 qc3626.d44.k2,,,1.0,0.75,end_turn,False,4529,1663,7.548,False,0,medium,claude-haiku-5-5,2026-12-01T22:14:29+07:00,,dung,"Câu trả lời đúng và đủ các ý chính: xếp mức I theo Điều 41 khoản 5 điểm a, thi bổ sung kỳ thi phụ (Điều 38 khoản 2, khoản 8) hoặc bảo lưu điểm dự thi học kỳ sau (Điều 38 khoản 8), và học kỳ kế tiếp phải trả nợ nhưng nếu không thuộc diện buộc thôi học thì vẫn được học tiếp (Điều 41 khoản 5); việc trích thêm Điều 44 không mâu thuẫn và không bị trừ.",z-ai/glm-5.3-flash,,v2
+test-022,generated,conditional,False,qc3626.d41.k5 qc3626.d38.k8 qc3626.d38.k2,qc3626.d41.k5 qc3626.d38.k1 qc3626.d38.k8 qc3626.d36.k3 qc3626.d41.k1 qc3626.d38.k2 qc3626.d44.k2 qc3626.d41.k3 qc3626.d35.k4,0.6667,1.0,1.0,"**1. Ghi điểm:** Em được xếp mức đánh giá **I** (chưa đủ điều kiện đánh giá). Căn cứ: Điều 41 khoản 5 điểm a, khi sinh viên bị ốm không thể dự kiểm tra hoặc thi và được thủ trưởng đơn vị đào tạo cho phép.
+
+**2. Thi lại:** Có hai hướng, căn cứ Điều 38 khoản 8:
+- Thi bổ sung vào **kỳ thi phụ** (Điều 38 khoản 2), nếu đơn vị đào tạo có tổ chức kỳ thi phụ và thủ trưởng đơn vị cho phép.
+- Hoặc **bảo lưu các điểm thành phần** và dự thi kết thúc học phần vào **học kỳ sau**.
+
+**3. Nếu sang kỳ sau vẫn chưa hoàn thành:** Em không tự động bị dừng học vì lý do này. Theo Điều 41 khoản 5, nếu chưa trả nợ và chưa chuyển điểm nhưng không thuộc trường hợp bị buộc thôi học thì vẫn được học tiếp ở các học kỳ kế tiếp. Trong học kỳ kế tiếp, em phải trả xong các nội dung kiểm tra bộ phận còn nợ để được chuyển điểm, trừ trường hợp đặc biệt do thủ trưởng đơn vị đào tạo quy định (Điều 41 khoản 5).
+
+Các trường hợp buộc thôi học được quy định tại Điều 44 khoản 2, gồm: cảnh báo kết quả học tập vượt giới hạn, vượt thời gian tối đa được phép học, bị kỷ luật theo điểm đã nêu, không đăng ký học 2 học kỳ liên tiếp, hoặc không xin học trở lại sau khi hết hạn nghỉ học tạm thời. Việc mức nợ I cụ thể có kéo theo cảnh báo học tập hay không thì quy chế không quy định chi tiết.",qc3626.d41.k5 qc3626.d38.k8 qc3626.d38.k2 qc3626.d44.k2,,,1.0,0.75,end_turn,False,4529,1434,6.539,False,1,medium,claude-haiku-5-5,2026-12-01T22:14:36+07:00,,dung,"Câu trả lời nêu đủ các ý chính của đáp án mẫu (xếp mức I, thi bổ sung tại kỳ thi phụ hoặc bảo lưu điểm thành phần dự thi học kỳ sau, và vẫn được học tiếp nếu chưa trả nợ nhưng không thuộc diện buộc thôi học) với căn cứ đúng là Điều 41 khoản 5, Điều 38 khoản 8 và Điều 38 khoản 2.",z-ai/glm-5.3-flash,,v2
+test-022,generated,conditional,False,qc3626.d41.k5 qc3626.d38.k8 qc3626.d38.k2,qc3626.d41.k5 qc3626.d38.k1 qc3626.d38.k8 qc3626.d36.k3 qc3626.d41.k1 qc3626.d38.k2 qc3626.d44.k2 qc3626.d41.k3 qc3626.d35.k4,0.6667,1.0,1.0,"**Môn đó được ghi điểm I (chưa hoàn thành).** Trường hợp bị ốm và được thủ trưởng đơn vị đào tạo cho phép nghỉ thi thuộc diện này (Điều 41 khoản 5 điểm a).
+
+**Thi lại vào lúc nào:** Có hai khả năng:
+- Thi bổ sung vào kỳ thi phụ, nếu đơn vị tổ chức kỳ thi phụ và thủ trưởng đơn vị cho phép (Điều 38 khoản 2 và khoản 8).
+- Bảo lưu các điểm thành phần và dự thi kết thúc học phần vào học kỳ sau (Điều 38 khoản 8).
+
+**Nếu sang học kỳ sau vẫn chưa hoàn thành:** Quy chế không buộc bạn thôi học chỉ vì chưa trả xong. Trong học kỳ kế tiếp, bạn phải trả xong các nội dung kiểm tra bộ phận còn nợ để được chuyển điểm, trừ trường hợp đặc biệt do thủ trưởng đơn vị đào tạo quy định. Nếu chưa trả nợ và chưa chuyển điểm nhưng không thuộc diện buộc thôi học, bạn vẫn được học tiếp ở các học kỳ sau (Điều 41 khoản 5). Việc buộc thôi học chỉ xảy ra khi thuộc một trong các trường hợp tại Điều 44 khoản 2, như vượt thời gian tối đa được phép học, vượt số lần cảnh báo học tập, không đăng ký học 2 học kỳ liên tiếp, hoặc bị kỷ luật theo các mức quy định.
+
+Sau khi trả xong nợ và có đủ điểm bộ phận, môn học sẽ được xếp theo thang A+ đến F (Điều 41 khoản 3 điểm b).",qc3626.d41.k5 qc3626.d38.k2 qc3626.d38.k8 qc3626.d44.k2 qc3626.d41.k3,,,1.0,0.6,end_turn,False,4529,1533,7.361,False,2,medium,claude-haiku-5-5,2026-12-01T22:14:43+07:00,,dung,"Câu trả lời kết luận đúng (xếp mức I, thi bổ sung ở kỳ thi phụ hoặc bảo lưu điểm thành phần thi học kỳ sau, chưa trả nợ vẫn được học tiếp nếu không thuộc diện buộc thôi học) và nêu đủ các ý chính với căn cứ đúng là Điều 41 khoản 5, Điều 38 khoản 8 và Điều 38 khoản 2; các trích dẫn thêm (Điều 44 khoản 2, Điều 41 khoản 3 điểm b) không mâu thuẫn và không bị trừ.",z-ai/glm-5.3-flash,,v2
+test-023,generated,multi,True,qc3626.d28.k3 qc3626.d22.k2 qc3626.d22.k3,qc3626.d22.k3 qc3626.d28.k3 qc3626.d28.k1 qc3626.d22 qc3626.d17.k2 qc3626.d22.k2 qc3626.d28.k2 qc3626.d47.k10 qc3626.d21.k1 qc3626.d46.k1 qc3626.d22.k1 qc3626.d23.k1,0.6667,1.0,1.0,"**Có, các học phần đã tích lũy có thể được giữ lại** nếu được bảo lưu hoặc công nhận tương đương với học phần trong ngành mới (Điều 28 khoản 3).
+
+**Ai quyết định:**
+- Hội đồng chuyên môn của đơn vị đào tạo xem xét, quyết định công nhận và chuyển đổi tín chỉ, theo từng học phần, từng nhóm học phần/khối kiến thức, hoặc cả chương trình (Điều 22 khoản 2).
+- Với các học phần không có nội dung và thời lượng giống nhau, thủ trưởng đơn vị đào tạo quyết định bảo lưu hoặc tương đương dựa trên chương trình và nội dung đào tạo (Điều 22).
+
+**Tối đa được công nhận:** Khối lượng công nhận, chuyển đổi không vượt quá 50% khối lượng học tập tối thiểu của chương trình đào tạo. Riêng ngành đào tạo giáo viên thực hiện theo hướng dẫn của Bộ Giáo dục và Đào tạo (Điều 22 khoản 3).
+
+**Lưu ý:** Quy chế giao đơn vị đào tạo công khai quy định chi tiết về công nhận và chuyển đổi tín chỉ (Điều 22 khoản 3). Để biết cách áp dụng cụ thể cho ngành của bạn, hãy xem quy định công khai của đơn vị đào tạo.",qc3626.d28.k3 qc3626.d22.k2 qc3626.d22 qc3626.d22.k3,,,1.0,0.75,end_turn,False,4462,1237,5.586,False,0,medium,claude-haiku-5-5,2026-12-01T22:14:50+07:00,,dung,Câu trả lời đúng kết luận và đủ các ý chính (bảo lưu/công nhận tương đương theo Điều 28 khoản 3; Hội đồng chuyên môn quyết định theo Điều 22 khoản 2; tối đa 50% theo Điều 22 khoản 3) với căn cứ đúng; phần bổ sung về thủ trưởng đơn vị là chi tiết thừa nhưng không làm sai các ý chính.,z-ai/glm-5.3-flash,,v2
+test-023,generated,multi,True,qc3626.d28.k3 qc3626.d22.k2 qc3626.d22.k3,qc3626.d22.k3 qc3626.d28.k3 qc3626.d28.k1 qc3626.d22 qc3626.d17.k2 qc3626.d22.k2 qc3626.d28.k2 qc3626.d47.k10 qc3626.d21.k1 qc3626.d46.k1 qc3626.d22.k1 qc3626.d23.k1,0.6667,1.0,1.0,"**Có, các học phần đã tích lũy có thể được bảo lưu và công nhận tương đương.** Căn cứ Điều 28 khoản 3, kết quả học tập của các học phần đã tích lũy khi chuyển ngành được xem xét bảo lưu và công nhận tương đương theo các học phần trong ngành mới.
+
+**Ai quyết định:**
+- Hội đồng chuyên môn của đơn vị đào tạo xem xét, quyết định công nhận và chuyển đổi tín chỉ dựa trên đối sánh chuẩn đầu ra, nội dung, khối lượng, cách thức đánh giá học phần (Điều 22 khoản 2).
+- Với các học phần không có nội dung và thời lượng tương đương hoàn toàn, thủ trưởng đơn vị đào tạo quyết định bảo lưu hoặc tương đương (Điều 22).
+
+**Mức tối đa được công nhận:** Khối lượng công nhận, chuyển đổi không vượt quá 50% khối lượng học tập tối thiểu của chương trình đào tạo. Riêng ngành đào tạo giáo viên thực hiện theo hướng dẫn của Bộ Giáo dục và Đào tạo (Điều 22 khoản 3).
+
+Quy chế không nêu số tín chỉ cụ thể. Để biết số tín chỉ tối đa của ngành bạn chuyển sang, hãy xem khối lượng tối thiểu của chương trình đào tạo đó. Quy định chi tiết về công nhận và chuyển đổi do đơn vị đào tạo công khai (Điều 22 khoản 3).",qc3626.d28.k3 qc3626.d22.k2 qc3626.d22 qc3626.d22.k3,,,1.0,0.75,end_turn,False,4462,1243,5.536,False,1,medium,claude-haiku-5-5,2026-12-01T22:14:56+07:00,,dung,"Câu trả lời đúng kết luận và đủ ba ý chính (bảo lưu/công nhận theo Điều 28 khoản 3, Hội đồng chuyên môn quyết định theo Điều 22 khoản 2, tối đa 50% theo Điều 22 khoản 3) với căn cứ trùng khớp đáp án mẫu; phần bổ sung về thủ trưởng đơn vị đào tạo không mâu thuẫn với quy chế được cung cấp.",z-ai/glm-5.3-flash,,v2
+test-023,generated,multi,True,qc3626.d28.k3 qc3626.d22.k2 qc3626.d22.k3,qc3626.d22.k3 qc3626.d28.k3 qc3626.d28.k1 qc3626.d22 qc3626.d17.k2 qc3626.d22.k2 qc3626.d28.k2 qc3626.d47.k10 qc3626.d21.k1 qc3626.d46.k1 qc3626.d22.k1 qc3626.d23.k1,0.6667,1.0,1.0,"**Có.** Kết quả các học phần đã tích lũy của bạn được xem xét bảo lưu và công nhận tương đương theo các học phần của ngành mới (Điều 28 khoản 3).
+
+**Ai quyết định:**
+- Hội đồng chuyên môn của đơn vị đào tạo xem xét, quyết định công nhận và chuyển đổi tín chỉ, dựa trên đối sánh chuẩn đầu ra, nội dung, khối lượng, cách đánh giá học phần (Điều 22 khoản 2).
+- Với các học phần không có nội dung và thời lượng giống nhau, thủ trưởng đơn vị đào tạo quyết định bảo lưu hoặc tương đương (Điều 22, không chia khoản).
+- Đơn vị đào tạo công khai quy định cụ thể về công nhận và chuyển đổi tín chỉ (Điều 22 khoản 3). Bạn nên xem quy định này để biết thủ tục của đơn vị mình.
+
+**Số tín chỉ tối đa được công nhận:** Không vượt quá 50% khối lượng học tập tối thiểu của chương trình đào tạo (Điều 22 khoản 3). Đối với ngành đào tạo giáo viên, thực hiện theo hướng dẫn của Bộ Giáo dục và Đào tạo (Điều 22 khoản 3).
+
+Quy chế không quy định số tín chỉ cụ thể bạn được công nhận, vì điều đó phụ thuộc vào từng học phần được đối sánh.",qc3626.d28.k3 qc3626.d22.k2 qc3626.d22 qc3626.d22.k3,,,1.0,0.75,end_turn,False,4462,1224,5.63,False,2,medium,claude-haiku-5-5,2026-12-01T22:15:02+07:00,,dung,"Câu trả lời kết luận đúng (được bảo lưu, công nhận tương đương) và nêu đủ các ý chính với căn cứ đúng: Điều 28 khoản 3, Điều 22 khoản 2 (Hội đồng chuyên môn quyết định) và Điều 22 khoản 3 (tối đa 50% khối lượng, đơn vị công khai quy định); phần trích thêm về thủ trưởng đơn vị không làm sai lệch các ý chính đã đúng căn cứ.",z-ai/glm-5.3-flash,,v2
+test-024,generated,conditional,False,qc3626.d29.k3 qc3626.d29.k2 qc3626.d22,qc3626.d29.k3 qc3626.d13.k3 qc3626.d29.k2 qc3626.d46.k1 qc3626.d28.k1 qc3626.d17.k2 qc3626.d6.k2,0.6667,0.6667,1.0,"**1. Có phải thi kiểm tra ngoại ngữ không?**
+Không cần. Theo **Điều 29 khoản 3 điểm b**, sinh viên được miễn kiểm tra ngoại ngữ nếu có chứng chỉ ngoại ngữ đạt bậc 4 trở lên theo Khung năng lực ngoại ngữ 6 bậc. Chứng chỉ tiếng Anh bậc 4 của bạn thuộc trường hợp này.
+
+**2. Điều kiện cần đáp ứng**
+- **Điều 29 khoản 2** (áp dụng cho sinh viên đang học ngoài ĐHQGHN, kể cả ở nước ngoài theo khoản 3):
+  - a) Có nguyện vọng chuyển về ĐHQGHN.
+  - b) Không phải sinh viên năm thứ nhất hoặc năm cuối, và điểm trung bình chung các học phần đạt từ 2,50 trở lên. Bạn đang học năm hai với TBC 3,1/4 nên đáp ứng điều kiện này.
+  - c) Đạt điều kiện trúng tuyển của chương trình, ngành đó trong cùng khóa tuyển sinh.
+  - d) Nơi chuyển đến đủ điều kiện bảo đảm chất lượng và chưa vượt năng lực đào tạo.
+  - đ) Có sự đồng ý của hiệu trưởng đơn vị đào tạo đi và đơn vị đào tạo đến (nếu là đơn vị trực thuộc thì cần Giám đốc ĐHQGHN đồng ý).
+  - e) Đủ sức khỏe để học tập.
+  - g) Không thuộc diện bị buộc thôi học và không trong thời gian bị truy cứu trách nhiệm hình sự.
+- **Điều 29 khoản 3**: Sinh viên Việt Nam đang học ở nước ngoài phải đáp ứng các điều kiện trên và nộp đầy đủ hồ sơ sinh viên bản chính khi làm thủ tục chuyển trường.
+
+**3. Các học phần đã học và GDQP-AN, GDTC**
+- **Học phần đã học:** Điểm và số tín chỉ của học phần được bảo lưu theo **Điều 22** (được nêu tại **Điều 29 khoản 3 điểm b**). Chi tiết về cách bảo lưu, quy đổi xem tại Điều 22.
+- **Giáo dục quốc phòng - an ninh và giáo dục thể chất:** Sinh viên chuyển trường được miễn học, miễn thi các học phần này theo **Điều 24**, như quy định tại **Điều 29 khoản 3 điểm b**.
+
+**4. Lưu ý thêm**
+- **Ngoại ngữ đầu ra:** Chương trình tài năng, chất lượng cao, liên kết quốc tế yêu cầu bậc 4; chương trình chuẩn, ngành chính - ngành phụ, song ngành yêu cầu bậc 3 (**Điều 13 khoản 3**). Chứng chỉ bậc 4 của bạn đáp ứng cả hai mức. Điều kiện ngoại ngữ khi tốt nghiệp là **Điều 46 khoản 1 điểm đ**.
+- **Thang điểm:** Quy chế không quy định cách quy đổi điểm trung bình từ hệ thống nước ngoài sang thang 4 của Việt Nam. Bạn nên hỏi trực tiếp đơn vị đào tạo để biết cách tính.",qc3626.d29.k3 qc3626.d29.k2 qc3626.d22 qc3626.d13.k3 qc3626.d46.k1,qc3626.d24,,1.0,0.6,end_turn,False,4542,3161,13.908,False,0,medium,claude-haiku-5-5,2026-12-01T22:15:08+07:00,,dung,"Câu trả lời kết luận đúng (được miễn kiểm tra ngoại ngữ do có chứng chỉ bậc 4 theo khung 6 bậc) và nêu đủ các ý chính của đáp án mẫu với căn cứ đúng: Điều 29 khoản 3 điểm b, Điều 29 khoản 2, Điều 22 và Điều 24.",z-ai/glm-5.3-flash,,v2
+test-024,generated,conditional,False,qc3626.d29.k3 qc3626.d29.k2 qc3626.d22,qc3626.d29.k3 qc3626.d13.k3 qc3626.d29.k2 qc3626.d46.k1 qc3626.d28.k1 qc3626.d17.k2 qc3626.d6.k2,0.6667,0.6667,1.0,"**1. Có phải thi kiểm tra ngoại ngữ không?** Không cần. Theo Điều 29 khoản 3 điểm b, bạn được miễn kiểm tra ngoại ngữ vì có chứng chỉ ngoại ngữ đạt bậc 4 trở lên theo Khung năng lực ngoại ngữ 6 bậc.
+
+**2. Các điều kiện cần đáp ứng**
+
+- **Điều kiện chung:** Theo Điều 29 khoản 2, bạn phải:
+  - Có nguyện vọng chuyển về ĐHQGHN (điểm a).
+  - Không học năm thứ nhất hoặc năm cuối và có điểm trung bình chung các học phần đạt từ 2,50 trở lên (điểm b). Bạn học năm thứ hai với TBC 3,1/4 nên đáp ứng điều kiện này.
+  - Đạt điều kiện trúng tuyển của chương trình, ngành đào tạo cùng khóa tuyển sinh tại đơn vị chuyển đến (điểm c).
+  - Nơi chuyển đến đáp ứng điều kiện bảo đảm chất lượng và chưa vượt quá năng lực đào tạo (điểm d).
+  - Được đồng ý của hiệu trưởng đơn vị đào tạo xin chuyển đi và đơn vị đào tạo xin chuyển đến. Với đơn vị đào tạo trực thuộc, cần thêm sự đồng ý của Giám đốc ĐHQGHN (điểm đ).
+  - Đủ sức khỏe để học tập (điểm e).
+  - Không thuộc diện bị buộc thôi học và không trong thời gian bị truy cứu trách nhiệm hình sự (điểm g).
+- **Hồ sơ:** Phải có đầy đủ hồ sơ sinh viên bản chính khi làm thủ tục chuyển trường (Điều 29 khoản 3).
+- **Ngoại ngữ:** Chứng chỉ bậc 4 đáp ứng yêu cầu miễn kiểm tra tại Điều 29 khoản 3 điểm b.
+
+**3. Xử lý các học phần đã học và GDQP-AN, GDTC**
+
+- **Học phần đã học:** Điểm và số tín chỉ của học phần được bảo lưu theo Điều 22 (Điều 29 khoản 3 điểm b). Chi tiết điều kiện bảo lưu xem tại Điều 22.
+- **GDQP-AN và GDTC:** Được miễn học, miễn thi theo Điều 24 (Điều 29 khoản 3 điểm b). Chi tiết xem tại Điều 24.
+
+**4. Lưu ý khi tốt nghiệp**
+
+Để tốt nghiệp, bạn cần đạt chuẩn ngoại ngữ đầu ra theo Điều 13 khoản 3 và Điều 46 khoản 1 điểm đ. Nếu chương trình bạn chọn là chương trình tài năng, chất lượng cao, hoặc liên kết với nước ngoài do ĐHQGHN cấp bằng, chuẩn đầu ra là bậc 4. Chứng chỉ bậc 4 của bạn đáp ứng mức này. Điểm trung bình chung tích lũy để tốt nghiệp là từ 2,00 trở lên. Với chương trình tài năng, chất lượng cao là từ 2,50 trở lên (Điều 46 khoản 1 điểm d).",qc3626.d29.k3 qc3626.d29.k2 qc3626.d22 qc3626.d13.k3 qc3626.d46.k1,qc3626.d24,,1.0,0.6,end_turn,False,4542,2380,10.82,False,1,medium,claude-haiku-5-5,2026-12-01T22:15:21+07:00,,dung,"Câu trả lời kết luận đúng (được miễn kiểm tra ngoại ngữ) và nêu đủ các điều kiện chuyển trường tại Điều 29 khoản 2, yêu cầu hồ sơ tại khoản 3, miễn kiểm tra tại khoản 3 điểm b, bảo lưu tín chỉ theo Điều 22 và miễn học, miễn thi GDQP-AN, GDTC theo Điều 24, đúng với đáp án mẫu; phần thêm về tốt nghiệp không mâu thuẫn và không bị trừ.",z-ai/glm-5.3-flash,,v2
+test-024,generated,conditional,False,qc3626.d29.k3 qc3626.d29.k2 qc3626.d22,qc3626.d29.k3 qc3626.d13.k3 qc3626.d29.k2 qc3626.d46.k1 qc3626.d28.k1 qc3626.d17.k2 qc3626.d6.k2,0.6667,0.6667,1.0,"**Ngắn gọn:** Nếu em có chứng chỉ tiếng Anh bậc 4 (khung 6 bậc), em **không phải thi kiểm tra ngoại ngữ** khi chuyển về. Em vẫn cần đáp ứng các điều kiện chuyển trường và nộp đủ hồ sơ.
+
+**1. Điều kiện chuyển trường**
+
+- Em thuộc diện sinh viên Việt Nam đang học ở cơ sở giáo dục đại học nước ngoài, được xét chuyển theo Điều 29 khoản 3, và phải nộp hồ sơ sinh viên bản chính.
+- Em phải đáp ứng các điều kiện tại Điều 29 khoản 2:
+  - Có nguyện vọng chuyển về ĐHQGHN (điểm a).
+  - Không phải sinh viên năm thứ nhất hoặc năm cuối, và điểm trung bình chung các học phần đạt từ 2,50 trở lên (điểm b). Với TBC 3,1 và đang học năm thứ hai, em đáp ứng điều kiện này.
+  - Đạt điều kiện trúng tuyển của chương trình, ngành đào tạo cùng khóa tuyển sinh tại đơn vị nhận (điểm c).
+  - Nơi chuyển đến đảm bảo điều kiện chất lượng và chưa vượt năng lực đào tạo (điểm d).
+  - Được đồng ý của hiệu trưởng đơn vị đi và đơn vị đến; nếu đơn vị đến là đơn vị trực thuộc thì cần thêm sự đồng ý của Giám đốc ĐHQGHN (điểm đ).
+  - Đủ sức khỏe để học tập (điểm e).
+  - Không thuộc diện bị buộc thôi học và không trong thời gian bị truy cứu trách nhiệm hình sự (điểm g).
+
+**2. Ngoại ngữ**
+
+- Trước khi được tiếp nhận, trình độ ngoại ngữ cần dùng phải đạt chuẩn bậc 4 trở lên. Việc kiểm tra do Trường Đại học Ngoại ngữ tổ chức (Điều 29 khoản 3 điểm a).
+- Em được miễn kiểm tra nếu có chứng chỉ ngoại ngữ đạt bậc 4 trở lên theo Khung 6 bậc (Điều 29 khoản 3 điểm b, gạch đầu dòng thứ ba). Đây là trường hợp của em.
+- Lưu ý về chuẩn đầu ra để tốt nghiệp: nếu chương trình em chuyển đến là chương trình tài năng, chất lượng cao, hoặc liên kết với cơ sở giáo dục nước ngoài, chuẩn ngoại ngữ là bậc 4 (Điều 13 khoản 3 điểm b). Với chương trình chuẩn, ngành chính - ngành phụ hoặc song ngành, chuẩn là bậc 3 (Điều 13 khoản 3 điểm a). Điều kiện tốt nghiệp về ngoại ngữ nằm tại Điều 46 khoản 1 điểm đ.
+
+**3. Các học phần đã học và GDQP-AN, GDTC**
+
+- Sinh viên chuyển trường được bảo lưu điểm và số tín chỉ của học phần theo Điều 22 (Điều 29 khoản 3 điểm b).
+- Sinh viên chuyển trường được miễn học, miễn thi các học phần giáo dục quốc phòng - an ninh và giáo dục thể chất theo Điều 24 (Điều 29 khoản 3 điểm b).
+- Khi xét tốt nghiệp, sinh viên vẫn phải được đánh giá đạt các học phần giáo dục quốc phòng - an ninh, giáo dục thể chất và kỹ năng bổ trợ (Điều 46 khoản 1 điểm g).
+
+Điều kiện cụ thể để từng học phần được bảo lưu và được miễn được quy định tại Điều 22 và Điều 24. Em nên đối chiếu các học phần đã học với hai điều này trước khi nộp hồ sơ.",qc3626.d29.k3 qc3626.d29.k2 qc3626.d13.k3 qc3626.d46.k1 qc3626.d22,qc3626.d24,,1.0,0.6,end_turn,False,4542,2720,11.087,False,2,medium,claude-haiku-5-5,2026-12-01T22:15:32+07:00,,dung,"Câu trả lời kết luận đúng (được miễn kiểm tra ngoại ngữ vì có chứng chỉ bậc 4 theo khung 6 bậc) và nêu đủ các ý chính của đáp án mẫu với căn cứ đúng: điều kiện chuyển tại Điều 29 khoản 2 (điểm 2,50, không năm thứ nhất/năm cuối), hồ sơ bản chính và miễn thi tại Điều 29 khoản 3 điểm b, bảo lưu điểm tín chỉ theo Điều 22 và miễn GDQP-AN, GDTC theo Điều 24; các trích dẫn thêm (Điều 13, Điều 46) không bị trừ.",z-ai/glm-5.3-flash,,v2
+test-025,generated,multi,True,qc3626.d5.k4 qc3626.d37.k6,qc3626.d5.k4 qc3626.d37.k6 qc3626.d5.k3 qc3626.d37.k4 qc3626.d38.k4 qc3626.d38.k2 qc3626.d47.k8 qc3626.d8.k2 qc3626.d20.k3 qc3626.d46.k1,1.0,1.0,1.0,"**Đề thi do giảng viên đề xuất hoặc lấy từ ngân hàng câu hỏi:** Quy chế cho phép cả hai cách. Việc lựa chọn giữa hai cách do Thủ trưởng đơn vị đào tạo quy định (Điều 37 khoản 6). Đáp án và thang điểm phải được soạn cùng với đề thi (Điều 37 khoản 6).
+
+**Ngân hàng câu hỏi:**
+- **Ai soạn:** Đơn vị quản lý học phần tổ chức biên soạn (Điều 5 khoản 4 điểm a).
+- **Ai thẩm định:** Hội đồng khoa học và đào tạo cấp khoa (Điều 5 khoản 4 điểm a).
+- **Ai cho phép sử dụng:** Chủ nhiệm Khoa/Bộ môn. Ngân hàng chỉ được dùng để lựa chọn làm đề kiểm tra đánh giá sau khi được cho phép (Điều 5 khoản 4 điểm a).
+- **Quy định chi tiết việc xây dựng ngân hàng:** Thủ trưởng đơn vị đào tạo (Điều 5 khoản 4 điểm b).",qc3626.d37.k6 qc3626.d5.k4,,,1.0,1.0,end_turn,False,3981,828,3.641,False,0,medium,claude-haiku-5-5,2026-12-01T22:15:43+07:00,,dung,"Câu trả lời nêu đủ các ý chính của đáp án mẫu (Thủ trưởng đơn vị đào tạo quy định dùng đề giảng viên đề xuất hay từ ngân hàng câu hỏi tại Điều 37 khoản 6; ngân hàng câu hỏi do đơn vị quản lý học phần biên soạn, Hội đồng khoa học và đào tạo cấp khoa thẩm định, Chủ nhiệm Khoa/Bộ môn cho phép sử dụng tại Điều 5 khoản 4) với căn cứ và ngưỡng đúng.",z-ai/glm-5.3-flash,,v2
+test-025,generated,multi,True,qc3626.d5.k4 qc3626.d37.k6,qc3626.d5.k4 qc3626.d37.k6 qc3626.d5.k3 qc3626.d37.k4 qc3626.d38.k4 qc3626.d38.k2 qc3626.d47.k8 qc3626.d8.k2 qc3626.d20.k3 qc3626.d46.k1,1.0,1.0,1.0,"**Đề thi do giảng viên đề xuất hay lấy từ ngân hàng câu hỏi:** Quy chế cho phép cả hai cách. Thủ trưởng đơn vị đào tạo quy định việc sử dụng đề kiểm tra, đề thi do giảng viên đề xuất hoặc lấy từ ngân hàng câu hỏi (Điều 37 khoản 6). Quy chế không quy định cụ thể trường hợp nào dùng cách nào, nên bạn cần xem quy định của đơn vị đào tạo quản lý học phần.
+
+**Ngân hàng câu hỏi:**
+- **Ai soạn:** Đơn vị quản lý học phần tổ chức biên soạn (Điều 5 khoản 4 điểm a).
+- **Ai thẩm định:** Hội đồng khoa học và đào tạo cấp khoa (Điều 5 khoản 4 điểm a).
+- **Ai cho phép sử dụng:** Chủ nhiệm Khoa/Bộ môn cho phép sử dụng để lựa chọn làm đề kiểm tra, đánh giá (Điều 5 khoản 4 điểm a).
+- **Quy định chi tiết việc xây dựng ngân hàng:** Thủ trưởng đơn vị đào tạo quy định (Điều 5 khoản 4 điểm b).",qc3626.d37.k6 qc3626.d5.k4,,,1.0,1.0,end_turn,False,3981,866,3.676,False,1,medium,claude-haiku-5-5,2026-12-01T22:15:47+07:00,,dung,"Câu trả lời nêu đủ các ý chính: thủ trưởng đơn vị đào tạo quy định việc dùng đề do giảng viên đề xuất hoặc từ ngân hàng câu hỏi (Điều 37 khoản 6), ngân hàng câu hỏi do đơn vị quản lý học phần biên soạn, được Hội đồng khoa học và đào tạo cấp khoa thẩm định, Chủ nhiệm Khoa/Bộ môn cho phép sử dụng và thủ trưởng đơn vị đào tạo quy định việc xây dựng (Điều 5 khoản 4), căn cứ trích dẫn đúng với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-025,generated,multi,True,qc3626.d5.k4 qc3626.d37.k6,qc3626.d5.k4 qc3626.d37.k6 qc3626.d5.k3 qc3626.d37.k4 qc3626.d38.k4 qc3626.d38.k2 qc3626.d47.k8 qc3626.d8.k2 qc3626.d20.k3 qc3626.d46.k1,1.0,1.0,1.0,"**Đề thi cuối kỳ do giảng viên đề xuất hay lấy từ ngân hàng câu hỏi?**
+Quy chế cho phép cả hai cách. Thủ trưởng đơn vị đào tạo quy định việc sử dụng đề kiểm tra, đề thi do giảng viên đề xuất hoặc lấy từ ngân hàng câu hỏi (Điều 37 khoản 6). Quy chế không tự quy định cách nào là bắt buộc, nên bạn cần xem quy định của đơn vị đào tạo quản lý học phần.
+
+**Ngân hàng câu hỏi do ai soạn và ai cho phép sử dụng?**
+- **Người soạn:** Đơn vị quản lý học phần tổ chức biên soạn (Điều 5 khoản 4 điểm a).
+- **Người thẩm định:** Hội đồng khoa học và đào tạo cấp khoa.
+- **Người cho phép sử dụng:** Chủ nhiệm Khoa/Bộ môn (Điều 5 khoản 4 điểm a).
+- **Quy định cụ thể việc xây dựng ngân hàng:** Thủ trưởng đơn vị đào tạo (Điều 5 khoản 4 điểm b).
+
+Đáp án và thang điểm chấm phải được biên soạn cùng với đề thi, dù đề lấy từ ngân hàng hay do giảng viên soạn (Điều 37 khoản 6).",qc3626.d37.k6 qc3626.d5.k4,,,1.0,1.0,end_turn,False,3981,926,3.993,False,2,medium,claude-haiku-5-5,2026-12-01T22:15:51+07:00,,dung,"Câu trả lời nêu đúng kết luận và đủ các ý chính: thủ trưởng đơn vị đào tạo quy định cách dùng đề (Điều 37 khoản 6), ngân hàng câu hỏi do đơn vị quản lý học phần biên soạn, được Hội đồng khoa học và đào tạo thẩm định, Chủ nhiệm Khoa/Bộ môn cho phép sử dụng theo Điều 5 khoản 4, khớp với căn cứ đúng.",z-ai/glm-5.3-flash,,v2
+test-026,generated,multi,False,qc3626.d2.k2 qc3626.d38.k2,qc3626.d2.k2 qc3626.d11.k1 qc3626.d11.k3 qc3626.d38.k2 qc3626.d11.k4 qc3626.d5.k3 qc3626.d47.k8 qc3626.d46.k1 qc3626.d8.k2 qc3626.d20.k3 qc3626.d38.k8,1.0,1.0,1.0,"**Đơn vị giảng dạy** (Điều 2 khoản 2):
+- **Ngoại ngữ chung**: Trường Đại học Ngoại ngữ, trừ các đơn vị có ngành/khoa/bộ môn đào tạo ngoại ngữ (điểm a).
+- **Lý luận chính trị**: Trường Đại học Kinh tế và Trường Đại học Khoa học Xã hội và Nhân văn (điểm b).
+- **Pháp luật**: Trường Đại học Luật (điểm c).
+- **Giáo dục quốc phòng - an ninh**: Trung tâm Giáo dục Quốc phòng và An ninh (điểm d).
+- **Giáo dục thể chất**: Trung tâm Giáo dục Thể chất và Thể thao (điểm đ).
+
+**Thi kết thúc học phần** (Điều 38 khoản 2): Đơn vị đào tạo tổ chức thi kết thúc học phần, nhưng đối với các học phần chung thì thực hiện theo quy định của Đại học Quốc gia Hà Nội. Quy chế này không quy định chi tiết nội dung đó.",qc3626.d2.k2 qc3626.d38.k2,,,1.0,1.0,end_turn,False,4305,1002,4.573,False,0,medium,claude-haiku-5-5,2026-12-01T22:15:55+07:00,,dung,"Câu trả lời nêu đúng và đủ các đơn vị giảng dạy theo Điều 2 khoản 2 và quy định thi kết thúc học phần chung theo Điều 38 khoản 2, khớp hoàn toàn với đáp án mẫu và căn cứ đúng.",z-ai/glm-5.3-flash,,v2
+test-026,generated,multi,False,qc3626.d2.k2 qc3626.d38.k2,qc3626.d2.k2 qc3626.d11.k1 qc3626.d11.k3 qc3626.d38.k2 qc3626.d11.k4 qc3626.d5.k3 qc3626.d47.k8 qc3626.d46.k1 qc3626.d8.k2 qc3626.d20.k3 qc3626.d38.k8,1.0,1.0,1.0,"Các học phần chung do các đơn vị sau giảng dạy (Điều 2 khoản 2):
+
+- **Ngoại ngữ chung:** Trường Đại học Ngoại ngữ, trừ các đơn vị có ngành, khoa hoặc bộ môn đào tạo ngoại ngữ (điểm a).
+- **Lý luận chính trị:** Trường Đại học Kinh tế và Trường Đại học Khoa học Xã hội và Nhân văn (điểm b).
+- **Pháp luật:** Trường Đại học Luật (điểm c).
+- **Giáo dục quốc phòng - an ninh:** Trung tâm Giáo dục Quốc phòng và An ninh (điểm d).
+- **Giáo dục thể chất:** Trung tâm Giáo dục Thể chất và Thể thao (điểm đ).
+
+Về thi kết thúc các học phần chung, đơn vị đào tạo tổ chức thi, nhưng **đối với các học phần chung, việc thi thực hiện theo quy định của Đại học Quốc gia Hà Nội** (Điều 38 khoản 2).",qc3626.d2.k2 qc3626.d38.k2,,,1.0,1.0,end_turn,False,4305,897,3.536,False,1,medium,claude-haiku-5-5,2026-12-01T22:16:00+07:00,,dung,"Câu trả lời nêu đúng đủ năm đơn vị giảng dạy các học phần chung với căn cứ đúng (Điều 2 khoản 2, các điểm a, b, c, d, đ) và đúng quy định thi kết thúc học phần chung theo quy định của ĐHQGHN (Điều 38 khoản 2).",z-ai/glm-5.3-flash,,v2
+test-026,generated,multi,False,qc3626.d2.k2 qc3626.d38.k2,qc3626.d2.k2 qc3626.d11.k1 qc3626.d11.k3 qc3626.d38.k2 qc3626.d11.k4 qc3626.d5.k3 qc3626.d47.k8 qc3626.d46.k1 qc3626.d8.k2 qc3626.d20.k3 qc3626.d38.k8,1.0,1.0,1.0,"**Đơn vị giảng dạy** (Điều 2 khoản 2):
+
+- **Ngoại ngữ chung:** Trường Đại học Ngoại ngữ, trừ các đơn vị có ngành, khoa hoặc bộ môn đào tạo ngoại ngữ (điểm a).
+- **Lý luận chính trị:** Trường Đại học Kinh tế và Trường Đại học Khoa học Xã hội và Nhân văn (điểm b).
+- **Pháp luật:** Trường Đại học Luật (điểm c).
+- **Giáo dục quốc phòng - an ninh:** Trung tâm Giáo dục Quốc phòng và An ninh (điểm d).
+- **Giáo dục thể chất:** Trung tâm Giáo dục Thể chất và Thể thao (điểm đ).
+
+**Thi kết thúc học phần** (Điều 38 khoản 2): đơn vị đào tạo tổ chức thi kết thúc học phần, nhưng với các học phần chung thì thực hiện theo **quy định của Đại học Quốc gia Hà Nội**.",qc3626.d2.k2 qc3626.d38.k2,,,1.0,1.0,end_turn,False,4305,789,3.497,False,2,medium,claude-haiku-5-5,2026-12-01T22:16:03+07:00,,dung,"Câu trả lời nêu đúng và đủ các đơn vị giảng dạy các học phần chung theo Điều 2 khoản 2 (điểm a, b, c, d, đ) và quy định thi kết thúc học phần chung theo Điều 38 khoản 2, phù hợp với đáp án mẫu.",z-ai/glm-5.3-flash,,v2
+test-027,generated,multi,False,qc3626.d36.k2 qc3626.d29.k1,qc3626.d36.k2 qc3626.d29.k2 qc3626.d29.k1 qc3626.d44.k2 qc3626.d29.k3 qc3626.d28.k1 qc3626.d26.k1 qc3626.d27.k3,1.0,1.0,1.0,"**1. Tự xin thôi học**
+
+- **Điều kiện:** Quy chế cho phép sinh viên thôi học vì lý do chủ quan của cá nhân (Điều 36 khoản 2).
+- **Hoàn trả:** Phải hoàn trả cho đơn vị đào tạo toàn bộ kinh phí đào tạo từ ngân sách nhà nước trong thời gian theo học (Điều 36 khoản 2). Nghĩa vụ này áp dụng cho phần kinh phí do ngân sách nhà nước chi trả.
+
+**2. Chuyển sang trường đại học ngoài ĐHQGHN**
+
+- **Điều kiện:** Sinh viên được chuyển đi khi được sự đồng ý của thủ trưởng đơn vị đào tạo (Điều 29 khoản 1). Quy chế không liệt kê thêm điều kiện nào đối với trường hợp chuyển đi.
+- **Hoàn trả:** Quy chế không quy định việc hoàn trả kinh phí đối với trường hợp chuyển trường ra ngoài ĐHQGHN.
+- Các điều kiện tại Điều 29 khoản 2 áp dụng cho sinh viên chuyển *về* ĐHQGHN, không áp dụng cho trường hợp em chuyển đi. Điều kiện tiếp nhận của trường mới do trường đó quy định.
+
+Nếu em cần biết thủ tục cụ thể (hồ sơ, thời hạn, quy trình xin ý kiến thủ trưởng đơn vị), quy chế không nêu chi tiết; em nên hỏi trực tiếp đơn vị đào tạo.",qc3626.d36.k2 qc3626.d29.k1 qc3626.d29.k2,,,1.0,0.6667,end_turn,False,4360,1277,5.821,False,0,medium,claude-haiku-5-5,2026-12-01T22:16:07+07:00,,dung,"Câu trả lời nêu đủ hai ý chính với căn cứ đúng: thôi học vì lý do chủ quan phải hoàn trả toàn bộ kinh phí từ ngân sách nhà nước (Điều 36 khoản 2) và chuyển đi ngoài ĐHQGHN cần sự đồng ý của thủ trưởng đơn vị đào tạo (Điều 29 khoản 1), đồng thời chỉ ra quy chế không quy định thêm điều kiện hay hoàn trả cho trường hợp chuyển đi.",z-ai/glm-5.3-flash,,v2
+test-027,generated,multi,False,qc3626.d36.k2 qc3626.d29.k1,qc3626.d36.k2 qc3626.d29.k2 qc3626.d29.k1 qc3626.d44.k2 qc3626.d29.k3 qc3626.d28.k1 qc3626.d26.k1 qc3626.d27.k3,1.0,1.0,1.0,"**1. Tự xin thôi học**
+
+- **Điều kiện:** Quy chế cho phép sinh viên thôi học vì lý do chủ quan của cá nhân (Điều 36 khoản 2). Đoạn trích không nêu thêm điều kiện hay thủ tục cụ thể.
+- **Hoàn trả:** Phải hoàn trả cho đơn vị đào tạo toàn bộ kinh phí đào tạo từ ngân sách nhà nước trong thời gian theo học (Điều 36 khoản 2). Nghĩa vụ này chỉ áp dụng với phần kinh phí từ ngân sách nhà nước.
+
+**2. Chuyển sang trường đại học ngoài ĐHQGHN**
+
+- **Điều kiện:** Sinh viên được chuyển đi khi được sự đồng ý của thủ trưởng đơn vị đào tạo (Điều 29 khoản 1).
+- **Hoàn trả:** Đoạn trích không quy định việc hoàn trả kinh phí khi chuyển trường ra ngoài ĐHQGHN.
+- Các điều kiện tại Điều 29 khoản 2 và khoản 3 áp dụng cho sinh viên chuyển *về* ĐHQGHN, không áp dụng cho trường hợp em chuyển đi.
+
+Quy chế giao thủ trưởng đơn vị đào tạo quyết định việc đồng ý cho chuyển trường (Điều 29 khoản 1). Em nên hỏi trực tiếp đơn vị đào tạo về thủ tục và các yêu cầu cụ thể khác.",qc3626.d36.k2 qc3626.d29.k1 qc3626.d29.k2,,,1.0,0.6667,end_turn,False,4360,1337,5.886,False,1,medium,claude-haiku-5-5,2026-12-01T22:16:13+07:00,,dung,"Câu trả lời nêu đúng cả hai ý chính với căn cứ chính xác: thôi học vì lý do chủ quan được phép nhưng phải hoàn trả toàn bộ kinh phí từ ngân sách nhà nước (Điều 36 khoản 2), và chuyển đi ngoài ĐHQGHN cần sự đồng ý của thủ trưởng đơn vị đào tạo (Điều 29 khoản 1) với nhận định đúng là không có quy định hoàn trả cho trường hợp chuyển đi.",z-ai/glm-5.3-flash,,v2
+test-027,generated,multi,False,qc3626.d36.k2 qc3626.d29.k1,qc3626.d36.k2 qc3626.d29.k2 qc3626.d29.k1 qc3626.d44.k2 qc3626.d29.k3 qc3626.d28.k1 qc3626.d26.k1 qc3626.d27.k3,1.0,1.0,1.0,"**1. Tự xin thôi học**
+
+- **Điều kiện:** Quy chế cho phép sinh viên thôi học vì lý do chủ quan của cá nhân (Điều 36 khoản 2). Phần trích dẫn không nêu thêm điều kiện hay thủ tục nào.
+- **Hoàn trả:** Phải hoàn trả cho đơn vị đào tạo **toàn bộ kinh phí đào tạo từ ngân sách nhà nước** trong thời gian theo học (Điều 36 khoản 2).
+
+**2. Chuyển sang đại học ngoài ĐHQGHN**
+
+- **Điều kiện:** Sinh viên được chuyển đi khi có sự đồng ý của thủ trưởng đơn vị đào tạo (Điều 29 khoản 1). Quy chế không quy định thêm điều kiện về điểm trung bình hay thời gian học đối với trường hợp chuyển đi. Thủ tục cụ thể do đơn vị đào tạo quy định, nhưng phần trích dẫn không nêu chi tiết.
+- **Hoàn trả:** Phần trích dẫn không quy định nghĩa vụ hoàn trả kinh phí khi chuyển trường. Nếu cần chắc chắn, em nên hỏi trực tiếp đơn vị đào tạo.
+
+**Lưu ý:** Điều 29 khoản 2 (điều kiện chuyển về ĐHQGHN) không áp dụng cho trường hợp em chuyển đi.",qc3626.d36.k2 qc3626.d29.k1 qc3626.d29.k2,,,1.0,0.6667,end_turn,False,4360,1267,6.087,False,2,medium,claude-haiku-5-5,2026-12-01T22:16:19+07:00,,dung,Câu trả lời nêu đúng điều kiện và nghĩa vụ hoàn trả cho cả hai trường hợp (Điều 36 khoản 2 và Điều 29 khoản 1) với căn cứ trùng khớp đáp án mẫu.,z-ai/glm-5.3-flash,,v2
+test-028,generated,multi,False,qc3626.d10.k1 qc3626.d10.k2 qc3626.d7.k2,qc3626.d10.k1 qc3626.d10.k2 qc3626.d7.k1 qc3626.d14.k2 qc3626.d1.k2 qc3626.d6.k2 qc3626.d13.k3 qc3626.d22.k4,0.6667,0.6667,1.0,"**Hình thức:** Liên kết đào tạo chỉ thực hiện với **hình thức vừa làm vừa học**, không áp dụng cho hệ chính quy (Điều 10 khoản 1).
+
+**Ngành bị loại trừ:** Không thực hiện liên kết đào tạo đối với các ngành thuộc lĩnh vực sức khỏe có cấp chứng chỉ hành nghề (Điều 10 khoản 1).
+
+**Yêu cầu tối thiểu đối với đơn vị chủ trì đào tạo (Điều 10 khoản 2):**
+- **Điểm a:** Đã được công nhận đạt tiêu chuẩn chất lượng cơ sở giáo dục đại học bởi tổ chức kiểm định chất lượng giáo dục hợp pháp, và còn hiệu lực.
+- **Điểm b:** Chương trình đào tạo dự kiến liên kết đã được tổ chức tối thiểu 03 khóa liên tục theo hình thức chính quy. Từ khóa tuyển sinh năm 2024, chương trình phải đã được công nhận đạt chuẩn chất lượng theo quy định hiện hành.
+- **Điểm c:** Giảng viên cơ hữu giảng dạy tối thiểu 70% nội dung và khối lượng chương trình đào tạo.
+- **Điểm d:** Đã ban hành quy định về liên kết và đã thẩm định các điều kiện bảo đảm chất lượng của đơn vị phối hợp đào tạo.",qc3626.d10.k1 qc3626.d10.k2,,,0.6667,1.0,end_turn,False,4349,1249,5.031,False,0,medium,claude-haiku-5-5,2026-12-01T22:16:25+07:00,,mot_phan,"Câu trả lời đúng và đủ căn cứ cho hình thức liên kết, ngành loại trừ và bốn yêu cầu tối thiểu của Điều 10 khoản 2, nhưng thiếu ý chính trong đáp án mẫu về việc đào tạo vừa làm vừa học có thể giảng dạy tại đơn vị phối hợp theo Điều 7 khoản 2.",z-ai/glm-5.3-flash,,v2
+test-028,generated,multi,False,qc3626.d10.k1 qc3626.d10.k2 qc3626.d7.k2,qc3626.d10.k1 qc3626.d10.k2 qc3626.d7.k1 qc3626.d14.k2 qc3626.d1.k2 qc3626.d6.k2 qc3626.d13.k3 qc3626.d22.k4,0.6667,0.6667,1.0,"**1. Hình thức áp dụng:** Liên kết đào tạo chỉ thực hiện với **hình thức vừa làm vừa học**, không áp dụng cho hệ chính quy (Điều 10 khoản 1).
+
+**2. Ngành bị loại trừ:** Không liên kết đào tạo đối với **các ngành thuộc lĩnh vực sức khỏe có cấp chứng chỉ hành nghề** (Điều 10 khoản 1).
+
+**3. Yêu cầu tối thiểu đối với đơn vị chủ trì đào tạo (Điều 10 khoản 2):**
+- **a)** Đã được công nhận đạt tiêu chuẩn chất lượng cơ sở giáo dục đại học bởi tổ chức kiểm định chất lượng giáo dục hợp pháp, và còn hiệu lực.
+- **b)** Chương trình dự kiến liên kết đã được tổ chức tối thiểu 03 khóa liên tục theo hình thức chính quy. Từ khóa tuyển sinh năm 2024, chương trình phải đã được công nhận đạt chuẩn chất lượng theo quy định hiện hành.
+- **c)** Đội ngũ giảng viên cơ hữu đảm nhiệm tối thiểu 70% nội dung, khối lượng chương trình đào tạo.
+- **d)** Đã ban hành quy định về liên kết và đã thẩm định các điều kiện bảo đảm chất lượng của đơn vị phối hợp đào tạo.
+
+Việc liên kết còn phải tuân theo khoản 3 Điều 10.",qc3626.d10.k1 qc3626.d10.k2 qc3626.d10.k3,,,0.6667,0.6667,end_turn,False,4349,1230,5.143,False,1,medium,claude-haiku-5-5,2026-12-01T22:16:30+07:00,,mot_phan,"Câu trả lời đúng về hệ áp dụng, ngành loại trừ và đủ 4 yêu cầu tối thiểu (Điều 10 khoản 1, khoản 2) nhưng thiếu ý chính tại Điều 7 khoản 2 về việc giảng dạy vừa làm vừa học được thực hiện tại đơn vị phối hợp đào tạo.",z-ai/glm-5.3-flash,,v2
+test-028,generated,multi,False,qc3626.d10.k1 qc3626.d10.k2 qc3626.d7.k2,qc3626.d10.k1 qc3626.d10.k2 qc3626.d7.k1 qc3626.d14.k2 qc3626.d1.k2 qc3626.d6.k2 qc3626.d13.k3 qc3626.d22.k4,0.6667,0.6667,1.0,"**1. Hình thức áp dụng:** Liên kết đào tạo trong nước chỉ thực hiện đối với **hình thức vừa làm vừa học**, không áp dụng cho hệ chính quy (Điều 10 khoản 1). Việc liên kết còn phải tuân theo khoản 2 và khoản 3 Điều 10.
+
+**2. Ngành bị loại trừ:** Không thực hiện liên kết đào tạo đối với **các ngành thuộc lĩnh vực sức khỏe có cấp chứng chỉ hành nghề** (Điều 10 khoản 1).
+
+**3. Yêu cầu tối thiểu đối với đơn vị chủ trì đào tạo (Điều 10 khoản 2):**
+- **Điểm a:** Đã được công nhận đạt tiêu chuẩn chất lượng cơ sở giáo dục đại học bởi tổ chức kiểm định chất lượng giáo dục hợp pháp, và còn hiệu lực.
+- **Điểm b:** Chương trình đào tạo dự kiến liên kết đã được tổ chức thực hiện tối thiểu 03 khóa liên tục theo hình thức chính quy. Từ khóa tuyển sinh năm 2024, chương trình đó phải đã được công nhận đạt chuẩn chất lượng theo quy định hiện hành.
+- **Điểm c:** Đội ngũ giảng viên cơ hữu giảng dạy tối thiểu 70% nội dung, khối lượng chương trình đào tạo.
+- **Điểm d:** Đã ban hành quy định về liên kết và đã thẩm định các điều kiện bảo đảm chất lượng của đơn vị phối hợp đào tạo.",qc3626.d10.k1 qc3626.d10.k3 qc3626.d10.k2,,,0.6667,0.6667,end_turn,False,4349,1039,4.631,False,2,medium,claude-haiku-5-5,2026-12-01T22:16:35+07:00,,mot_phan,"Câu trả lời đúng về hình thức vừa làm vừa học, ngành sức khỏe bị loại trừ và đủ 4 yêu cầu tối thiểu (Điều 10 khoản 1, khoản 2), nhưng thiếu ý chính về việc đào tạo vừa làm vừa học có thể giảng dạy tại đơn vị phối hợp theo Điều 7 khoản 2.",z-ai/glm-5.3-flash,,v2
