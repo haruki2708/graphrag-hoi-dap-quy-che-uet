@@ -1,7 +1,7 @@
 # PLAN — GraphRAG hỏi đáp quy chế đào tạo UET
 
 > Bản kế hoạch dành cho Claude Code. Tiến độ và quyết định được theo dõi chính trên Notion của chủ dự án.
-> Cập nhật lần cuối: 02/12/2026 (T9: chạy `test` v2.1 sớm 1–2/12, mục 5a, `docs/weekly/w9.md`); trước đó 01/12/2026 (T8: demo Streamlit, README, **đóng băng code** — mục 5a, 5b; trước đó cùng ngày: T7: `test` v2.1, #10 và 5a; trước đó cùng ngày: hệ `graphrag_fill`, **đóng băng cấu hình truy xuất và 7 hệ**, T9 chạy `test` cho cả 7 hệ — mục 3, 5a, 6). Trước đó cùng ngày: mục 5a lịch thực tế theo phương án A — dự án trễ, bỏ thêm văn bản và LightRAG; mục 2, 3 sửa theo. Trước đó: 10/11/2026 (#2: chốt trích xuất KG bằng Haiku 5.5); 03/11/2026 (T4: tiêu chí "Xong khi" và định nghĩa bộ ba đúng ở mục 5). Trước đó: 27/10/2026 (chốt #10 bộ câu hỏi; schema S1, S2, Q11 = B: vector index trên `:DonViNoiDung`, trường câu hỏi mới; #2: quy tắc căn cứ cho giám khảo, 2 phiên bản prompt; 1/11: giám khảo chính thức = GLM + prompt v2). Khi chủ dự án chốt một quyết định ở mục 4, sửa file này trước rồi mới code theo.
+> Cập nhật lần cuối: 06/12/2026 (T10: bỏ slide, ngoại lệ giao diện demo — mục 5, 5a, 5b; `docs/weekly/w10.md`); trước đó 02/12/2026 (T9: chạy `test` v2.1 sớm 1–2/12, mục 5a, `docs/weekly/w9.md`); trước đó 01/12/2026 (T8: demo Streamlit, README, **đóng băng code** — mục 5a, 5b; trước đó cùng ngày: T7: `test` v2.1, #10 và 5a; trước đó cùng ngày: hệ `graphrag_fill`, **đóng băng cấu hình truy xuất và 7 hệ**, T9 chạy `test` cho cả 7 hệ — mục 3, 5a, 6). Trước đó cùng ngày: mục 5a lịch thực tế theo phương án A — dự án trễ, bỏ thêm văn bản và LightRAG; mục 2, 3 sửa theo. Trước đó: 10/11/2026 (#2: chốt trích xuất KG bằng Haiku 5.5); 03/11/2026 (T4: tiêu chí "Xong khi" và định nghĩa bộ ba đúng ở mục 5). Trước đó: 27/10/2026 (chốt #10 bộ câu hỏi; schema S1, S2, Q11 = B: vector index trên `:DonViNoiDung`, trường câu hỏi mới; #2: quy tắc căn cứ cho giám khảo, 2 phiên bản prompt; 1/11: giám khảo chính thức = GLM + prompt v2). Khi chủ dự án chốt một quyết định ở mục 4, sửa file này trước rồi mới code theo.
 
 ## 1. Mục tiêu
 
@@ -78,7 +78,7 @@ Các hệ để so sánh (cùng LLM, cùng prompt sinh câu trả lời; danh s�
 | T7 · 28/11–4/12 | Phân tích lỗi, cải tiến | Sửa theo 10 lỗi tiêu biểu (prompt, schema, truy xuất); chạy lại trên dev; ~~nếu còn thời gian: thêm văn bản hoặc chạy LightRAG~~ (bỏ, phương án A) | Bảng trước/sau trên dev; mỗi thay đổi có lý do và kết quả |
 | T8 · 5–11/12 | Demo | UI Streamlit (chat, trích dẫn, đoạn gốc); README cài và chạy; đóng băng code cuối tuần | Người khác clone repo, làm theo README và chạy được demo |
 | T9 · 12–18/12 | Kết quả cuối | Chạy tập test **đúng một lần**; hỗ trợ viết báo cáo | Kết quả test lưu kèm mã commit |
-| T10 · 19–25/12 | Nộp | Báo cáo, slide, video demo; **không thêm tính năng** | Tag `v1.0` |
+| T10 · 19–25/12 | Nộp | Báo cáo, video demo (slide bỏ, 6/12/2026: không thuyết trình); **không thêm tính năng** | Tag `v1.0` |
 
 ### 5a. Lịch thực tế (phương án A, chốt 23/11/2026, giữ nguyên 30/11/2026)
 
@@ -92,7 +92,7 @@ Bảng trên là lịch gốc, giữ để đối chiếu. Thực tế T4 trễ 
 | T7 Phân tích lỗi | 28/11–4/12 | Gộp với số liệu T6; vòng sửa lỗi **rút gọn**; không thêm văn bản, không LightRAG. **1/12/2026: sau `graphrag_fill`, đóng băng toàn bộ cấu hình truy xuất và các hệ** (`docs/weekly/w6.md` mục 13) | Nếu T5 trễ tiếp: cắt vòng sửa lỗi, không cắt T8 |
 | T8 Demo, đóng băng code | 5–11/12 | Bắt đầu sớm **1/12**. PR #19 (`t8/demo-app`): demo Streamlit trên 7 hệ, ngoại lệ `device` (CPU cho demo); PR `t8/readme-freeze`: README viết lại, **thử cài sạch theo README đạt** (bản clone mới, Neo4j rỗng, demo GPU và CPU), mục 5b | `docs/weekly/w8.md` |
 | T9 Chạy `test` một lần | 12–18/12 | **Chạy sớm 1–2/12/2026** (chủ dự án quyết 1/12/2026): trả lời 1/12 (commit `79ae734`, ngoại lệ chọn split ở 5b), chấm GLM + prompt v2 xong 2/12 (NIM chặn 429 qua đêm). Chạy `test` **v2.1** (#10) cho **tất cả 7 hệ** (`llm_only`, `rag_baseline`, `rag_baseline_k12`, `graphrag`, `graphrag_t2c`, `graphrag_c12`, `graphrag_fill`), **mỗi hệ đúng một lần**, báo kết quả của **cả 7 hệ**, **không chọn hệ trước** | Cấu hình đóng băng 1/12/2026; "một lần" = một lượt đánh giá với `--runs 3` như trên dev (#2; chủ dự án xác nhận 1/12/2026). Kết quả: `docs/weekly/w9.md` |
-| T10 Nộp | 19–25/12 | **Giữ nguyên 25/12** | |
+| T10 Nộp | 19–25/12 | **Giữ nguyên 25/12**. Bắt đầu sớm 6/12: báo cáo (bản Word, chủ dự án chỉnh tay), làm đẹp giao diện demo (ngoại lệ 5b), video demo; **không làm slide** (chủ dự án quyết 6/12/2026: không thuyết trình) | `docs/weekly/w10.md` |
 
 Ngày bắt đầu/kết thúc cụ thể của T6–T7 theo lịch mới chưa chốt; chủ dự án cập nhật khi T5 xong. Claude Code: báo ngay khi một việc T5 có nguy cơ kéo quá 3 ngày.
 
@@ -104,6 +104,7 @@ Ngày bắt đầu/kết thúc cụ thể của T6–T7 theo lịch mới chưa 
 - **Ngoại lệ đã biết duy nhất:** thay đổi chọn split / tên file để chạy `test` ở T9 (`docs/weekly/w6.md` mục 13), trỏ `data/eval/questions_v2_1_test.jsonl`; chỉ đụng phần chọn split và tên file của `eval/`, có test, làm trong commit riêng trước khi chạy.
 - Cấu hình truy xuất và 7 hệ đã đóng băng từ `f99b7b6` (w6 mục 13) và giữ nguyên.
 - **T9 chạy `test` trên đúng commit đóng băng** (cộng commit ngoại lệ ở trên nếu có); mã commit ghi trong mọi file kết quả.
+- **Ngoại lệ T10 — giao diện demo** (chủ dự án duyệt 6/12/2026): chỉ sửa phần hiển thị — `src/app/streamlit_app.py`, `src/app/ui_helpers.py` (mới), `src/app/service.py` (chỉ **thêm** trường hiển thị cho bộ ba, không đổi câu trả lời, ngữ cảnh hay câu bộ ba), `.streamlit/config.toml` (`[theme]`), test của app. Không đụng `src/retrieval/`, `src/kg/`, `configs/`, `eval/`, dữ liệu. Điều kiện nhận: toàn bộ unit test qua và `scripts/check_demo.py` vẫn 5/5 câu, 63/63 kiểm như ở T8. Ghi ở `docs/weekly/w10.md`.
 - **Tag** do chủ dự án tự tạo trên commit đóng băng (Claude Code không tạo tag). Đề xuất tên: `code-freeze-t8`. Tag `v1.0` ở T10 như mục 5.
 
 ## 6. Đánh giá

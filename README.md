@@ -167,11 +167,16 @@ streamlit run src/app/streamlit_app.py
 
 Trình duyệt mở <http://localhost:8501>. Lần mở đầu mất khoảng 30–40 giây để kết nối Neo4j và nạp mô hình nhúng; các câu sau nhanh (vài giây cho câu gọi API mới, dưới 2 giây cho câu đã có trong cache).
 
-- **Thanh bên:** chọn hệ trả lời (7 hệ, mặc định `graphrag`), thiết bị (GPU/CPU), nút xóa lịch sử, 6 câu hỏi ví dụ lấy từ tập dev.
+- **Thanh bên:** chọn hệ trả lời (7 hệ, tên dễ hiểu kèm một dòng mô tả; mặc định GraphRAG), 6 câu hỏi ví dụ lấy từ tập dev, nút xóa lịch sử; thiết bị (GPU/CPU) nằm trong mục "Nâng cao".
+- **Màn hình chào:** khi chưa có câu hỏi, hiện 3 thẻ câu hỏi mẫu; bấm để hỏi.
 - **Mỗi câu hỏi được trả lời độc lập:** hệ không nhớ câu trước; lịch sử chỉ để xem lại.
-- Dưới mỗi câu trả lời: **Căn cứ** (điều khoản được trích, nguyên văn, số trang), **Ngữ cảnh đưa cho mô hình** (từng đơn vị và nguồn: vector hạng 1–5, mở rộng đồ thị, lấp theo vector, Text2Cypher), **Đường đi trên đồ thị** (các bộ ba đã đi, đọc thành câu; Cypher của `graphrag_t2c`). Dòng chú thích ghi mô hình, thời gian, token và chi phí; "từ cache, không tốn phí" khi câu trả lời đã có.
+- **Mỗi lượt chia hai cột.** Trái: câu trả lời, các trích dẫn điều khoản trong câu trả lời được tô nền xanh; một dòng tóm tắt nguồn ngữ cảnh (bao nhiêu đoạn từ tìm kiếm vector, bao nhiêu do đồ thị thêm vào); mục "Chi tiết kỹ thuật" (mô hình, thời gian, token, chi phí; "từ cache, không tốn phí" khi câu trả lời đã có). Phải, ba thẻ:
+  - **Căn cứ:** mỗi điều khoản được trích là một khung, có số trang, trích ngắn và nút "Xem toàn bộ khoản"; trích dẫn không có trong ngữ cảnh được đánh dấu.
+  - **Ngữ cảnh:** từng đơn vị đưa cho mô hình, nhãn màu theo nguồn (Vector, Đồ thị, Text2Cypher, Lấp chỗ trống), đánh dấu đơn vị được dẫn.
+  - **Đồ thị** (chỉ các hệ GraphRAG): các bộ ba đã đi vẽ thành sơ đồ (tối đa 12 quan hệ, ưu tiên quan hệ có nguồn là khoản được trích; nút tô màu theo loại, cạnh kế thừa nét đứt), chú giải màu, danh sách bộ ba đọc thành câu; Cypher của `graphrag_t2c`.
 - **Tham số URL:** `http://localhost:8501/?system=graphrag_fill&q=<câu hỏi>` chọn sẵn hệ và **gửi câu hỏi ngay khi mở trang**. Câu chưa có trong cache sẽ gọi API Anthropic, **tốn phí theo khóa của người chạy** (bảng chi phí ở đầu README). Câu hỏi trong URL phải được mã hóa (dấu cách thành `%20`…); trình duyệt thường tự làm việc này.
-- Nút "Deploy" và menu nhà phát triển của Streamlit được ẩn bằng `.streamlit/config.toml` (`[client] toolbarMode = "viewer"`); chỉ có hiệu lực khi chạy `streamlit run` từ thư mục gốc repo.
+- Giao diện (màu xanh UET, phông Be Vietnam Pro) và việc ẩn nút "Deploy" cùng menu nhà phát triển nằm trong `.streamlit/config.toml` (`[theme]`, `[client] toolbarMode = "viewer"`); chỉ có hiệu lực khi chạy `streamlit run` từ thư mục gốc repo. Phông tải từ Google Fonts; máy không có mạng sẽ dùng phông mặc định.
+- Sơ đồ đồ thị vẽ bằng `st.graphviz_chart` (thư viện JavaScript đi kèm Streamlit), không cần cài Graphviz.
 
 Dừng demo: Ctrl+C trong cửa sổ đã chạy lệnh.
 

@@ -239,8 +239,9 @@ class StreamlitSmokeTests(unittest.TestCase):
         with mock.patch.object(service, "ask", return_value=view) as ask:
             at = self.run_app(build)
             self.assertFalse(at.exception)
-            self.assertEqual(at.sidebar.selectbox[0].value, "graphrag")
-            at.sidebar.button[1].click().run()  # first example question
+            self.assertEqual(at.sidebar.radio[0].value, "graphrag")
+            self.assertIn("Hỏi về quy chế đào tạo", " ".join(m.value for m in at.markdown))  # welcome screen
+            at.sidebar.button[0].click().run()  # first example question
             self.assertFalse(at.exception)
             self.assertTrue(ask.called)
             self.assertIn("Trả lời", " ".join(m.value for m in at.markdown))
