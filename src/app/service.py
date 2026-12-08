@@ -113,7 +113,8 @@ class AnswerView:
     coarse: list[tuple[str, str]]      # (article id, "Điều N. title")
     invalid: list[str]                 # cited ids that do not exist
     context: list[ContextUnit]         # empty for llm_only
-    triples: list[dict] = field(default_factory=list)   # graph systems: {"hop", "sentence", "units", "in_context"}
+    triples: list[dict] = field(default_factory=list)   # graph systems: hop, via, sentence, units, in_context, from_id,
+    #   to_id, type, from_label, to_label, from_name, to_name, verb
     t2c: dict | None = None            # graphrag_t2c: routed, signals, cypher, n_rows, cypher_units, fallback, error
     model: str = ""
     from_cache: bool = False
@@ -305,14 +306,28 @@ def node_name(node_id: str, names: dict[str, str]) -> str:
     return ".".join(parts[2:]) if len(parts) > 2 else node_id
 
 
+def node_label(node_id: str) -> str:
+    """Semantic label of a node id ("sem.DieuKien.…" -> "DieuKien")."""
+    parts = node_id.split(".")
+    return parts[1] if len(parts) > 1 and parts[0] == "sem" else ""
+
+
+def edge_verb(t: dict, edge_co: dict) -> str:
+    """The Vietnamese verb of a walked edge, as used in triple_sentence (and as the graph's edge label)."""
+    kind = t["type"]
+    if kind == "GIAO_QUY_DINH":
+        return "giao quy định cho"
+    if kind in CO_VERBS:
+        co = edge_co.get((t["from"], kind, t["to"]), True)
+        return CO_VERBS[kind][0 if co else 1]
+    return EDGE_VERBS.get(kind, kind)
+
+
 def triple_sentence(t: dict, names: dict[str, str], edge_co: dict) -> str:
     a, b, kind = node_name(t["from"], names), node_name(t["to"], names), t["type"]
     if kind == "GIAO_QUY_DINH":
         return f"«{a}» giao cho «{b}» quy định"
-    if kind in CO_VERBS:
-        co = edge_co.get((t["from"], kind, t["to"]), True)
-        return f"«{a}» {CO_VERBS[kind][0 if co else 1]} «{b}»"
-    return f"«{a}» {EDGE_VERBS.get(kind, kind)} «{b}»"
+    return f"«{a}» {edge_verb(t, edge_co)} «{b}»"
 
 
 def _cost(tokens_in: int, tokens_out: int, pricing: dict) -> float:
@@ -335,8 +350,13 @@ def _view(res, question, system, result, items, trace, t2c_result, seconds) -> A
     calls = [(result.input_tokens or 0, result.output_tokens or 0, result.from_cache)]
     if trace is not None:
         names = trace.get("names", {})
+        # T10: the node ids, labels, names and edge verb are added for the graph drawing (display only)
         view.triples = [{"hop": t["hop"], "via": t["via"], "sentence": triple_sentence(t, names, res.edge_co),
-                         "units": t["units"], "in_context": bool(set(t["units"]) & in_context)}
+                         "units": t["units"], "in_context": bool(set(t["units"]) & in_context),
+                         "from_id": t["from"], "to_id": t["to"], "type": t["type"],
+                         "from_label": node_label(t["from"]), "to_label": node_label(t["to"]),
+                         "from_name": node_name(t["from"], names), "to_name": node_name(t["to"], names),
+                         "verb": edge_verb(t, res.edge_co)}
                         for t in trace.get("triples", [])]
     if t2c_result is not None:
         rec = t2c_result.record()

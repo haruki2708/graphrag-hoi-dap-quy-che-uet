@@ -1,4 +1,26 @@
-# Streamlit settings for the demo (T8). Read when `streamlit run` is started from the repo root.
+# Streamlit settings for the demo (T8, theme T10). Read when `streamlit run` is started from the repo root.
 [client]
 # "viewer": hides the developer toolbar items (the Deploy button) for the demo video; the app itself is unchanged.
 toolbarMode = "viewer"
+
+# Light theme in UET blue (T10 UI polish, approved by the owner 6/12/2026). Display only.
+[theme]
+base = "light"
+primaryColor = "#1B4F9C"
+backgroundColor = "#F4F6FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#16233A"
+linkColor = "#1B4F9C"
+borderColor = "#D9E0EC"
+blueBackgroundColor = "#E8EFFA"
+blueTextColor = "#1B4F9C"
+orangeBackgroundColor = "#FDEBD2"
+orangeTextColor = "#8A4B00"
+font = "Be Vietnam Pro:https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap, sans-serif"
+headingFontWeights = [700, 600]
+baseRadius = "10px"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6FA"
